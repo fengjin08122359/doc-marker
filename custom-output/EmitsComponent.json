@@ -1,0 +1,26 @@
+{
+  "name": "EmitsComponent",
+  "filePath": "C:\\work\\doc-marker\\src\\EmitsComponent.vue",
+  "description": "",
+  "props": [],
+  "data": [],
+  "computed": [],
+  "methods": [
+    {
+      "name": "handleChange",
+      "type": "method",
+      "body": ""
+    },
+    {
+      "name": "handleUpdate",
+      "type": "method",
+      "body": ""
+    }
+  ],
+  "emits": [
+    "change",
+    "update"
+  ],
+  "slots": [],
+  "composables": []
+}

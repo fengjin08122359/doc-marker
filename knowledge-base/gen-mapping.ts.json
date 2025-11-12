@@ -1,0 +1,723 @@
+{
+  "name": "gen-mapping",
+  "filePath": "C:\\work\\doc-marker\\node_modules\\@jridgewell\\gen-mapping\\src\\gen-mapping.ts",
+  "description": "",
+  "interfaces": [
+    {
+      "name": "PublicMap",
+      "properties": [
+        {
+          "name": "_names",
+          "type": "TSIndexedAccessType",
+          "optional": false
+        },
+        {
+          "name": "_sources",
+          "type": "TSIndexedAccessType",
+          "optional": false
+        },
+        {
+          "name": "_sourcesContent",
+          "type": "TSIndexedAccessType",
+          "optional": false
+        },
+        {
+          "name": "_mappings",
+          "type": "TSIndexedAccessType",
+          "optional": false
+        },
+        {
+          "name": "_ignoreList",
+          "type": "TSIndexedAccessType",
+          "optional": false
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "Options",
+      "type": "object"
+    }
+  ],
+  "classes": [
+    {
+      "name": "GenMapping",
+      "methods": [
+        {
+          "name": "constructor",
+          "kind": "constructor",
+          "accessibility": "public"
+        }
+      ],
+      "properties": [
+        {
+          "name": "_names",
+          "type": "SetArray<string>",
+          "accessibility": "private"
+        },
+        {
+          "name": "_sources",
+          "type": "SetArray<string>",
+          "accessibility": "private"
+        },
+        {
+          "name": "_sourcesContent",
+          "type": "(string | null)[]",
+          "accessibility": "private"
+        },
+        {
+          "name": "_mappings",
+          "type": "SourceMapSegment[][]",
+          "accessibility": "private"
+        },
+        {
+          "name": "_ignoreList",
+          "type": "SetArray<number>",
+          "accessibility": "private"
+        },
+        {
+          "name": "file",
+          "type": "string | null | undefined",
+          "accessibility": "public"
+        },
+        {
+          "name": "sourceRoot",
+          "type": "string | null | undefined",
+          "accessibility": "public"
+        }
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "cast",
+      "params": [
+        {
+          "name": "map",
+          "type": "unknown",
+          "optional": false
+        }
+      ],
+      "returnType": "PublicMap",
+      "body": "{\n  return map as any;\n}"
+    },
+    {
+      "name": "addSegment",
+      "params": [
+        {
+          "name": "map",
+          "type": "GenMapping",
+          "optional": false
+        },
+        {
+          "name": "genLine",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "genColumn",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "source",
+          "type": "string | null",
+          "optional": true
+        },
+        {
+          "name": "sourceLine",
+          "type": "number | null",
+          "optional": true
+        },
+        {
+          "name": "sourceColumn",
+          "type": "number | null",
+          "optional": true
+        },
+        {
+          "name": "name",
+          "type": "string | null",
+          "optional": true
+        },
+        {
+          "name": "content",
+          "type": "string | null",
+          "optional": true
+        }
+      ],
+      "returnType": "void",
+      "body": "{\n  return addSegmentInternal(\n    false,\n    map,\n    genLine,\n    genColumn,\n    source,\n    sourceLine,\n    sourceColumn,\n    name,\n    content,\n  );\n}"
+    },
+    {
+      "name": "addMapping",
+      "params": [
+        {
+          "name": "map",
+          "type": "GenMapping",
+          "optional": false
+        },
+        {
+          "name": "mapping",
+          "type": "object",
+          "optional": false
+        }
+      ],
+      "returnType": "void",
+      "body": "{\n  return addMappingInternal(false, map, mapping as Parameters<typeof addMappingInternal>[2]);\n}"
+    },
+    {
+      "name": "maybeAddSegment",
+      "params": [
+        {
+          "name": "map",
+          "type": "any",
+          "optional": false
+        },
+        {
+          "name": "genLine",
+          "type": "any",
+          "optional": false
+        },
+        {
+          "name": "genColumn",
+          "type": "any",
+          "optional": false
+        },
+        {
+          "name": "source",
+          "type": "any",
+          "optional": false
+        },
+        {
+          "name": "sourceLine",
+          "type": "any",
+          "optional": false
+        },
+        {
+          "name": "sourceColumn",
+          "type": "any",
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "any",
+          "optional": false
+        },
+        {
+          "name": "content",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returnType": "any",
+      "type": "arrow-function",
+      "body": "{\n  return addSegmentInternal(\n    true,\n    map,\n    genLine,\n    genColumn,\n    source,\n    sourceLine,\n    sourceColumn,\n    name,\n    content,\n  );\n}"
+    },
+    {
+      "name": "maybeAddMapping",
+      "params": [
+        {
+          "name": "map",
+          "type": "any",
+          "optional": false
+        },
+        {
+          "name": "mapping",
+          "type": "any",
+          "optional": false
+        }
+      ],
+      "returnType": "any",
+      "type": "arrow-function",
+      "body": "{\n  return addMappingInternal(true, map, mapping as Parameters<typeof addMappingInternal>[2]);\n}"
+    },
+    {
+      "name": "setSourceContent",
+      "params": [
+        {
+          "name": "map",
+          "type": "GenMapping",
+          "optional": false
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "content",
+          "type": "string | null",
+          "optional": false
+        }
+      ],
+      "returnType": "void",
+      "body": "{\n  const {\n    _sources: sources,\n    _sourcesContent: sourcesContent,\n    // _originalScopes: originalScopes,\n  } = cast(map);\n  const index = put(sources, source);\n  sourcesContent[index] = content;\n  // if (index === originalScopes.length) originalScopes[index] = [];\n}"
+    },
+    {
+      "name": "setIgnore",
+      "params": [
+        {
+          "name": "map",
+          "type": "GenMapping",
+          "optional": false
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "optional": false
+        }
+      ],
+      "returnType": "any",
+      "body": "{\n  const {\n    _sources: sources,\n    _sourcesContent: sourcesContent,\n    _ignoreList: ignoreList,\n    // _originalScopes: originalScopes,\n  } = cast(map);\n  const index = put(sources, source);\n  if (index === sourcesContent.length) sourcesContent[index] = null;\n  // if (index === originalScopes.length) originalScopes[index] = [];\n  if (ignore) put(ignoreList, index);\n  else remove(ignoreList, index);\n}"
+    },
+    {
+      "name": "toDecodedMap",
+      "params": [
+        {
+          "name": "map",
+          "type": "GenMapping",
+          "optional": false
+        }
+      ],
+      "returnType": "DecodedSourceMap",
+      "body": "{\n  const {\n    _mappings: mappings,\n    _sources: sources,\n    _sourcesContent: sourcesContent,\n    _names: names,\n    _ignoreList: ignoreList,\n    // _originalScopes: originalScopes,\n    // _generatedRanges: generatedRanges,\n  } = cast(map);\n  removeEmptyFinalLines(mappings);\n\n  return {\n    version: 3,\n    file: map.file || undefined,\n    names: names.array,\n    sourceRoot: map.sourceRoot || undefined,\n    sources: sources.array,\n    sourcesContent,\n    mappings,\n    // originalScopes,\n    // generatedRanges,\n    ignoreList: ignoreList.array,\n  };\n}"
+    },
+    {
+      "name": "toEncodedMap",
+      "params": [
+        {
+          "name": "map",
+          "type": "GenMapping",
+          "optional": false
+        }
+      ],
+      "returnType": "EncodedSourceMap",
+      "body": "{\n  const decoded = toDecodedMap(map);\n  return Object.assign({}, decoded, {\n    // originalScopes: decoded.originalScopes.map((os) => encodeOriginalScopes(os)),\n    // generatedRanges: encodeGeneratedRanges(decoded.generatedRanges as GeneratedRange[]),\n    mappings: encode(decoded.mappings as SourceMapSegment[][]),\n  });\n}"
+    },
+    {
+      "name": "fromMap",
+      "params": [
+        {
+          "name": "input",
+          "type": "SourceMapInput",
+          "optional": false
+        }
+      ],
+      "returnType": "GenMapping",
+      "body": "{\n  const map = new TraceMap(input);\n  const gen = new GenMapping({ file: map.file, sourceRoot: map.sourceRoot });\n\n  putAll(cast(gen)._names, map.names);\n  putAll(cast(gen)._sources, map.sources as string[]);\n  cast(gen)._sourcesContent = map.sourcesContent || map.sources.map(() => null);\n  cast(gen)._mappings = decodedMappings(map) as GenMapping['_mappings'];\n  // TODO: implement originalScopes/generatedRanges\n  if (map.ignoreList) putAll(cast(gen)._ignoreList, map.ignoreList);\n\n  return gen;\n}"
+    },
+    {
+      "name": "allMappings",
+      "params": [
+        {
+          "name": "map",
+          "type": "GenMapping",
+          "optional": false
+        }
+      ],
+      "returnType": "Mapping[]",
+      "body": "{\n  const out: Mapping[] = [];\n  const { _mappings: mappings, _sources: sources, _names: names } = cast(map);\n\n  for (let i = 0; i < mappings.length; i++) {\n    const line = mappings[i];\n    for (let j = 0; j < line.length; j++) {\n      const seg = line[j];\n\n      const generated = { line: i + 1, column: seg[COLUMN] };\n      let source: string | undefined = undefined;\n      let original: Pos | undefined = undefined;\n      let name: string | undefined = undefined;\n\n      if (seg.length !== 1) {\n        source = sources.array[seg[SOURCES_INDEX]];\n        original = { line: seg[SOURCE_LINE] + 1, column: seg[SOURCE_COLUMN] };\n\n        if (seg.length === 5) name = names.array[seg[NAMES_INDEX]];\n      }\n\n      out.push({ generated, source, original, name } as Mapping);\n    }\n  }\n\n  return out;\n}"
+    },
+    {
+      "name": "addSegmentInternal",
+      "params": [
+        {
+          "name": "skipable",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "map",
+          "type": "GenMapping",
+          "optional": false
+        },
+        {
+          "name": "genLine",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "genColumn",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "source",
+          "type": "S",
+          "optional": false
+        },
+        {
+          "name": "sourceLine",
+          "type": "TSConditionalType",
+          "optional": false
+        },
+        {
+          "name": "sourceColumn",
+          "type": "TSConditionalType",
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "TSConditionalType",
+          "optional": false
+        },
+        {
+          "name": "content",
+          "type": "TSConditionalType",
+          "optional": false
+        }
+      ],
+      "returnType": "void",
+      "body": "{\n  const {\n    _mappings: mappings,\n    _sources: sources,\n    _sourcesContent: sourcesContent,\n    _names: names,\n    // _originalScopes: originalScopes,\n  } = cast(map);\n  const line = getIndex(mappings, genLine);\n  const index = getColumnIndex(line, genColumn);\n\n  if (!source) {\n    if (skipable && skipSourceless(line, index)) return;\n    return insert(line, index, [genColumn]);\n  }\n\n  // Sigh, TypeScript can't figure out sourceLine and sourceColumn aren't nullish if source\n  // isn't nullish.\n  assert<number>(sourceLine);\n  assert<number>(sourceColumn);\n\n  const sourcesIndex = put(sources, source);\n  const namesIndex = name ? put(names, name) : NO_NAME;\n  if (sourcesIndex === sourcesContent.length) sourcesContent[sourcesIndex] = content ?? null;\n  // if (sourcesIndex === originalScopes.length) originalScopes[sourcesIndex] = [];\n\n  if (skipable && skipSource(line, index, sourcesIndex, sourceLine, sourceColumn, namesIndex)) {\n    return;\n  }\n\n  return insert(\n    line,\n    index,\n    name\n      ? [genColumn, sourcesIndex, sourceLine, sourceColumn, namesIndex]\n      : [genColumn, sourcesIndex, sourceLine, sourceColumn],\n  );\n}"
+    },
+    {
+      "name": "assert",
+      "params": [
+        {
+          "name": "_val",
+          "type": "unknown",
+          "optional": false
+        }
+      ],
+      "returnType": "TSTypePredicate",
+      "body": "{\n  // noop.\n}"
+    },
+    {
+      "name": "getIndex",
+      "params": [
+        {
+          "name": "arr",
+          "type": "T[][]",
+          "optional": false
+        },
+        {
+          "name": "index",
+          "type": "number",
+          "optional": false
+        }
+      ],
+      "returnType": "T[]",
+      "body": "{\n  for (let i = arr.length; i <= index; i++) {\n    arr[i] = [];\n  }\n  return arr[index];\n}"
+    },
+    {
+      "name": "getColumnIndex",
+      "params": [
+        {
+          "name": "line",
+          "type": "SourceMapSegment[]",
+          "optional": false
+        },
+        {
+          "name": "genColumn",
+          "type": "number",
+          "optional": false
+        }
+      ],
+      "returnType": "number",
+      "body": "{\n  let index = line.length;\n  for (let i = index - 1; i >= 0; index = i--) {\n    const current = line[i];\n    if (genColumn >= current[COLUMN]) break;\n  }\n  return index;\n}"
+    },
+    {
+      "name": "insert",
+      "params": [
+        {
+          "name": "array",
+          "type": "T[]",
+          "optional": false
+        },
+        {
+          "name": "index",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "T",
+          "optional": false
+        }
+      ],
+      "returnType": "any",
+      "body": "{\n  for (let i = array.length; i > index; i--) {\n    array[i] = array[i - 1];\n  }\n  array[index] = value;\n}"
+    },
+    {
+      "name": "removeEmptyFinalLines",
+      "params": [
+        {
+          "name": "mappings",
+          "type": "SourceMapSegment[][]",
+          "optional": false
+        }
+      ],
+      "returnType": "any",
+      "body": "{\n  const { length } = mappings;\n  let len = length;\n  for (let i = len - 1; i >= 0; len = i, i--) {\n    if (mappings[i].length > 0) break;\n  }\n  if (len < length) mappings.length = len;\n}"
+    },
+    {
+      "name": "putAll",
+      "params": [
+        {
+          "name": "setarr",
+          "type": "SetArray<T>",
+          "optional": false
+        },
+        {
+          "name": "array",
+          "type": "T[]",
+          "optional": false
+        }
+      ],
+      "returnType": "any",
+      "body": "{\n  for (let i = 0; i < array.length; i++) put(setarr, array[i]);\n}"
+    },
+    {
+      "name": "skipSourceless",
+      "params": [
+        {
+          "name": "line",
+          "type": "SourceMapSegment[]",
+          "optional": false
+        },
+        {
+          "name": "index",
+          "type": "number",
+          "optional": false
+        }
+      ],
+      "returnType": "boolean",
+      "body": "{\n  // The start of a line is already sourceless, so adding a sourceless segment to the beginning\n  // doesn't generate any useful information.\n  if (index === 0) return true;\n\n  const prev = line[index - 1];\n  // If the previous segment is also sourceless, then adding another sourceless segment doesn't\n  // genrate any new information. Else, this segment will end the source/named segment and point to\n  // a sourceless position, which is useful.\n  return prev.length === 1;\n}"
+    },
+    {
+      "name": "skipSource",
+      "params": [
+        {
+          "name": "line",
+          "type": "SourceMapSegment[]",
+          "optional": false
+        },
+        {
+          "name": "index",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "sourcesIndex",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "sourceLine",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "sourceColumn",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "namesIndex",
+          "type": "number",
+          "optional": false
+        }
+      ],
+      "returnType": "boolean",
+      "body": "{\n  // A source/named segment at the start of a line gives position at that genColumn\n  if (index === 0) return false;\n\n  const prev = line[index - 1];\n\n  // If the previous segment is sourceless, then we're transitioning to a source.\n  if (prev.length === 1) return false;\n\n  // If the previous segment maps to the exact same source position, then this segment doesn't\n  // provide any new position information.\n  return (\n    sourcesIndex === prev[SOURCES_INDEX] &&\n    sourceLine === prev[SOURCE_LINE] &&\n    sourceColumn === prev[SOURCE_COLUMN] &&\n    namesIndex === (prev.length === 5 ? prev[NAMES_INDEX] : NO_NAME)\n  );\n}"
+    },
+    {
+      "name": "addMappingInternal",
+      "params": [
+        {
+          "name": "skipable",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "map",
+          "type": "GenMapping",
+          "optional": false
+        },
+        {
+          "name": "mapping",
+          "type": "object",
+          "optional": false
+        }
+      ],
+      "returnType": "any",
+      "body": "{\n  const { generated, source, original, name, content } = mapping;\n  if (!source) {\n    return addSegmentInternal(\n      skipable,\n      map,\n      generated.line - 1,\n      generated.column,\n      null,\n      null,\n      null,\n      null,\n      null,\n    );\n  }\n  assert<Pos>(original);\n  return addSegmentInternal(\n    skipable,\n    map,\n    generated.line - 1,\n    generated.column,\n    source as string,\n    original.line - 1,\n    original.column,\n    name,\n    content,\n  );\n}"
+    }
+  ],
+  "enums": [],
+  "imports": [
+    {
+      "source": "./set-array",
+      "specifiers": [
+        {
+          "type": "named",
+          "imported": "SetArray",
+          "local": "SetArray"
+        },
+        {
+          "type": "named",
+          "imported": "put",
+          "local": "put"
+        },
+        {
+          "type": "named",
+          "imported": "remove",
+          "local": "remove"
+        }
+      ]
+    },
+    {
+      "source": "@jridgewell/sourcemap-codec",
+      "specifiers": [
+        {
+          "type": "named",
+          "imported": "encode",
+          "local": "encode"
+        }
+      ]
+    },
+    {
+      "source": "@jridgewell/trace-mapping",
+      "specifiers": [
+        {
+          "type": "named",
+          "imported": "TraceMap",
+          "local": "TraceMap"
+        },
+        {
+          "type": "named",
+          "imported": "decodedMappings",
+          "local": "decodedMappings"
+        }
+      ]
+    },
+    {
+      "source": "./sourcemap-segment",
+      "specifiers": [
+        {
+          "type": "named",
+          "imported": "COLUMN",
+          "local": "COLUMN"
+        },
+        {
+          "type": "named",
+          "imported": "SOURCES_INDEX",
+          "local": "SOURCES_INDEX"
+        },
+        {
+          "type": "named",
+          "imported": "SOURCE_LINE",
+          "local": "SOURCE_LINE"
+        },
+        {
+          "type": "named",
+          "imported": "SOURCE_COLUMN",
+          "local": "SOURCE_COLUMN"
+        },
+        {
+          "type": "named",
+          "imported": "NAMES_INDEX",
+          "local": "NAMES_INDEX"
+        }
+      ]
+    },
+    {
+      "source": "@jridgewell/trace-mapping",
+      "specifiers": [
+        {
+          "type": "named",
+          "imported": "SourceMapInput",
+          "local": "SourceMapInput"
+        }
+      ]
+    },
+    {
+      "source": "./sourcemap-segment",
+      "specifiers": [
+        {
+          "type": "named",
+          "imported": "SourceMapSegment",
+          "local": "SourceMapSegment"
+        }
+      ]
+    },
+    {
+      "source": "./types",
+      "specifiers": [
+        {
+          "type": "named",
+          "imported": "DecodedSourceMap",
+          "local": "DecodedSourceMap"
+        },
+        {
+          "type": "named",
+          "imported": "EncodedSourceMap",
+          "local": "EncodedSourceMap"
+        },
+        {
+          "type": "named",
+          "imported": "Pos",
+          "local": "Pos"
+        },
+        {
+          "type": "named",
+          "imported": "Mapping",
+          "local": "Mapping"
+        }
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "type": "type",
+      "name": "Options"
+    },
+    {
+      "type": "class",
+      "name": "GenMapping"
+    },
+    {
+      "type": "function",
+      "name": "addSegment"
+    },
+    {
+      "type": "function",
+      "name": "addMapping"
+    },
+    {
+      "type": "variable",
+      "name": "maybeAddSegment",
+      "kind": "const"
+    },
+    {
+      "type": "variable",
+      "name": "maybeAddMapping",
+      "kind": "const"
+    },
+    {
+      "type": "function",
+      "name": "setSourceContent"
+    },
+    {
+      "type": "function",
+      "name": "setIgnore"
+    },
+    {
+      "type": "function",
+      "name": "toDecodedMap"
+    },
+    {
+      "type": "function",
+      "name": "toEncodedMap"
+    },
+    {
+      "type": "function",
+      "name": "fromMap"
+    },
+    {
+      "type": "function",
+      "name": "allMappings"
+    }
+  ]
+}

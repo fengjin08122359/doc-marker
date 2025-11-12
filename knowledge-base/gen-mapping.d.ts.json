@@ -1,0 +1,114 @@
+{
+  "name": "gen-mapping.d",
+  "filePath": "C:\\work\\doc-marker\\node_modules\\@jridgewell\\gen-mapping\\dist\\types\\gen-mapping.d.ts",
+  "description": "",
+  "interfaces": [],
+  "types": [
+    {
+      "name": "Options",
+      "type": "object"
+    }
+  ],
+  "classes": [
+    {
+      "name": "GenMapping",
+      "methods": [],
+      "properties": [
+        {
+          "name": "_names",
+          "type": "any",
+          "accessibility": "private"
+        },
+        {
+          "name": "_sources",
+          "type": "any",
+          "accessibility": "private"
+        },
+        {
+          "name": "_sourcesContent",
+          "type": "any",
+          "accessibility": "private"
+        },
+        {
+          "name": "_mappings",
+          "type": "any",
+          "accessibility": "private"
+        },
+        {
+          "name": "_ignoreList",
+          "type": "any",
+          "accessibility": "private"
+        },
+        {
+          "name": "file",
+          "type": "string | null | undefined",
+          "accessibility": "public"
+        },
+        {
+          "name": "sourceRoot",
+          "type": "string | null | undefined",
+          "accessibility": "public"
+        }
+      ]
+    }
+  ],
+  "functions": [],
+  "enums": [],
+  "imports": [
+    {
+      "source": "@jridgewell/trace-mapping",
+      "specifiers": [
+        {
+          "type": "named",
+          "imported": "SourceMapInput",
+          "local": "SourceMapInput"
+        }
+      ]
+    },
+    {
+      "source": "./types",
+      "specifiers": [
+        {
+          "type": "named",
+          "imported": "DecodedSourceMap",
+          "local": "DecodedSourceMap"
+        },
+        {
+          "type": "named",
+          "imported": "EncodedSourceMap",
+          "local": "EncodedSourceMap"
+        },
+        {
+          "type": "named",
+          "imported": "Pos",
+          "local": "Pos"
+        },
+        {
+          "type": "named",
+          "imported": "Mapping",
+          "local": "Mapping"
+        }
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "type": "type",
+      "name": "Options"
+    },
+    {
+      "type": "class",
+      "name": "GenMapping"
+    },
+    {
+      "type": "variable",
+      "name": "maybeAddSegment",
+      "kind": "const"
+    },
+    {
+      "type": "variable",
+      "name": "maybeAddMapping",
+      "kind": "const"
+    }
+  ]
+}

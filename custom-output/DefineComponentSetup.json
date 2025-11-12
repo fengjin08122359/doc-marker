@@ -1,0 +1,63 @@
+{
+  "name": "DefineComponentSetup",
+  "filePath": "C:\\work\\doc-marker\\src\\DefineComponentSetup.vue",
+  "description": "",
+  "props": [
+    {
+      "name": "title",
+      "type": "String",
+      "required": true
+    },
+    {
+      "name": "initialCount",
+      "type": "Number",
+      "required": false
+    }
+  ],
+  "data": [
+    {
+      "name": "message",
+      "type": "ref"
+    },
+    {
+      "name": "count",
+      "type": "ref"
+    },
+    {
+      "name": "doubledCount",
+      "type": "computed"
+    }
+  ],
+  "computed": [],
+  "methods": [
+    {
+      "name": "handleClick",
+      "type": "function",
+      "body": "\n  emits: ['change', 'update'],\n  setup(props, { emit }) {\n    // Reactive data\n    const message = ref('Hello from defineComponent setup')\n    const count = ref(props.initialCount)\n\n    // Computed\n    const doubledCount = computed(() => count.value * 2)\n"
+    },
+    {
+      "name": "handleAsyncAction",
+      "type": "function",
+      "body": "\n      count.value++\n      message.value = `Button clicked ${count.value} times`\n      \n      // Emit event with data\n      emit('change', {\n        count: count.value,\n        message: message.value\n      })\n    }\n\n    c"
+    },
+    {
+      "name": "handleAsyncAction",
+      "type": "async-function",
+      "body": "\n      count.value++\n      message.value = `Button clicked ${count.value} times`\n      \n      // Emit event with data\n      emit('change', {\n        count: count.value,\n        message: message.value\n      })\n    }\n\n    c"
+    },
+    {
+      "name": "reset",
+      "type": "function",
+      "body": "\n      try {\n        // Simulate async operation\n     "
+    }
+  ],
+  "emits": [
+    "change",
+    "update"
+  ],
+  "slots": [],
+  "composables": [],
+  "setup": {
+    "body": "\n    title: {\n      type: String,\n      required: true\n    },\n    initialCount: {\n      type: Number,\n      default: 0\n    }\n  },\n  emits: ['change', 'update'],\n  setup(props, { emit }) {\n    // Reactive data\n    const message = ref('Hello from defineComponent setup')\n    const count = ref(props.initialCount)\n\n    // Computed\n    const doubledCount = computed(() => count.value * 2)\n\n    // Methods\n    const handleClick = () => {\n      count.value++\n      message.value = `Button clicked ${count.value} times`\n      \n      // Emit event with data\n      emit('change', {\n        count: count.value,\n        message: message.value\n      })\n    }\n\n    const handleAsyncAction = async () => {\n      message.value = 'Loading...'\n      \n      try {\n        // Simulate async operation\n        await new Promise(resolve => setTimeout(resolve, 1000))\n        message.value = 'Async action completed'\n      } catch (error) {\n        message.value = 'Error occurred'\n        console.error('Async action failed:', error)\n      }\n    }\n\n    const reset = () => {\n      count.value = props.initialCount\n      message.value = 'Component reset'\n   "
+  }
+}

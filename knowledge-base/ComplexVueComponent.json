@@ -1,0 +1,44 @@
+{
+  "name": "ComplexVueComponent",
+  "filePath": "C:\\work\\doc-marker\\src\\ComplexVueComponent.vue",
+  "description": "",
+  "props": [
+    {
+      "name": "title",
+      "type": "String",
+      "required": true
+    },
+    {
+      "name": "initialCount",
+      "type": "Number",
+      "required": false
+    }
+  ],
+  "data": [],
+  "computed": [
+    {
+      "name": "doubledCount",
+      "type": "computed"
+    }
+  ],
+  "methods": [
+    {
+      "name": "handleClick",
+      "type": "method",
+      "body": ""
+    },
+    {
+      "name": "handleAsyncAction",
+      "type": "method",
+      "body": ""
+    },
+    {
+      "name": "reset",
+      "type": "method",
+      "body": ""
+    }
+  ],
+  "emits": [],
+  "slots": [],
+  "composables": []
+}

@@ -1,0 +1,374 @@
+{
+  "name": "types",
+  "filePath": "C:\\work\\doc-marker\\node_modules\\@jridgewell\\trace-mapping\\src\\types.ts",
+  "description": "",
+  "interfaces": [
+    {
+      "name": "SourceMapV3",
+      "properties": [
+        {
+          "name": "file",
+          "type": "string | null",
+          "optional": true
+        },
+        {
+          "name": "names",
+          "type": "string[]",
+          "optional": false
+        },
+        {
+          "name": "sourceRoot",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "sources",
+          "type": "(string | null)[]",
+          "optional": false
+        },
+        {
+          "name": "sourcesContent",
+          "type": "(string | null)[]",
+          "optional": true
+        },
+        {
+          "name": "version",
+          "type": "3",
+          "optional": false
+        },
+        {
+          "name": "ignoreList",
+          "type": "number[]",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "EncodedSourceMap",
+      "properties": [
+        {
+          "name": "mappings",
+          "type": "string",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "DecodedSourceMap",
+      "properties": [
+        {
+          "name": "mappings",
+          "type": "SourceMapSegment[][]",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "Section",
+      "properties": [
+        {
+          "name": "offset",
+          "type": "object",
+          "optional": false
+        },
+        {
+          "name": "map",
+          "type": "EncodedSourceMap | DecodedSourceMap | SectionedSourceMap",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "SectionedSourceMap",
+      "properties": [
+        {
+          "name": "file",
+          "type": "string | null",
+          "optional": true
+        },
+        {
+          "name": "sections",
+          "type": "Section[]",
+          "optional": false
+        },
+        {
+          "name": "version",
+          "type": "3",
+          "optional": false
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "OriginalMapping",
+      "type": "object"
+    },
+    {
+      "name": "InvalidOriginalMapping",
+      "type": "object"
+    },
+    {
+      "name": "GeneratedMapping",
+      "type": "object"
+    },
+    {
+      "name": "InvalidGeneratedMapping",
+      "type": "object"
+    },
+    {
+      "name": "Bias",
+      "type": "TSTypeQuery | TSTypeQuery"
+    },
+    {
+      "name": "XInput",
+      "type": "object"
+    },
+    {
+      "name": "EncodedSourceMapXInput",
+      "type": "EncodedSourceMap & XInput"
+    },
+    {
+      "name": "DecodedSourceMapXInput",
+      "type": "DecodedSourceMap & XInput"
+    },
+    {
+      "name": "SectionedSourceMapXInput",
+      "type": "Omit<SectionedSourceMap, \"sections\"> & object"
+    },
+    {
+      "name": "SectionXInput",
+      "type": "Omit<Section, \"map\"> & object"
+    },
+    {
+      "name": "SourceMapInput",
+      "type": "string | EncodedSourceMapXInput | DecodedSourceMapXInput | TraceMap"
+    },
+    {
+      "name": "SectionedSourceMapInput",
+      "type": "SourceMapInput | SectionedSourceMapXInput"
+    },
+    {
+      "name": "Needle",
+      "type": "object"
+    },
+    {
+      "name": "SourceNeedle",
+      "type": "object"
+    },
+    {
+      "name": "EachMapping",
+      "type": "object | object"
+    },
+    {
+      "name": "Ro",
+      "type": "TSConditionalType",
+      "typeParameters": [
+        "T"
+      ]
+    },
+    {
+      "name": "RoArray",
+      "type": "Ro<T>[]",
+      "typeParameters": [
+        "T"
+      ]
+    },
+    {
+      "name": "RoObject",
+      "type": "TSMappedType",
+      "typeParameters": [
+        "T"
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "name": "SourceMap",
+      "methods": [],
+      "properties": [
+        {
+          "name": "version",
+          "type": "TSIndexedAccessType",
+          "accessibility": "public"
+        },
+        {
+          "name": "file",
+          "type": "TSIndexedAccessType",
+          "accessibility": "public"
+        },
+        {
+          "name": "names",
+          "type": "TSIndexedAccessType",
+          "accessibility": "public"
+        },
+        {
+          "name": "sourceRoot",
+          "type": "TSIndexedAccessType",
+          "accessibility": "public"
+        },
+        {
+          "name": "sources",
+          "type": "TSIndexedAccessType",
+          "accessibility": "public"
+        },
+        {
+          "name": "sourcesContent",
+          "type": "TSIndexedAccessType",
+          "accessibility": "public"
+        },
+        {
+          "name": "resolvedSources",
+          "type": "TSIndexedAccessType",
+          "accessibility": "public"
+        },
+        {
+          "name": "ignoreList",
+          "type": "TSIndexedAccessType",
+          "accessibility": "public"
+        }
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "parse",
+      "params": [
+        {
+          "name": "map",
+          "type": "T",
+          "optional": false
+        }
+      ],
+      "returnType": "Exclude<T, string>",
+      "body": "{\n  return typeof map === 'string' ? JSON.parse(map) : (map as Exclude<T, string>);\n}"
+    }
+  ],
+  "enums": [],
+  "imports": [
+    {
+      "source": "./sourcemap-segment",
+      "specifiers": [
+        {
+          "type": "named",
+          "imported": "SourceMapSegment",
+          "local": "SourceMapSegment"
+        }
+      ]
+    },
+    {
+      "source": "./trace-mapping",
+      "specifiers": [
+        {
+          "type": "named",
+          "imported": "GREATEST_LOWER_BOUND",
+          "local": "GREATEST_LOWER_BOUND"
+        },
+        {
+          "type": "named",
+          "imported": "LEAST_UPPER_BOUND",
+          "local": "LEAST_UPPER_BOUND"
+        },
+        {
+          "type": "named",
+          "imported": "TraceMap",
+          "local": "TraceMap"
+        }
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "type": "interface",
+      "name": "SourceMapV3"
+    },
+    {
+      "type": "interface",
+      "name": "EncodedSourceMap"
+    },
+    {
+      "type": "interface",
+      "name": "DecodedSourceMap"
+    },
+    {
+      "type": "interface",
+      "name": "Section"
+    },
+    {
+      "type": "interface",
+      "name": "SectionedSourceMap"
+    },
+    {
+      "type": "type",
+      "name": "OriginalMapping"
+    },
+    {
+      "type": "type",
+      "name": "InvalidOriginalMapping"
+    },
+    {
+      "type": "type",
+      "name": "GeneratedMapping"
+    },
+    {
+      "type": "type",
+      "name": "InvalidGeneratedMapping"
+    },
+    {
+      "type": "type",
+      "name": "Bias"
+    },
+    {
+      "type": "type",
+      "name": "XInput"
+    },
+    {
+      "type": "type",
+      "name": "EncodedSourceMapXInput"
+    },
+    {
+      "type": "type",
+      "name": "DecodedSourceMapXInput"
+    },
+    {
+      "type": "type",
+      "name": "SectionedSourceMapXInput"
+    },
+    {
+      "type": "type",
+      "name": "SectionXInput"
+    },
+    {
+      "type": "type",
+      "name": "SourceMapInput"
+    },
+    {
+      "type": "type",
+      "name": "SectionedSourceMapInput"
+    },
+    {
+      "type": "type",
+      "name": "Needle"
+    },
+    {
+      "type": "type",
+      "name": "SourceNeedle"
+    },
+    {
+      "type": "type",
+      "name": "EachMapping"
+    },
+    {
+      "type": "class",
+      "name": "SourceMap"
+    },
+    {
+      "type": "type",
+      "name": "Ro"
+    },
+    {
+      "type": "function",
+      "name": "parse"
+    }
+  ]
+}

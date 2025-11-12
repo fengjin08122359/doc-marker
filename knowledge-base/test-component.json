@@ -1,0 +1,57 @@
+{
+  "name": "test-component",
+  "filePath": "C:\\work\\doc-marker\\test-component.vue",
+  "description": "",
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "count",
+      "type": "number",
+      "required": false
+    }
+  ],
+  "data": [
+    {
+      "name": "message",
+      "type": "ref"
+    },
+    {
+      "name": "doubledCount",
+      "type": "computed"
+    }
+  ],
+  "computed": [],
+  "methods": [
+    {
+      "name": "handleClick",
+      "type": "function",
+      "body": "\n// 使用组合式函数\nc"
+    }
+  ],
+  "emits": [
+    "",
+    ""
+  ],
+  "slots": [
+    "default",
+    "footer"
+  ],
+  "composables": [
+    {
+      "name": "ref",
+      "source": "vue"
+    },
+    {
+      "name": "computed",
+      "source": "vue"
+    },
+    {
+      "name": "useComposable",
+      "source": "./useComposable"
+    }
+  ]
+}

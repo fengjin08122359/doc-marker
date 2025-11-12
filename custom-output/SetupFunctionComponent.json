@@ -1,0 +1,53 @@
+{
+  "name": "SetupFunctionComponent",
+  "filePath": "C:\\work\\doc-marker\\src\\SetupFunctionComponent.vue",
+  "description": "",
+  "props": [],
+  "data": [
+    {
+      "name": "message",
+      "type": "ref"
+    },
+    {
+      "name": "count",
+      "type": "ref"
+    },
+    {
+      "name": "doubledCount",
+      "type": "computed"
+    }
+  ],
+  "computed": [],
+  "methods": [
+    {
+      "name": "handleClick",
+      "type": "function",
+      "body": "s(['change', 'update'])\n\n// Reactive data\nconst message = ref('Hello from setup function component')\nconst count = ref(props.initialCount)\n\n// Computed\nconst doubledCount = computed(() => count.value * 2)\n\n/"
+    },
+    {
+      "name": "handleAsyncAction",
+      "type": "function",
+      "body": "\n  message.value = `Button clicked ${count.value} times`\n  \n  // Emit event with data\n  emit('change', {\n    count: count.value,\n    message: message.value\n  })\n}\n\nasync function handleAsyncAction() {\n "
+    },
+    {
+      "name": "reset",
+      "type": "function",
+      "body": "\n    // Simulate async operation\n    await new Promise(resolve => setTimeout(resolve, 1000))\n "
+    }
+  ],
+  "emits": [
+    "change",
+    "update"
+  ],
+  "slots": [],
+  "composables": [
+    {
+      "name": "ref",
+      "source": "vue"
+    },
+    {
+      "name": "computed",
+      "source": "vue"
+    }
+  ]
+}

@@ -1,0 +1,820 @@
+{
+  "name": "trace-mapping",
+  "filePath": "C:\\work\\doc-marker\\node_modules\\@jridgewell\\trace-mapping\\src\\trace-mapping.ts",
+  "description": "",
+  "interfaces": [
+    {
+      "name": "PublicMap",
+      "properties": [
+        {
+          "name": "_encoded",
+          "type": "TSIndexedAccessType",
+          "optional": false
+        },
+        {
+          "name": "_decoded",
+          "type": "TSIndexedAccessType",
+          "optional": false
+        },
+        {
+          "name": "_decodedMemo",
+          "type": "TSIndexedAccessType",
+          "optional": false
+        },
+        {
+          "name": "_bySources",
+          "type": "TSIndexedAccessType",
+          "optional": false
+        },
+        {
+          "name": "_bySourceMemos",
+          "type": "TSIndexedAccessType",
+          "optional": false
+        }
+      ]
+    }
+  ],
+  "types": [],
+  "classes": [
+    {
+      "name": "TraceMap",
+      "methods": [
+        {
+          "name": "constructor",
+          "kind": "constructor",
+          "accessibility": "public"
+        }
+      ],
+      "properties": [
+        {
+          "name": "version",
+          "type": "TSIndexedAccessType",
+          "accessibility": "public"
+        },
+        {
+          "name": "file",
+          "type": "TSIndexedAccessType",
+          "accessibility": "public"
+        },
+        {
+          "name": "names",
+          "type": "TSIndexedAccessType",
+          "accessibility": "public"
+        },
+        {
+          "name": "sourceRoot",
+          "type": "TSIndexedAccessType",
+          "accessibility": "public"
+        },
+        {
+          "name": "sources",
+          "type": "TSIndexedAccessType",
+          "accessibility": "public"
+        },
+        {
+          "name": "sourcesContent",
+          "type": "TSIndexedAccessType",
+          "accessibility": "public"
+        },
+        {
+          "name": "ignoreList",
+          "type": "TSIndexedAccessType",
+          "accessibility": "public"
+        },
+        {
+          "name": "resolvedSources",
+          "type": "string[]",
+          "accessibility": "public"
+        },
+        {
+          "name": "_encoded",
+          "type": "string | undefined",
+          "accessibility": "private"
+        },
+        {
+          "name": "_decoded",
+          "type": "SourceMapSegment[][] | undefined",
+          "accessibility": "private"
+        },
+        {
+          "name": "_decodedMemo",
+          "type": "MemoState",
+          "accessibility": "private"
+        },
+        {
+          "name": "_bySources",
+          "type": "Source[] | undefined",
+          "accessibility": "private"
+        },
+        {
+          "name": "_bySourceMemos",
+          "type": "MemoState[] | undefined",
+          "accessibility": "private"
+        }
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "cast",
+      "params": [
+        {
+          "name": "map",
+          "type": "unknown",
+          "optional": false
+        }
+      ],
+      "returnType": "PublicMap",
+      "body": "{\n  return map as any;\n}"
+    },
+    {
+      "name": "encodedMappings",
+      "params": [
+        {
+          "name": "map",
+          "type": "TraceMap",
+          "optional": false
+        }
+      ],
+      "returnType": "TSIndexedAccessType",
+      "body": "{\n  return (cast(map)._encoded ??= encode(cast(map)._decoded!));\n}"
+    },
+    {
+      "name": "decodedMappings",
+      "params": [
+        {
+          "name": "map",
+          "type": "TraceMap",
+          "optional": false
+        }
+      ],
+      "returnType": "Readonly<TSIndexedAccessType>",
+      "body": "{\n  return (cast(map)._decoded ||= decode(cast(map)._encoded!));\n}"
+    },
+    {
+      "name": "traceSegment",
+      "params": [
+        {
+          "name": "map",
+          "type": "TraceMap",
+          "optional": false
+        },
+        {
+          "name": "line",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "column",
+          "type": "number",
+          "optional": false
+        }
+      ],
+      "returnType": "Readonly<SourceMapSegment> | null",
+      "body": "{\n  const decoded = decodedMappings(map);\n\n  // It's common for parent source maps to have pointers to lines that have no\n  // mapping (like a \"//# sourceMappingURL=\") at the end of the child file.\n  if (line >= decoded.length) return null;\n\n  const segments = decoded[line];\n  const index = traceSegmentInternal(\n    segments,\n    cast(map)._decodedMemo,\n    line,\n    column,\n    GREATEST_LOWER_BOUND,\n  );\n\n  return index === -1 ? null : segments[index];\n}"
+    },
+    {
+      "name": "originalPositionFor",
+      "params": [
+        {
+          "name": "map",
+          "type": "TraceMap",
+          "optional": false
+        },
+        {
+          "name": "needle",
+          "type": "Needle",
+          "optional": false
+        }
+      ],
+      "returnType": "OriginalMapping | InvalidOriginalMapping",
+      "body": "{\n  let { line, column, bias } = needle;\n  line--;\n  if (line < 0) throw new Error(LINE_GTR_ZERO);\n  if (column < 0) throw new Error(COL_GTR_EQ_ZERO);\n\n  const decoded = decodedMappings(map);\n\n  // It's common for parent source maps to have pointers to lines that have no\n  // mapping (like a \"//# sourceMappingURL=\") at the end of the child file.\n  if (line >= decoded.length) return OMapping(null, null, null, null);\n\n  const segments = decoded[line];\n  const index = traceSegmentInternal(\n    segments,\n    cast(map)._decodedMemo,\n    line,\n    column,\n    bias || GREATEST_LOWER_BOUND,\n  );\n\n  if (index === -1) return OMapping(null, null, null, null);\n\n  const segment = segments[index];\n  if (segment.length === 1) return OMapping(null, null, null, null);\n\n  const { names, resolvedSources } = map;\n  return OMapping(\n    resolvedSources[segment[SOURCES_INDEX]],\n    segment[SOURCE_LINE] + 1,\n    segment[SOURCE_COLUMN],\n    segment.length === 5 ? names[segment[NAMES_INDEX]] : null,\n  );\n}"
+    },
+    {
+      "name": "generatedPositionFor",
+      "params": [
+        {
+          "name": "map",
+          "type": "TraceMap",
+          "optional": false
+        },
+        {
+          "name": "needle",
+          "type": "SourceNeedle",
+          "optional": false
+        }
+      ],
+      "returnType": "GeneratedMapping | InvalidGeneratedMapping",
+      "body": "{\n  const { source, line, column, bias } = needle;\n  return generatedPosition(map, source, line, column, bias || GREATEST_LOWER_BOUND, false);\n}"
+    },
+    {
+      "name": "allGeneratedPositionsFor",
+      "params": [
+        {
+          "name": "map",
+          "type": "TraceMap",
+          "optional": false
+        },
+        {
+          "name": "needle",
+          "type": "SourceNeedle",
+          "optional": false
+        }
+      ],
+      "returnType": "GeneratedMapping[]",
+      "body": "{\n  const { source, line, column, bias } = needle;\n  // SourceMapConsumer uses LEAST_UPPER_BOUND for some reason, so we follow suit.\n  return generatedPosition(map, source, line, column, bias || LEAST_UPPER_BOUND, true);\n}"
+    },
+    {
+      "name": "eachMapping",
+      "params": [
+        {
+          "name": "map",
+          "type": "TraceMap",
+          "optional": false
+        },
+        {
+          "name": "cb",
+          "type": "function",
+          "optional": false
+        }
+      ],
+      "returnType": "void",
+      "body": "{\n  const decoded = decodedMappings(map);\n  const { names, resolvedSources } = map;\n\n  for (let i = 0; i < decoded.length; i++) {\n    const line = decoded[i];\n    for (let j = 0; j < line.length; j++) {\n      const seg = line[j];\n\n      const generatedLine = i + 1;\n      const generatedColumn = seg[0];\n      let source = null;\n      let originalLine = null;\n      let originalColumn = null;\n      let name = null;\n      if (seg.length !== 1) {\n        source = resolvedSources[seg[1]];\n        originalLine = seg[2] + 1;\n        originalColumn = seg[3];\n      }\n      if (seg.length === 5) name = names[seg[4]];\n\n      cb({\n        generatedLine,\n        generatedColumn,\n        source,\n        originalLine,\n        originalColumn,\n        name,\n      } as EachMapping);\n    }\n  }\n}"
+    },
+    {
+      "name": "sourceIndex",
+      "params": [
+        {
+          "name": "map",
+          "type": "TraceMap",
+          "optional": false
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "optional": false
+        }
+      ],
+      "returnType": "number",
+      "body": "{\n  const { sources, resolvedSources } = map;\n  let index = sources.indexOf(source);\n  if (index === -1) index = resolvedSources.indexOf(source);\n  return index;\n}"
+    },
+    {
+      "name": "sourceContentFor",
+      "params": [
+        {
+          "name": "map",
+          "type": "TraceMap",
+          "optional": false
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "optional": false
+        }
+      ],
+      "returnType": "string | null",
+      "body": "{\n  const { sourcesContent } = map;\n  if (sourcesContent == null) return null;\n  const index = sourceIndex(map, source);\n  return index === -1 ? null : sourcesContent[index];\n}"
+    },
+    {
+      "name": "isIgnored",
+      "params": [
+        {
+          "name": "map",
+          "type": "TraceMap",
+          "optional": false
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "optional": false
+        }
+      ],
+      "returnType": "boolean",
+      "body": "{\n  const { ignoreList } = map;\n  if (ignoreList == null) return false;\n  const index = sourceIndex(map, source);\n  return index === -1 ? false : ignoreList.includes(index);\n}"
+    },
+    {
+      "name": "presortedDecodedMap",
+      "params": [
+        {
+          "name": "map",
+          "type": "DecodedSourceMap",
+          "optional": false
+        },
+        {
+          "name": "mapUrl",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "returnType": "TraceMap",
+      "body": "{\n  const tracer = new TraceMap(clone(map, []), mapUrl);\n  cast(tracer)._decoded = map.mappings;\n  return tracer;\n}"
+    },
+    {
+      "name": "decodedMap",
+      "params": [
+        {
+          "name": "map",
+          "type": "TraceMap",
+          "optional": false
+        }
+      ],
+      "returnType": "Omit<DecodedSourceMap, \"mappings\"> & object",
+      "body": "{\n  return clone(map, decodedMappings(map));\n}"
+    },
+    {
+      "name": "encodedMap",
+      "params": [
+        {
+          "name": "map",
+          "type": "TraceMap",
+          "optional": false
+        }
+      ],
+      "returnType": "EncodedSourceMap",
+      "body": "{\n  return clone(map, encodedMappings(map));\n}"
+    },
+    {
+      "name": "clone",
+      "params": [
+        {
+          "name": "map",
+          "type": "TraceMap | DecodedSourceMap",
+          "optional": false
+        },
+        {
+          "name": "mappings",
+          "type": "T",
+          "optional": false
+        }
+      ],
+      "returnType": "TSConditionalType",
+      "body": "{\n  return {\n    version: map.version,\n    file: map.file,\n    names: map.names,\n    sourceRoot: map.sourceRoot,\n    sources: map.sources,\n    sourcesContent: map.sourcesContent,\n    mappings,\n    ignoreList: map.ignoreList || (map as XInput).x_google_ignoreList,\n  } as any;\n}"
+    },
+    {
+      "name": "OMapping",
+      "params": [
+        {
+          "name": "source",
+          "type": "string | null",
+          "optional": false
+        },
+        {
+          "name": "line",
+          "type": "number | null",
+          "optional": false
+        },
+        {
+          "name": "column",
+          "type": "number | null",
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "string | null",
+          "optional": false
+        }
+      ],
+      "returnType": "OriginalMapping | InvalidOriginalMapping",
+      "body": "{\n  return { source, line, column, name } as any;\n}"
+    },
+    {
+      "name": "GMapping",
+      "params": [
+        {
+          "name": "line",
+          "type": "number | null",
+          "optional": false
+        },
+        {
+          "name": "column",
+          "type": "number | null",
+          "optional": false
+        }
+      ],
+      "returnType": "GeneratedMapping | InvalidGeneratedMapping",
+      "body": "{\n  return { line, column } as any;\n}"
+    },
+    {
+      "name": "traceSegmentInternal",
+      "params": [
+        {
+          "name": "segments",
+          "type": "SourceMapSegment[] | ReverseSegment[]",
+          "optional": false
+        },
+        {
+          "name": "memo",
+          "type": "MemoState",
+          "optional": false
+        },
+        {
+          "name": "line",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "column",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "bias",
+          "type": "Bias",
+          "optional": false
+        }
+      ],
+      "returnType": "number",
+      "body": "{\n  let index = memoizedBinarySearch(segments, column, memo, line);\n  if (bsFound) {\n    index = (bias === LEAST_UPPER_BOUND ? upperBound : lowerBound)(segments, column, index);\n  } else if (bias === LEAST_UPPER_BOUND) index++;\n\n  if (index === -1 || index === segments.length) return -1;\n  return index;\n}"
+    },
+    {
+      "name": "sliceGeneratedPositions",
+      "params": [
+        {
+          "name": "segments",
+          "type": "ReverseSegment[]",
+          "optional": false
+        },
+        {
+          "name": "memo",
+          "type": "MemoState",
+          "optional": false
+        },
+        {
+          "name": "line",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "column",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "bias",
+          "type": "Bias",
+          "optional": false
+        }
+      ],
+      "returnType": "GeneratedMapping[]",
+      "body": "{\n  let min = traceSegmentInternal(segments, memo, line, column, GREATEST_LOWER_BOUND);\n\n  // We ignored the bias when tracing the segment so that we're guarnateed to find the first (in\n  // insertion order) segment that matched. Even if we did respect the bias when tracing, we would\n  // still need to call `lowerBound()` to find the first segment, which is slower than just looking\n  // for the GREATEST_LOWER_BOUND to begin with. The only difference that matters for us is when the\n  // binary search didn't match, in which case GREATEST_LOWER_BOUND just needs to increment to\n  // match LEAST_UPPER_BOUND.\n  if (!bsFound && bias === LEAST_UPPER_BOUND) min++;\n\n  if (min === -1 || min === segments.length) return [];\n\n  // We may have found the segment that started at an earlier column. If this is the case, then we\n  // need to slice all generated segments that match _that_ column, because all such segments span\n  // to our desired column.\n  const matchedColumn = bsFound ? column : segments[min][COLUMN];\n\n  // The binary search is not guaranteed to find the lower bound when a match wasn't found.\n  if (!bsFound) min = lowerBound(segments, matchedColumn, min);\n  const max = upperBound(segments, matchedColumn, min);\n\n  const result = [];\n  for (; min <= max; min++) {\n    const segment = segments[min];\n    result.push(GMapping(segment[REV_GENERATED_LINE] + 1, segment[REV_GENERATED_COLUMN]));\n  }\n  return result;\n}"
+    },
+    {
+      "name": "generatedPosition",
+      "params": [
+        {
+          "name": "map",
+          "type": "TraceMap",
+          "optional": false
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "line",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "column",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "bias",
+          "type": "Bias",
+          "optional": false
+        },
+        {
+          "name": "all",
+          "type": "boolean",
+          "optional": false
+        }
+      ],
+      "returnType": "GeneratedMapping | InvalidGeneratedMapping | GeneratedMapping[]",
+      "body": "{\n  line--;\n  if (line < 0) throw new Error(LINE_GTR_ZERO);\n  if (column < 0) throw new Error(COL_GTR_EQ_ZERO);\n\n  const { sources, resolvedSources } = map;\n  let sourceIndex = sources.indexOf(source);\n  if (sourceIndex === -1) sourceIndex = resolvedSources.indexOf(source);\n  if (sourceIndex === -1) return all ? [] : GMapping(null, null);\n\n  const bySourceMemos = (cast(map)._bySourceMemos ||= sources.map(memoizedState));\n  const generated = (cast(map)._bySources ||= buildBySources(decodedMappings(map), bySourceMemos));\n\n  const segments = generated[sourceIndex][line];\n  if (segments == null) return all ? [] : GMapping(null, null);\n\n  const memo = bySourceMemos[sourceIndex];\n\n  if (all) return sliceGeneratedPositions(segments, memo, line, column, bias);\n\n  const index = traceSegmentInternal(segments, memo, line, column, bias);\n  if (index === -1) return GMapping(null, null);\n\n  const segment = segments[index];\n  return GMapping(segment[REV_GENERATED_LINE] + 1, segment[REV_GENERATED_COLUMN]);\n}"
+    }
+  ],
+  "enums": [],
+  "imports": [
+    {
+      "source": "@jridgewell/sourcemap-codec",
+      "specifiers": [
+        {
+          "type": "named",
+          "imported": "encode",
+          "local": "encode"
+        },
+        {
+          "type": "named",
+          "imported": "decode",
+          "local": "decode"
+        }
+      ]
+    },
+    {
+      "source": "./resolve",
+      "specifiers": [
+        {
+          "type": "default",
+          "local": "resolver"
+        }
+      ]
+    },
+    {
+      "source": "./sort",
+      "specifiers": [
+        {
+          "type": "default",
+          "local": "maybeSort"
+        }
+      ]
+    },
+    {
+      "source": "./by-source",
+      "specifiers": [
+        {
+          "type": "default",
+          "local": "buildBySources"
+        }
+      ]
+    },
+    {
+      "source": "./binary-search",
+      "specifiers": [
+        {
+          "type": "named",
+          "imported": "memoizedState",
+          "local": "memoizedState"
+        },
+        {
+          "type": "named",
+          "imported": "memoizedBinarySearch",
+          "local": "memoizedBinarySearch"
+        },
+        {
+          "type": "named",
+          "imported": "upperBound",
+          "local": "upperBound"
+        },
+        {
+          "type": "named",
+          "imported": "lowerBound",
+          "local": "lowerBound"
+        },
+        {
+          "type": "named",
+          "imported": "found",
+          "local": "bsFound"
+        }
+      ]
+    },
+    {
+      "source": "./sourcemap-segment",
+      "specifiers": [
+        {
+          "type": "named",
+          "imported": "COLUMN",
+          "local": "COLUMN"
+        },
+        {
+          "type": "named",
+          "imported": "SOURCES_INDEX",
+          "local": "SOURCES_INDEX"
+        },
+        {
+          "type": "named",
+          "imported": "SOURCE_LINE",
+          "local": "SOURCE_LINE"
+        },
+        {
+          "type": "named",
+          "imported": "SOURCE_COLUMN",
+          "local": "SOURCE_COLUMN"
+        },
+        {
+          "type": "named",
+          "imported": "NAMES_INDEX",
+          "local": "NAMES_INDEX"
+        },
+        {
+          "type": "named",
+          "imported": "REV_GENERATED_LINE",
+          "local": "REV_GENERATED_LINE"
+        },
+        {
+          "type": "named",
+          "imported": "REV_GENERATED_COLUMN",
+          "local": "REV_GENERATED_COLUMN"
+        }
+      ]
+    },
+    {
+      "source": "./types",
+      "specifiers": [
+        {
+          "type": "named",
+          "imported": "parse",
+          "local": "parse"
+        }
+      ]
+    },
+    {
+      "source": "./sourcemap-segment",
+      "specifiers": [
+        {
+          "type": "named",
+          "imported": "SourceMapSegment",
+          "local": "SourceMapSegment"
+        },
+        {
+          "type": "named",
+          "imported": "ReverseSegment",
+          "local": "ReverseSegment"
+        }
+      ]
+    },
+    {
+      "source": "./types",
+      "specifiers": [
+        {
+          "type": "named",
+          "imported": "SourceMapV3",
+          "local": "SourceMapV3"
+        },
+        {
+          "type": "named",
+          "imported": "DecodedSourceMap",
+          "local": "DecodedSourceMap"
+        },
+        {
+          "type": "named",
+          "imported": "EncodedSourceMap",
+          "local": "EncodedSourceMap"
+        },
+        {
+          "type": "named",
+          "imported": "InvalidOriginalMapping",
+          "local": "InvalidOriginalMapping"
+        },
+        {
+          "type": "named",
+          "imported": "OriginalMapping",
+          "local": "OriginalMapping"
+        },
+        {
+          "type": "named",
+          "imported": "InvalidGeneratedMapping",
+          "local": "InvalidGeneratedMapping"
+        },
+        {
+          "type": "named",
+          "imported": "GeneratedMapping",
+          "local": "GeneratedMapping"
+        },
+        {
+          "type": "named",
+          "imported": "SourceMapInput",
+          "local": "SourceMapInput"
+        },
+        {
+          "type": "named",
+          "imported": "Needle",
+          "local": "Needle"
+        },
+        {
+          "type": "named",
+          "imported": "SourceNeedle",
+          "local": "SourceNeedle"
+        },
+        {
+          "type": "named",
+          "imported": "SourceMap",
+          "local": "SourceMap"
+        },
+        {
+          "type": "named",
+          "imported": "EachMapping",
+          "local": "EachMapping"
+        },
+        {
+          "type": "named",
+          "imported": "Bias",
+          "local": "Bias"
+        },
+        {
+          "type": "named",
+          "imported": "XInput",
+          "local": "XInput"
+        },
+        {
+          "type": "named",
+          "imported": "SectionedSourceMap",
+          "local": "SectionedSourceMap"
+        },
+        {
+          "type": "named",
+          "imported": "Ro",
+          "local": "Ro"
+        }
+      ]
+    },
+    {
+      "source": "./by-source",
+      "specifiers": [
+        {
+          "type": "named",
+          "imported": "Source",
+          "local": "Source"
+        }
+      ]
+    },
+    {
+      "source": "./binary-search",
+      "specifiers": [
+        {
+          "type": "named",
+          "imported": "MemoState",
+          "local": "MemoState"
+        }
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "type": "re-export",
+      "source": "./sourcemap-segment"
+    },
+    {
+      "type": "re-export",
+      "source": "./types"
+    },
+    {
+      "type": "variable",
+      "name": "LEAST_UPPER_BOUND",
+      "kind": "const"
+    },
+    {
+      "type": "variable",
+      "name": "GREATEST_LOWER_BOUND",
+      "kind": "const"
+    },
+    {
+      "type": "re-export",
+      "source": "./flatten-map"
+    },
+    {
+      "type": "class",
+      "name": "TraceMap"
+    },
+    {
+      "type": "function",
+      "name": "encodedMappings"
+    },
+    {
+      "type": "function",
+      "name": "decodedMappings"
+    },
+    {
+      "type": "function",
+      "name": "traceSegment"
+    },
+    {
+      "type": "function",
+      "name": "originalPositionFor"
+    },
+    {
+      "type": "function",
+      "name": "generatedPositionFor"
+    },
+    {
+      "type": "function",
+      "name": "allGeneratedPositionsFor"
+    },
+    {
+      "type": "function",
+      "name": "eachMapping"
+    },
+    {
+      "type": "function",
+      "name": "sourceContentFor"
+    },
+    {
+      "type": "function",
+      "name": "isIgnored"
+    },
+    {
+      "type": "function",
+      "name": "presortedDecodedMap"
+    },
+    {
+      "type": "function",
+      "name": "decodedMap"
+    },
+    {
+      "type": "function",
+      "name": "encodedMap"
+    }
+  ]
+}

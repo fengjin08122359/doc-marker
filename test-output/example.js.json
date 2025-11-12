@@ -1,0 +1,82 @@
+{
+  "name": "example",
+  "filePath": "C:\\work\\doc-marker\\src\\example.js",
+  "description": "",
+  "functions": [
+    {
+      "name": "add",
+      "params": [
+        {
+          "name": "a",
+          "type": "any"
+        },
+        {
+          "name": "b",
+          "type": "any"
+        }
+      ],
+      "returnType": "any",
+      "body": "{\n  // 函数体内容\n}"
+    },
+    {
+      "name": "sum",
+      "params": [
+        {
+          "name": "numbers",
+          "type": "any"
+        }
+      ],
+      "returnType": "any",
+      "body": "{\n  // 函数体内容\n}"
+    }
+  ],
+  "classes": [
+    {
+      "name": "Calculator",
+      "methods": [
+        {
+          "name": "constructor",
+          "kind": "constructor",
+          "static": false
+        },
+        {
+          "name": "add",
+          "kind": "method",
+          "static": false
+        },
+        {
+          "name": "getHistory",
+          "kind": "method",
+          "static": false
+        },
+        {
+          "name": "clearHistory",
+          "kind": "method",
+          "static": false
+        }
+      ]
+    }
+  ],
+  "variables": [
+    {
+      "name": "subtract",
+      "kind": "const",
+      "init": "ArrowFunctionExpression"
+    },
+    {
+      "name": "result",
+      "kind": "let",
+      "init": "NumericLiteral"
+    },
+    {
+      "name": "num",
+      "kind": "const",
+      "init": null
+    },
+    {
+      "name": "result",
+      "kind": "const",
+      "init": "BinaryExpression"
+    }
+  ]
+}

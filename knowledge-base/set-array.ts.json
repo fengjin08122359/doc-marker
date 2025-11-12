@@ -1,0 +1,156 @@
+{
+  "name": "set-array",
+  "filePath": "C:\\work\\doc-marker\\node_modules\\@jridgewell\\gen-mapping\\src\\set-array.ts",
+  "description": "",
+  "interfaces": [
+    {
+      "name": "PublicSet",
+      "properties": [
+        {
+          "name": "array",
+          "type": "T[]",
+          "optional": false
+        },
+        {
+          "name": "_indexes",
+          "type": "TSIndexedAccessType",
+          "optional": false
+        }
+      ],
+      "typeParameters": [
+        "T"
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "Key",
+      "type": "string | number | TSSymbolKeyword"
+    }
+  ],
+  "classes": [
+    {
+      "name": "SetArray",
+      "methods": [
+        {
+          "name": "constructor",
+          "kind": "constructor",
+          "accessibility": "public"
+        }
+      ],
+      "properties": [
+        {
+          "name": "_indexes",
+          "type": "Record<T, number | undefined>",
+          "accessibility": "private"
+        },
+        {
+          "name": "array",
+          "type": "TSTypeOperator",
+          "accessibility": "public"
+        }
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "cast",
+      "params": [
+        {
+          "name": "set",
+          "type": "SetArray<T>",
+          "optional": false
+        }
+      ],
+      "returnType": "PublicSet<T>",
+      "body": "{\n  return set as any;\n}"
+    },
+    {
+      "name": "get",
+      "params": [
+        {
+          "name": "setarr",
+          "type": "SetArray<T>",
+          "optional": false
+        },
+        {
+          "name": "key",
+          "type": "T",
+          "optional": false
+        }
+      ],
+      "returnType": "number | undefined",
+      "body": "{\n  return cast(setarr)._indexes[key];\n}"
+    },
+    {
+      "name": "put",
+      "params": [
+        {
+          "name": "setarr",
+          "type": "SetArray<T>",
+          "optional": false
+        },
+        {
+          "name": "key",
+          "type": "T",
+          "optional": false
+        }
+      ],
+      "returnType": "number",
+      "body": "{\n  // The key may or may not be present. If it is present, it's a number.\n  const index = get(setarr, key);\n  if (index !== undefined) return index;\n\n  const { array, _indexes: indexes } = cast(setarr);\n\n  const length = array.push(key);\n  return (indexes[key] = length - 1);\n}"
+    },
+    {
+      "name": "pop",
+      "params": [
+        {
+          "name": "setarr",
+          "type": "SetArray<T>",
+          "optional": false
+        }
+      ],
+      "returnType": "void",
+      "body": "{\n  const { array, _indexes: indexes } = cast(setarr);\n  if (array.length === 0) return;\n\n  const last = array.pop()!;\n  indexes[last] = undefined;\n}"
+    },
+    {
+      "name": "remove",
+      "params": [
+        {
+          "name": "setarr",
+          "type": "SetArray<T>",
+          "optional": false
+        },
+        {
+          "name": "key",
+          "type": "T",
+          "optional": false
+        }
+      ],
+      "returnType": "void",
+      "body": "{\n  const index = get(setarr, key);\n  if (index === undefined) return;\n\n  const { array, _indexes: indexes } = cast(setarr);\n  for (let i = index + 1; i < array.length; i++) {\n    const k = array[i];\n    array[i - 1] = k;\n    indexes[k]!--;\n  }\n  indexes[key] = undefined;\n  array.pop();\n}"
+    }
+  ],
+  "enums": [],
+  "imports": [],
+  "exports": [
+    {
+      "type": "class",
+      "name": "SetArray"
+    },
+    {
+      "type": "function",
+      "name": "get"
+    },
+    {
+      "type": "function",
+      "name": "put"
+    },
+    {
+      "type": "function",
+      "name": "pop"
+    },
+    {
+      "type": "function",
+      "name": "remove"
+    }
+  ]
+}

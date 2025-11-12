@@ -1,0 +1,17 @@
+{
+  "name": "resolve-uri.d",
+  "filePath": "C:\\work\\doc-marker\\node_modules\\@jridgewell\\resolve-uri\\dist\\types\\resolve-uri.d.ts",
+  "description": "",
+  "interfaces": [],
+  "types": [],
+  "classes": [],
+  "functions": [],
+  "enums": [],
+  "imports": [],
+  "exports": [
+    {
+      "type": "default",
+      "declaration": "TSDeclareFunction"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "name": "by-source",
+  "filePath": "C:\\work\\doc-marker\\node_modules\\@jridgewell\\trace-mapping\\src\\by-source.ts",
+  "description": "",
+  "interfaces": [],
+  "types": [
+    {
+      "name": "Source",
+      "type": "ReverseSegment[][]"
+    }
+  ],
+  "classes": [],
+  "functions": [
+    {
+      "name": "buildBySources",
+      "params": [
+        {
+          "name": "decoded",
+          "type": "TSTypeOperator",
+          "optional": false
+        },
+        {
+          "name": "memos",
+          "type": "unknown[]",
+          "optional": false
+        }
+      ],
+      "returnType": "Source[]",
+      "body": "{\n  const sources: Source[] = memos.map(() => []);\n\n  for (let i = 0; i < decoded.length; i++) {\n    const line = decoded[i];\n    for (let j = 0; j < line.length; j++) {\n      const seg = line[j];\n      if (seg.length === 1) continue;\n\n      const sourceIndex = seg[SOURCES_INDEX];\n      const sourceLine = seg[SOURCE_LINE];\n      const sourceColumn = seg[SOURCE_COLUMN];\n\n      const source = sources[sourceIndex];\n      const segs = (source[sourceLine] ||= []);\n      segs.push([sourceColumn, i, seg[COLUMN]]);\n    }\n  }\n\n  for (let i = 0; i < sources.length; i++) {\n    const source = sources[i];\n    for (let j = 0; j < source.length; j++) {\n      const line = source[j];\n      if (line) line.sort(sortComparator);\n    }\n  }\n\n  return sources;\n}"
+    }
+  ],
+  "enums": [],
+  "imports": [
+    {
+      "source": "./sourcemap-segment",
+      "specifiers": [
+        {
+          "type": "named",
+          "imported": "COLUMN",
+          "local": "COLUMN"
+        },
+        {
+          "type": "named",
+          "imported": "SOURCES_INDEX",
+          "local": "SOURCES_INDEX"
+        },
+        {
+          "type": "named",
+          "imported": "SOURCE_LINE",
+          "local": "SOURCE_LINE"
+        },
+        {
+          "type": "named",
+          "imported": "SOURCE_COLUMN",
+          "local": "SOURCE_COLUMN"
+        }
+      ]
+    },
+    {
+      "source": "./sort",
+      "specifiers": [
+        {
+          "type": "named",
+          "imported": "sortComparator",
+          "local": "sortComparator"
+        }
+      ]
+    },
+    {
+      "source": "./sourcemap-segment",
+      "specifiers": [
+        {
+          "type": "named",
+          "imported": "ReverseSegment",
+          "local": "ReverseSegment"
+        },
+        {
+          "type": "named",
+          "imported": "SourceMapSegment",
+          "local": "SourceMapSegment"
+        }
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "type": "type",
+      "name": "Source"
+    },
+    {
+      "type": "default",
+      "declaration": "FunctionDeclaration"
+    }
+  ]
+}

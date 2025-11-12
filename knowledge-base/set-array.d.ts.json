@@ -1,0 +1,39 @@
+{
+  "name": "set-array.d",
+  "filePath": "C:\\work\\doc-marker\\node_modules\\@jridgewell\\gen-mapping\\dist\\types\\set-array.d.ts",
+  "description": "",
+  "interfaces": [],
+  "types": [
+    {
+      "name": "Key",
+      "type": "string | number | TSSymbolKeyword"
+    }
+  ],
+  "classes": [
+    {
+      "name": "SetArray",
+      "methods": [],
+      "properties": [
+        {
+          "name": "_indexes",
+          "type": "any",
+          "accessibility": "private"
+        },
+        {
+          "name": "array",
+          "type": "TSTypeOperator",
+          "accessibility": "public"
+        }
+      ]
+    }
+  ],
+  "functions": [],
+  "enums": [],
+  "imports": [],
+  "exports": [
+    {
+      "type": "class",
+      "name": "SetArray"
+    }
+  ]
+}

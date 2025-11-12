@@ -1,0 +1,14 @@
+{
+  "cacheVersion": "v1",
+  "localModules": [
+    {
+      "modulePath": "c:\\work\\doc-marker",
+      "moduleName": "doc-marker",
+      "depLocalModulePaths": [],
+      "depRemoteModulePaths": []
+    }
+  ],
+  "remoteModules": [],
+  "fileIndexes": {},
+  "files": []
+}

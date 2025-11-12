@@ -1,0 +1,274 @@
+{
+  "name": "scopes",
+  "filePath": "C:\\work\\doc-marker\\node_modules\\@jridgewell\\sourcemap-codec\\src\\scopes.ts",
+  "description": "",
+  "interfaces": [],
+  "types": [
+    {
+      "name": "Line",
+      "type": "number"
+    },
+    {
+      "name": "Column",
+      "type": "number"
+    },
+    {
+      "name": "Kind",
+      "type": "number"
+    },
+    {
+      "name": "Name",
+      "type": "number"
+    },
+    {
+      "name": "Var",
+      "type": "number"
+    },
+    {
+      "name": "SourcesIndex",
+      "type": "number"
+    },
+    {
+      "name": "ScopesIndex",
+      "type": "number"
+    },
+    {
+      "name": "Mix",
+      "type": "(A & O) | (B & O)",
+      "typeParameters": [
+        "A",
+        "B",
+        "O"
+      ]
+    },
+    {
+      "name": "OriginalScope",
+      "type": "Mix<TSTupleType, TSTupleType, object>"
+    },
+    {
+      "name": "GeneratedRange",
+      "type": "Mix<TSTupleType, TSTupleType, object>"
+    },
+    {
+      "name": "CallSite",
+      "type": "TSTupleType"
+    },
+    {
+      "name": "Binding",
+      "type": "BindingExpressionRange[]"
+    },
+    {
+      "name": "BindingExpressionRange",
+      "type": "TSTupleType | TSTupleType"
+    }
+  ],
+  "classes": [],
+  "functions": [
+    {
+      "name": "decodeOriginalScopes",
+      "params": [
+        {
+          "name": "input",
+          "type": "string",
+          "optional": false
+        }
+      ],
+      "returnType": "OriginalScope[]",
+      "body": "{\n  const { length } = input;\n  const reader = new StringReader(input);\n  const scopes: OriginalScope[] = [];\n  const stack: OriginalScope[] = [];\n  let line = 0;\n\n  for (; reader.pos < length; reader.pos++) {\n    line = decodeInteger(reader, line);\n    const column = decodeInteger(reader, 0);\n\n    if (!hasMoreVlq(reader, length)) {\n      const last = stack.pop()!;\n      last[2] = line;\n      last[3] = column;\n      continue;\n    }\n\n    const kind = decodeInteger(reader, 0);\n    const fields = decodeInteger(reader, 0);\n    const hasName = fields & 0b0001;\n\n    const scope: OriginalScope = (\n      hasName ? [line, column, 0, 0, kind, decodeInteger(reader, 0)] : [line, column, 0, 0, kind]\n    ) as OriginalScope;\n\n    let vars: Var[] = EMPTY;\n    if (hasMoreVlq(reader, length)) {\n      vars = [];\n      do {\n        const varsIndex = decodeInteger(reader, 0);\n        vars.push(varsIndex);\n      } while (hasMoreVlq(reader, length));\n    }\n    scope.vars = vars;\n\n    scopes.push(scope);\n    stack.push(scope);\n  }\n\n  return scopes;\n}"
+    },
+    {
+      "name": "encodeOriginalScopes",
+      "params": [
+        {
+          "name": "scopes",
+          "type": "OriginalScope[]",
+          "optional": false
+        }
+      ],
+      "returnType": "string",
+      "body": "{\n  const writer = new StringWriter();\n\n  for (let i = 0; i < scopes.length; ) {\n    i = _encodeOriginalScopes(scopes, i, writer, [0]);\n  }\n\n  return writer.flush();\n}"
+    },
+    {
+      "name": "_encodeOriginalScopes",
+      "params": [
+        {
+          "name": "scopes",
+          "type": "OriginalScope[]",
+          "optional": false
+        },
+        {
+          "name": "index",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "writer",
+          "type": "StringWriter",
+          "optional": false
+        },
+        {
+          "name": "state",
+          "type": "TSTupleType",
+          "optional": false
+        }
+      ],
+      "returnType": "number",
+      "body": "{\n  const scope = scopes[index];\n  const { 0: startLine, 1: startColumn, 2: endLine, 3: endColumn, 4: kind, vars } = scope;\n\n  if (index > 0) writer.write(comma);\n\n  state[0] = encodeInteger(writer, startLine, state[0]);\n  encodeInteger(writer, startColumn, 0);\n  encodeInteger(writer, kind, 0);\n\n  const fields = scope.length === 6 ? 0b0001 : 0;\n  encodeInteger(writer, fields, 0);\n  if (scope.length === 6) encodeInteger(writer, scope[5], 0);\n\n  for (const v of vars) {\n    encodeInteger(writer, v, 0);\n  }\n\n  for (index++; index < scopes.length; ) {\n    const next = scopes[index];\n    const { 0: l, 1: c } = next;\n    if (l > endLine || (l === endLine && c >= endColumn)) {\n      break;\n    }\n    index = _encodeOriginalScopes(scopes, index, writer, state);\n  }\n\n  writer.write(comma);\n  state[0] = encodeInteger(writer, endLine, state[0]);\n  encodeInteger(writer, endColumn, 0);\n\n  return index;\n}"
+    },
+    {
+      "name": "decodeGeneratedRanges",
+      "params": [
+        {
+          "name": "input",
+          "type": "string",
+          "optional": false
+        }
+      ],
+      "returnType": "GeneratedRange[]",
+      "body": "{\n  const { length } = input;\n  const reader = new StringReader(input);\n  const ranges: GeneratedRange[] = [];\n  const stack: GeneratedRange[] = [];\n\n  let genLine = 0;\n  let definitionSourcesIndex = 0;\n  let definitionScopeIndex = 0;\n  let callsiteSourcesIndex = 0;\n  let callsiteLine = 0;\n  let callsiteColumn = 0;\n  let bindingLine = 0;\n  let bindingColumn = 0;\n\n  do {\n    const semi = reader.indexOf(';');\n    let genColumn = 0;\n\n    for (; reader.pos < semi; reader.pos++) {\n      genColumn = decodeInteger(reader, genColumn);\n\n      if (!hasMoreVlq(reader, semi)) {\n        const last = stack.pop()!;\n        last[2] = genLine;\n        last[3] = genColumn;\n        continue;\n      }\n\n      const fields = decodeInteger(reader, 0);\n      const hasDefinition = fields & 0b0001;\n      const hasCallsite = fields & 0b0010;\n      const hasScope = fields & 0b0100;\n\n      let callsite: CallSite | null = null;\n      let bindings: Binding[] = EMPTY;\n      let range: GeneratedRange;\n      if (hasDefinition) {\n        const defSourcesIndex = decodeInteger(reader, definitionSourcesIndex);\n        definitionScopeIndex = decodeInteger(\n          reader,\n          definitionSourcesIndex === defSourcesIndex ? definitionScopeIndex : 0,\n        );\n\n        definitionSourcesIndex = defSourcesIndex;\n        range = [genLine, genColumn, 0, 0, defSourcesIndex, definitionScopeIndex] as GeneratedRange;\n      } else {\n        range = [genLine, genColumn, 0, 0] as GeneratedRange;\n      }\n\n      range.isScope = !!hasScope;\n\n      if (hasCallsite) {\n        const prevCsi = callsiteSourcesIndex;\n        const prevLine = callsiteLine;\n        callsiteSourcesIndex = decodeInteger(reader, callsiteSourcesIndex);\n        const sameSource = prevCsi === callsiteSourcesIndex;\n        callsiteLine = decodeInteger(reader, sameSource ? callsiteLine : 0);\n        callsiteColumn = decodeInteger(\n          reader,\n          sameSource && prevLine === callsiteLine ? callsiteColumn : 0,\n        );\n\n        callsite = [callsiteSourcesIndex, callsiteLine, callsiteColumn];\n      }\n      range.callsite = callsite;\n\n      if (hasMoreVlq(reader, semi)) {\n        bindings = [];\n        do {\n          bindingLine = genLine;\n          bindingColumn = genColumn;\n          const expressionsCount = decodeInteger(reader, 0);\n          let expressionRanges: BindingExpressionRange[];\n          if (expressionsCount < -1) {\n            expressionRanges = [[decodeInteger(reader, 0)]];\n            for (let i = -1; i > expressionsCount; i--) {\n              const prevBl = bindingLine;\n              bindingLine = decodeInteger(reader, bindingLine);\n              bindingColumn = decodeInteger(reader, bindingLine === prevBl ? bindingColumn : 0);\n              const expression = decodeInteger(reader, 0);\n              expressionRanges.push([expression, bindingLine, bindingColumn]);\n            }\n          } else {\n            expressionRanges = [[expressionsCount]];\n          }\n          bindings.push(expressionRanges);\n        } while (hasMoreVlq(reader, semi));\n      }\n      range.bindings = bindings;\n\n      ranges.push(range);\n      stack.push(range);\n    }\n\n    genLine++;\n    reader.pos = semi + 1;\n  } while (reader.pos < length);\n\n  return ranges;\n}"
+    },
+    {
+      "name": "encodeGeneratedRanges",
+      "params": [
+        {
+          "name": "ranges",
+          "type": "GeneratedRange[]",
+          "optional": false
+        }
+      ],
+      "returnType": "string",
+      "body": "{\n  if (ranges.length === 0) return '';\n\n  const writer = new StringWriter();\n\n  for (let i = 0; i < ranges.length; ) {\n    i = _encodeGeneratedRanges(ranges, i, writer, [0, 0, 0, 0, 0, 0, 0]);\n  }\n\n  return writer.flush();\n}"
+    },
+    {
+      "name": "_encodeGeneratedRanges",
+      "params": [
+        {
+          "name": "ranges",
+          "type": "GeneratedRange[]",
+          "optional": false
+        },
+        {
+          "name": "index",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "writer",
+          "type": "StringWriter",
+          "optional": false
+        },
+        {
+          "name": "state",
+          "type": "TSTupleType",
+          "optional": false
+        }
+      ],
+      "returnType": "number",
+      "body": "{\n  const range = ranges[index];\n  const {\n    0: startLine,\n    1: startColumn,\n    2: endLine,\n    3: endColumn,\n    isScope,\n    callsite,\n    bindings,\n  } = range;\n\n  if (state[0] < startLine) {\n    catchupLine(writer, state[0], startLine);\n    state[0] = startLine;\n    state[1] = 0;\n  } else if (index > 0) {\n    writer.write(comma);\n  }\n\n  state[1] = encodeInteger(writer, range[1], state[1]);\n\n  const fields =\n    (range.length === 6 ? 0b0001 : 0) | (callsite ? 0b0010 : 0) | (isScope ? 0b0100 : 0);\n  encodeInteger(writer, fields, 0);\n\n  if (range.length === 6) {\n    const { 4: sourcesIndex, 5: scopesIndex } = range;\n    if (sourcesIndex !== state[2]) {\n      state[3] = 0;\n    }\n    state[2] = encodeInteger(writer, sourcesIndex, state[2]);\n    state[3] = encodeInteger(writer, scopesIndex, state[3]);\n  }\n\n  if (callsite) {\n    const { 0: sourcesIndex, 1: callLine, 2: callColumn } = range.callsite!;\n    if (sourcesIndex !== state[4]) {\n      state[5] = 0;\n      state[6] = 0;\n    } else if (callLine !== state[5]) {\n      state[6] = 0;\n    }\n    state[4] = encodeInteger(writer, sourcesIndex, state[4]);\n    state[5] = encodeInteger(writer, callLine, state[5]);\n    state[6] = encodeInteger(writer, callColumn, state[6]);\n  }\n\n  if (bindings) {\n    for (const binding of bindings) {\n      if (binding.length > 1) encodeInteger(writer, -binding.length, 0);\n      const expression = binding[0][0];\n      encodeInteger(writer, expression, 0);\n      let bindingStartLine = startLine;\n      let bindingStartColumn = startColumn;\n      for (let i = 1; i < binding.length; i++) {\n        const expRange = binding[i];\n        bindingStartLine = encodeInteger(writer, expRange[1]!, bindingStartLine);\n        bindingStartColumn = encodeInteger(writer, expRange[2]!, bindingStartColumn);\n        encodeInteger(writer, expRange[0]!, 0);\n      }\n    }\n  }\n\n  for (index++; index < ranges.length; ) {\n    const next = ranges[index];\n    const { 0: l, 1: c } = next;\n    if (l > endLine || (l === endLine && c >= endColumn)) {\n      break;\n    }\n    index = _encodeGeneratedRanges(ranges, index, writer, state);\n  }\n\n  if (state[0] < endLine) {\n    catchupLine(writer, state[0], endLine);\n    state[0] = endLine;\n    state[1] = 0;\n  } else {\n    writer.write(comma);\n  }\n  state[1] = encodeInteger(writer, endColumn, state[1]);\n\n  return index;\n}"
+    },
+    {
+      "name": "catchupLine",
+      "params": [
+        {
+          "name": "writer",
+          "type": "StringWriter",
+          "optional": false
+        },
+        {
+          "name": "lastLine",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "line",
+          "type": "number",
+          "optional": false
+        }
+      ],
+      "returnType": "any",
+      "body": "{\n  do {\n    writer.write(semicolon);\n  } while (++lastLine < line);\n}"
+    }
+  ],
+  "enums": [],
+  "imports": [
+    {
+      "source": "./strings",
+      "specifiers": [
+        {
+          "type": "named",
+          "imported": "StringReader",
+          "local": "StringReader"
+        },
+        {
+          "type": "named",
+          "imported": "StringWriter",
+          "local": "StringWriter"
+        }
+      ]
+    },
+    {
+      "source": "./vlq",
+      "specifiers": [
+        {
+          "type": "named",
+          "imported": "comma",
+          "local": "comma"
+        },
+        {
+          "type": "named",
+          "imported": "decodeInteger",
+          "local": "decodeInteger"
+        },
+        {
+          "type": "named",
+          "imported": "encodeInteger",
+          "local": "encodeInteger"
+        },
+        {
+          "type": "named",
+          "imported": "hasMoreVlq",
+          "local": "hasMoreVlq"
+        },
+        {
+          "type": "named",
+          "imported": "semicolon",
+          "local": "semicolon"
+        }
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "type": "type",
+      "name": "OriginalScope"
+    },
+    {
+      "type": "type",
+      "name": "GeneratedRange"
+    },
+    {
+      "type": "type",
+      "name": "CallSite"
+    },
+    {
+      "type": "type",
+      "name": "BindingExpressionRange"
+    },
+    {
+      "type": "function",
+      "name": "decodeOriginalScopes"
+    },
+    {
+      "type": "function",
+      "name": "encodeOriginalScopes"
+    },
+    {
+      "type": "function",
+      "name": "decodeGeneratedRanges"
+    },
+    {
+      "type": "function",
+      "name": "encodeGeneratedRanges"
+    }
+  ]
+}

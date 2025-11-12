@@ -1,0 +1,325 @@
+{
+  "name": "babel-parser.d",
+  "filePath": "C:\\work\\doc-marker\\node_modules\\@babel\\parser\\typings\\babel-parser.d.ts",
+  "description": "",
+  "interfaces": [
+    {
+      "name": "ParseErrorSpecification",
+      "properties": [
+        {
+          "name": "code",
+          "type": "ParseErrorCode",
+          "optional": false
+        },
+        {
+          "name": "reasonCode",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "syntaxPlugin",
+          "type": "SyntaxPlugin",
+          "optional": true
+        },
+        {
+          "name": "missingPlugin",
+          "type": "string | string[]",
+          "optional": true
+        },
+        {
+          "name": "loc",
+          "type": "Position",
+          "optional": false
+        },
+        {
+          "name": "details",
+          "type": "ErrorDetails",
+          "optional": false
+        },
+        {
+          "name": "pos",
+          "type": "number",
+          "optional": false
+        }
+      ],
+      "typeParameters": [
+        "ErrorDetails"
+      ]
+    },
+    {
+      "name": "DecoratorsPluginOptions",
+      "properties": [
+        {
+          "name": "decoratorsBeforeExport",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "allowCallParenthesized",
+          "type": "boolean",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "PipelineOperatorPluginOptions",
+      "properties": [
+        {
+          "name": "proposal",
+          "type": "TSConditionalType",
+          "optional": false
+        },
+        {
+          "name": "topicToken",
+          "type": "\"%\" | \"#\" | \"@@\" | \"^^\" | \"^\"",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "RecordAndTuplePluginOptions",
+      "properties": [
+        {
+          "name": "syntaxType",
+          "type": "\"bar\" | \"hash\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TypeScriptPluginOptions",
+      "properties": [
+        {
+          "name": "dts",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "disallowAmbiguousJSXLike",
+          "type": "boolean",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "Options",
+      "properties": [
+        {
+          "name": "allowImportExportEverywhere",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "allowAwaitOutsideFunction",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "allowReturnOutsideFunction",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "allowNewTargetOutsideFunction",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "allowSuperOutsideMethod",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "allowUndeclaredExports",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "allowYieldOutsideFunction",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "annexB",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "attachComment",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "errorRecovery",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "sourceType",
+          "type": "SourceType",
+          "optional": true
+        },
+        {
+          "name": "sourceFilename",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "startIndex",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "startLine",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "startColumn",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "plugins",
+          "type": "Plugin[]",
+          "optional": true
+        },
+        {
+          "name": "strictMode",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "ranges",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "tokens",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "createParenthesizedExpressions",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "createImportExpressions",
+          "type": "boolean",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "SyntaxPlugin",
+      "type": "\"flow\" | \"typescript\" | \"jsx\" | \"pipelineOperator\" | \"placeholders\""
+    },
+    {
+      "name": "ParseErrorCode",
+      "type": "\"BABEL_PARSER_SYNTAX_ERROR\" | \"BABEL_PARSER_SOURCETYPE_MODULE_REQUIRED\""
+    },
+    {
+      "name": "ParseError$1",
+      "type": "SyntaxError & ParseErrorSpecification<ErrorDetails>",
+      "typeParameters": [
+        "ErrorDetails"
+      ]
+    },
+    {
+      "name": "BABEL_8_BREAKING",
+      "type": "false"
+    },
+    {
+      "name": "IF_BABEL_7",
+      "type": "TSConditionalType",
+      "typeParameters": [
+        "V"
+      ]
+    },
+    {
+      "name": "Plugin$1",
+      "type": "\"asyncDoExpressions\" | IF_BABEL_7<\"asyncGenerators\"> | IF_BABEL_7<\"bigInt\"> | IF_BABEL_7<\"classPrivateMethods\"> | IF_BABEL_7<\"classPrivateProperties\"> | IF_BABEL_7<\"classProperties\"> | IF_BABEL_7<\"classStaticBlock\"> | IF_BABEL_7<\"decimal\"> | \"decorators-legacy\" | \"deferredImportEvaluation\" | \"decoratorAutoAccessors\" | \"destructuringPrivate\" | \"deprecatedImportAssert\" | \"doExpressions\" | IF_BABEL_7<\"dynamicImport\"> | IF_BABEL_7<\"explicitResourceManagement\"> | \"exportDefaultFrom\" | IF_BABEL_7<\"exportNamespaceFrom\"> | \"flow\" | \"flowComments\" | \"functionBind\" | \"functionSent\" | \"importMeta\" | \"jsx\" | IF_BABEL_7<\"jsonStrings\"> | IF_BABEL_7<\"logicalAssignment\"> | IF_BABEL_7<\"importAssertions\"> | IF_BABEL_7<\"importReflection\"> | \"moduleBlocks\" | IF_BABEL_7<\"moduleStringNames\"> | IF_BABEL_7<\"nullishCoalescingOperator\"> | IF_BABEL_7<\"numericSeparator\"> | IF_BABEL_7<\"objectRestSpread\"> | IF_BABEL_7<\"optionalCatchBinding\"> | IF_BABEL_7<\"optionalChaining\"> | \"partialApplication\" | \"placeholders\" | IF_BABEL_7<\"privateIn\"> | IF_BABEL_7<\"regexpUnicodeSets\"> | \"sourcePhaseImports\" | \"throwExpressions\" | IF_BABEL_7<\"topLevelAwait\"> | \"v8intrinsic\" | TSIndexedAccessType"
+    },
+    {
+      "name": "ParserPluginWithOptions",
+      "type": "TSTupleType | TSTupleType | TSTupleType | IF_BABEL_7<TSTupleType> | IF_BABEL_7<TSTupleType> | TSTupleType | TSTupleType | TSTupleType | TSTupleType | TSTupleType"
+    },
+    {
+      "name": "PluginConfig",
+      "type": "Plugin$1 | ParserPluginWithOptions"
+    },
+    {
+      "name": "FlowPluginOptions",
+      "type": "TSConditionalType"
+    },
+    {
+      "name": "Plugin",
+      "type": "PluginConfig"
+    },
+    {
+      "name": "SourceType",
+      "type": "\"script\" | \"commonjs\" | \"module\" | \"unambiguous\""
+    },
+    {
+      "name": "ParserOptions",
+      "type": "Partial<Options>"
+    },
+    {
+      "name": "ParseError",
+      "type": "ParseError$1<object>"
+    },
+    {
+      "name": "ParseResult",
+      "type": "Result & object",
+      "typeParameters": [
+        "Result"
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "name": "Position",
+      "methods": [],
+      "properties": [
+        {
+          "name": "line",
+          "type": "number",
+          "accessibility": "public"
+        },
+        {
+          "name": "column",
+          "type": "number",
+          "accessibility": "public"
+        },
+        {
+          "name": "index",
+          "type": "number",
+          "accessibility": "public"
+        }
+      ]
+    }
+  ],
+  "functions": [],
+  "enums": [],
+  "imports": [
+    {
+      "source": "@babel/types",
+      "specifiers": [
+        {
+          "type": "named",
+          "imported": "File",
+          "local": "File"
+        },
+        {
+          "type": "named",
+          "imported": "Expression",
+          "local": "Expression"
+        }
+      ]
+    }
+  ],
+  "exports": []
+}

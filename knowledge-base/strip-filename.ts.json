@@ -1,0 +1,30 @@
+{
+  "name": "strip-filename",
+  "filePath": "C:\\work\\doc-marker\\node_modules\\@jridgewell\\trace-mapping\\src\\strip-filename.ts",
+  "description": "",
+  "interfaces": [],
+  "types": [],
+  "classes": [],
+  "functions": [
+    {
+      "name": "stripFilename",
+      "params": [
+        {
+          "name": "path",
+          "type": "string | undefined | null",
+          "optional": false
+        }
+      ],
+      "returnType": "string",
+      "body": "{\n  if (!path) return '';\n  const index = path.lastIndexOf('/');\n  return path.slice(0, index + 1);\n}"
+    }
+  ],
+  "enums": [],
+  "imports": [],
+  "exports": [
+    {
+      "type": "default",
+      "declaration": "FunctionDeclaration"
+    }
+  ]
+}

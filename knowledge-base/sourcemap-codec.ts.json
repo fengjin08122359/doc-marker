@@ -1,0 +1,154 @@
+{
+  "name": "sourcemap-codec",
+  "filePath": "C:\\work\\doc-marker\\node_modules\\@jridgewell\\sourcemap-codec\\src\\sourcemap-codec.ts",
+  "description": "",
+  "interfaces": [],
+  "types": [
+    {
+      "name": "SourceMapSegment",
+      "type": "TSTupleType | TSTupleType | TSTupleType"
+    },
+    {
+      "name": "SourceMapLine",
+      "type": "SourceMapSegment[]"
+    },
+    {
+      "name": "SourceMapMappings",
+      "type": "SourceMapLine[]"
+    }
+  ],
+  "classes": [],
+  "functions": [
+    {
+      "name": "decode",
+      "params": [
+        {
+          "name": "mappings",
+          "type": "string",
+          "optional": false
+        }
+      ],
+      "returnType": "SourceMapMappings",
+      "body": "{\n  const { length } = mappings;\n  const reader = new StringReader(mappings);\n  const decoded: SourceMapMappings = [];\n  let genColumn = 0;\n  let sourcesIndex = 0;\n  let sourceLine = 0;\n  let sourceColumn = 0;\n  let namesIndex = 0;\n\n  do {\n    const semi = reader.indexOf(';');\n    const line: SourceMapLine = [];\n    let sorted = true;\n    let lastCol = 0;\n    genColumn = 0;\n\n    while (reader.pos < semi) {\n      let seg: SourceMapSegment;\n\n      genColumn = decodeInteger(reader, genColumn);\n      if (genColumn < lastCol) sorted = false;\n      lastCol = genColumn;\n\n      if (hasMoreVlq(reader, semi)) {\n        sourcesIndex = decodeInteger(reader, sourcesIndex);\n        sourceLine = decodeInteger(reader, sourceLine);\n        sourceColumn = decodeInteger(reader, sourceColumn);\n\n        if (hasMoreVlq(reader, semi)) {\n          namesIndex = decodeInteger(reader, namesIndex);\n          seg = [genColumn, sourcesIndex, sourceLine, sourceColumn, namesIndex];\n        } else {\n          seg = [genColumn, sourcesIndex, sourceLine, sourceColumn];\n        }\n      } else {\n        seg = [genColumn];\n      }\n\n      line.push(seg);\n      reader.pos++;\n    }\n\n    if (!sorted) sort(line);\n    decoded.push(line);\n    reader.pos = semi + 1;\n  } while (reader.pos <= length);\n\n  return decoded;\n}"
+    },
+    {
+      "name": "sort",
+      "params": [
+        {
+          "name": "line",
+          "type": "SourceMapSegment[]",
+          "optional": false
+        }
+      ],
+      "returnType": "any",
+      "body": "{\n  line.sort(sortComparator);\n}"
+    },
+    {
+      "name": "sortComparator",
+      "params": [
+        {
+          "name": "a",
+          "type": "SourceMapSegment",
+          "optional": false
+        },
+        {
+          "name": "b",
+          "type": "SourceMapSegment",
+          "optional": false
+        }
+      ],
+      "returnType": "number",
+      "body": "{\n  return a[0] - b[0];\n}"
+    },
+    {
+      "name": "encode",
+      "params": [
+        {
+          "name": "decoded",
+          "type": "Readonly<SourceMapMappings>",
+          "optional": false
+        }
+      ],
+      "returnType": "string",
+      "body": "{\n  const writer = new StringWriter();\n  let sourcesIndex = 0;\n  let sourceLine = 0;\n  let sourceColumn = 0;\n  let namesIndex = 0;\n\n  for (let i = 0; i < decoded.length; i++) {\n    const line = decoded[i];\n    if (i > 0) writer.write(semicolon);\n    if (line.length === 0) continue;\n\n    let genColumn = 0;\n\n    for (let j = 0; j < line.length; j++) {\n      const segment = line[j];\n      if (j > 0) writer.write(comma);\n\n      genColumn = encodeInteger(writer, segment[0], genColumn);\n\n      if (segment.length === 1) continue;\n      sourcesIndex = encodeInteger(writer, segment[1], sourcesIndex);\n      sourceLine = encodeInteger(writer, segment[2], sourceLine);\n      sourceColumn = encodeInteger(writer, segment[3], sourceColumn);\n\n      if (segment.length === 4) continue;\n      namesIndex = encodeInteger(writer, segment[4], namesIndex);\n    }\n  }\n\n  return writer.flush();\n}"
+    }
+  ],
+  "enums": [],
+  "imports": [
+    {
+      "source": "./vlq",
+      "specifiers": [
+        {
+          "type": "named",
+          "imported": "comma",
+          "local": "comma"
+        },
+        {
+          "type": "named",
+          "imported": "decodeInteger",
+          "local": "decodeInteger"
+        },
+        {
+          "type": "named",
+          "imported": "encodeInteger",
+          "local": "encodeInteger"
+        },
+        {
+          "type": "named",
+          "imported": "hasMoreVlq",
+          "local": "hasMoreVlq"
+        },
+        {
+          "type": "named",
+          "imported": "semicolon",
+          "local": "semicolon"
+        }
+      ]
+    },
+    {
+      "source": "./strings",
+      "specifiers": [
+        {
+          "type": "named",
+          "imported": "StringWriter",
+          "local": "StringWriter"
+        },
+        {
+          "type": "named",
+          "imported": "StringReader",
+          "local": "StringReader"
+        }
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "type": "re-export",
+      "source": "./scopes"
+    },
+    {
+      "type": "re-export",
+      "source": "./scopes"
+    },
+    {
+      "type": "type",
+      "name": "SourceMapSegment"
+    },
+    {
+      "type": "type",
+      "name": "SourceMapLine"
+    },
+    {
+      "type": "type",
+      "name": "SourceMapMappings"
+    },
+    {
+      "type": "function",
+      "name": "decode"
+    },
+    {
+      "type": "function",
+      "name": "encode"
+    }
+  ]
+}

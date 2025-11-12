@@ -1,0 +1,732 @@
+{
+  "name": "index.d",
+  "filePath": "C:\\work\\doc-marker\\node_modules\\vue-template-compiler\\types\\index.d.ts",
+  "description": "",
+  "interfaces": [
+    {
+      "name": "CompilerOptions",
+      "properties": [
+        {
+          "name": "modules",
+          "type": "ModuleOptions[]",
+          "optional": true
+        },
+        {
+          "name": "directives",
+          "type": "Record<string, DirectiveFunction>",
+          "optional": true
+        },
+        {
+          "name": "preserveWhitespace",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "whitespace",
+          "type": "\"preserve\" | \"condense\"",
+          "optional": true
+        },
+        {
+          "name": "outputSourceRange",
+          "type": "any",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "CompilerOptionsWithSourceRange",
+      "properties": [
+        {
+          "name": "outputSourceRange",
+          "type": "true",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ErrorWithRange",
+      "properties": [
+        {
+          "name": "msg",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "start",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "end",
+          "type": "number",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "CompiledResult",
+      "properties": [
+        {
+          "name": "ast",
+          "type": "ASTElement | undefined",
+          "optional": false
+        },
+        {
+          "name": "render",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "staticRenderFns",
+          "type": "string[]",
+          "optional": false
+        },
+        {
+          "name": "errors",
+          "type": "ErrorType[]",
+          "optional": false
+        },
+        {
+          "name": "tips",
+          "type": "ErrorType[]",
+          "optional": false
+        }
+      ],
+      "typeParameters": [
+        "ErrorType"
+      ]
+    },
+    {
+      "name": "CompiledResultFunctions",
+      "properties": [
+        {
+          "name": "render",
+          "type": "function",
+          "optional": false
+        },
+        {
+          "name": "staticRenderFns",
+          "type": "(function)[]",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ModuleOptions",
+      "properties": [
+        {
+          "name": "preTransformNode",
+          "type": "function",
+          "optional": false
+        },
+        {
+          "name": "transformNode",
+          "type": "function",
+          "optional": false
+        },
+        {
+          "name": "postTransformNode",
+          "type": "function",
+          "optional": false
+        },
+        {
+          "name": "genData",
+          "type": "function",
+          "optional": false
+        },
+        {
+          "name": "transformCode",
+          "type": "function",
+          "optional": true
+        },
+        {
+          "name": "staticKeys",
+          "type": "string[]",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "ASTModifiers",
+      "properties": []
+    },
+    {
+      "name": "ASTIfCondition",
+      "properties": [
+        {
+          "name": "exp",
+          "type": "string | undefined",
+          "optional": false
+        },
+        {
+          "name": "block",
+          "type": "ASTElement",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ASTElementHandler",
+      "properties": [
+        {
+          "name": "value",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "params",
+          "type": "any[]",
+          "optional": true
+        },
+        {
+          "name": "modifiers",
+          "type": "ASTModifiers | undefined",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ASTElementHandlers",
+      "properties": []
+    },
+    {
+      "name": "ASTDirective",
+      "properties": [
+        {
+          "name": "name",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "rawName",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "arg",
+          "type": "string | undefined",
+          "optional": false
+        },
+        {
+          "name": "modifiers",
+          "type": "ASTModifiers | undefined",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ASTElement",
+      "properties": [
+        {
+          "name": "type",
+          "type": "1",
+          "optional": false
+        },
+        {
+          "name": "tag",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "attrsList",
+          "type": "object[]",
+          "optional": false
+        },
+        {
+          "name": "attrsMap",
+          "type": "Record<string, any>",
+          "optional": false
+        },
+        {
+          "name": "parent",
+          "type": "ASTElement | undefined",
+          "optional": false
+        },
+        {
+          "name": "children",
+          "type": "ASTNode[]",
+          "optional": false
+        },
+        {
+          "name": "processed",
+          "type": "true",
+          "optional": true
+        },
+        {
+          "name": "static",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "staticRoot",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "staticInFor",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "staticProcessed",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "hasBindings",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "attrs",
+          "type": "object[]",
+          "optional": true
+        },
+        {
+          "name": "props",
+          "type": "object[]",
+          "optional": true
+        },
+        {
+          "name": "plain",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "pre",
+          "type": "true",
+          "optional": true
+        },
+        {
+          "name": "ns",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "component",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "inlineTemplate",
+          "type": "true",
+          "optional": true
+        },
+        {
+          "name": "transitionMode",
+          "type": "string | null",
+          "optional": true
+        },
+        {
+          "name": "slotName",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "slotTarget",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "slotScope",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "scopedSlots",
+          "type": "Record<string, ASTElement>",
+          "optional": true
+        },
+        {
+          "name": "ref",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "refInFor",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "if",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "ifProcessed",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "elseif",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "else",
+          "type": "true",
+          "optional": true
+        },
+        {
+          "name": "ifConditions",
+          "type": "ASTIfCondition[]",
+          "optional": true
+        },
+        {
+          "name": "for",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "forProcessed",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "key",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "alias",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "iterator1",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "iterator2",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "staticClass",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "classBinding",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "staticStyle",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "styleBinding",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "events",
+          "type": "ASTElementHandlers",
+          "optional": true
+        },
+        {
+          "name": "nativeEvents",
+          "type": "ASTElementHandlers",
+          "optional": true
+        },
+        {
+          "name": "transition",
+          "type": "string | true",
+          "optional": true
+        },
+        {
+          "name": "transitionOnAppear",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "model",
+          "type": "object",
+          "optional": true
+        },
+        {
+          "name": "directives",
+          "type": "ASTDirective[]",
+          "optional": true
+        },
+        {
+          "name": "forbidden",
+          "type": "true",
+          "optional": true
+        },
+        {
+          "name": "once",
+          "type": "true",
+          "optional": true
+        },
+        {
+          "name": "onceProcessed",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "wrapData",
+          "type": "function",
+          "optional": true
+        },
+        {
+          "name": "wrapListeners",
+          "type": "function",
+          "optional": true
+        },
+        {
+          "name": "ssrOptimizability",
+          "type": "SSROptimizability",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "ASTExpression",
+      "properties": [
+        {
+          "name": "type",
+          "type": "2",
+          "optional": false
+        },
+        {
+          "name": "expression",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "tokens",
+          "type": "(string | Record<string, any>)[]",
+          "optional": false
+        },
+        {
+          "name": "static",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "ssrOptimizability",
+          "type": "SSROptimizability",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "ASTText",
+      "properties": [
+        {
+          "name": "type",
+          "type": "3",
+          "optional": false
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "static",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "isComment",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "ssrOptimizability",
+          "type": "SSROptimizability",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "SFCParserOptions",
+      "properties": [
+        {
+          "name": "pad",
+          "type": "true | \"line\" | \"space\"",
+          "optional": true
+        },
+        {
+          "name": "deindent",
+          "type": "boolean",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "SFCBlock",
+      "properties": [
+        {
+          "name": "type",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "content",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "attrs",
+          "type": "Record<string, string>",
+          "optional": false
+        },
+        {
+          "name": "start",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "end",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "lang",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "src",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "scoped",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "module",
+          "type": "string | boolean",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "SFCDescriptor",
+      "properties": [
+        {
+          "name": "template",
+          "type": "SFCBlock | undefined",
+          "optional": false
+        },
+        {
+          "name": "script",
+          "type": "SFCBlock | undefined",
+          "optional": false
+        },
+        {
+          "name": "styles",
+          "type": "SFCBlock[]",
+          "optional": false
+        },
+        {
+          "name": "customBlocks",
+          "type": "SFCBlock[]",
+          "optional": false
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "DirectiveFunction",
+      "type": "function"
+    },
+    {
+      "name": "SSROptimizability",
+      "type": "0 | 1 | 2 | 3 | 4"
+    },
+    {
+      "name": "ASTNode",
+      "type": "ASTElement | ASTText | ASTExpression"
+    }
+  ],
+  "classes": [],
+  "functions": [],
+  "enums": [],
+  "imports": [
+    {
+      "source": "vue",
+      "specifiers": [
+        {
+          "type": "named",
+          "imported": "VNode",
+          "local": "VNode"
+        }
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "type": "type",
+      "name": "SSROptimizability"
+    },
+    {
+      "type": "interface",
+      "name": "ASTModifiers"
+    },
+    {
+      "type": "interface",
+      "name": "ASTIfCondition"
+    },
+    {
+      "type": "interface",
+      "name": "ASTElementHandler"
+    },
+    {
+      "type": "interface",
+      "name": "ASTElementHandlers"
+    },
+    {
+      "type": "interface",
+      "name": "ASTDirective"
+    },
+    {
+      "type": "type",
+      "name": "ASTNode"
+    },
+    {
+      "type": "interface",
+      "name": "ASTElement"
+    },
+    {
+      "type": "interface",
+      "name": "ASTExpression"
+    },
+    {
+      "type": "interface",
+      "name": "ASTText"
+    },
+    {
+      "type": "interface",
+      "name": "SFCBlock"
+    },
+    {
+      "type": "interface",
+      "name": "SFCDescriptor"
+    }
+  ]
+}

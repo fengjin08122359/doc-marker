@@ -1,0 +1,178 @@
+{
+  "name": "binary-search",
+  "filePath": "C:\\work\\doc-marker\\node_modules\\@jridgewell\\trace-mapping\\src\\binary-search.ts",
+  "description": "",
+  "interfaces": [],
+  "types": [
+    {
+      "name": "MemoState",
+      "type": "object"
+    }
+  ],
+  "classes": [],
+  "functions": [
+    {
+      "name": "binarySearch",
+      "params": [
+        {
+          "name": "haystack",
+          "type": "SourceMapSegment[] | ReverseSegment[]",
+          "optional": false
+        },
+        {
+          "name": "needle",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "low",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "high",
+          "type": "number",
+          "optional": false
+        }
+      ],
+      "returnType": "number",
+      "body": "{\n  while (low <= high) {\n    const mid = low + ((high - low) >> 1);\n    const cmp = haystack[mid][COLUMN] - needle;\n\n    if (cmp === 0) {\n      found = true;\n      return mid;\n    }\n\n    if (cmp < 0) {\n      low = mid + 1;\n    } else {\n      high = mid - 1;\n    }\n  }\n\n  found = false;\n  return low - 1;\n}"
+    },
+    {
+      "name": "upperBound",
+      "params": [
+        {
+          "name": "haystack",
+          "type": "SourceMapSegment[] | ReverseSegment[]",
+          "optional": false
+        },
+        {
+          "name": "needle",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "index",
+          "type": "number",
+          "optional": false
+        }
+      ],
+      "returnType": "number",
+      "body": "{\n  for (let i = index + 1; i < haystack.length; index = i++) {\n    if (haystack[i][COLUMN] !== needle) break;\n  }\n  return index;\n}"
+    },
+    {
+      "name": "lowerBound",
+      "params": [
+        {
+          "name": "haystack",
+          "type": "SourceMapSegment[] | ReverseSegment[]",
+          "optional": false
+        },
+        {
+          "name": "needle",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "index",
+          "type": "number",
+          "optional": false
+        }
+      ],
+      "returnType": "number",
+      "body": "{\n  for (let i = index - 1; i >= 0; index = i--) {\n    if (haystack[i][COLUMN] !== needle) break;\n  }\n  return index;\n}"
+    },
+    {
+      "name": "memoizedState",
+      "params": [],
+      "returnType": "MemoState",
+      "body": "{\n  return {\n    lastKey: -1,\n    lastNeedle: -1,\n    lastIndex: -1,\n  };\n}"
+    },
+    {
+      "name": "memoizedBinarySearch",
+      "params": [
+        {
+          "name": "haystack",
+          "type": "SourceMapSegment[] | ReverseSegment[]",
+          "optional": false
+        },
+        {
+          "name": "needle",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "state",
+          "type": "MemoState",
+          "optional": false
+        },
+        {
+          "name": "key",
+          "type": "number",
+          "optional": false
+        }
+      ],
+      "returnType": "number",
+      "body": "{\n  const { lastKey, lastNeedle, lastIndex } = state;\n\n  let low = 0;\n  let high = haystack.length - 1;\n  if (key === lastKey) {\n    if (needle === lastNeedle) {\n      found = lastIndex !== -1 && haystack[lastIndex][COLUMN] === needle;\n      return lastIndex;\n    }\n\n    if (needle >= lastNeedle) {\n      // lastIndex may be -1 if the previous needle was not found.\n      low = lastIndex === -1 ? 0 : lastIndex;\n    } else {\n      high = lastIndex;\n    }\n  }\n  state.lastKey = key;\n  state.lastNeedle = needle;\n\n  return (state.lastIndex = binarySearch(haystack, needle, low, high));\n}"
+    }
+  ],
+  "enums": [],
+  "imports": [
+    {
+      "source": "./sourcemap-segment",
+      "specifiers": [
+        {
+          "type": "named",
+          "imported": "SourceMapSegment",
+          "local": "SourceMapSegment"
+        },
+        {
+          "type": "named",
+          "imported": "ReverseSegment",
+          "local": "ReverseSegment"
+        }
+      ]
+    },
+    {
+      "source": "./sourcemap-segment",
+      "specifiers": [
+        {
+          "type": "named",
+          "imported": "COLUMN",
+          "local": "COLUMN"
+        }
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "type": "type",
+      "name": "MemoState"
+    },
+    {
+      "type": "variable",
+      "name": "found",
+      "kind": "let"
+    },
+    {
+      "type": "function",
+      "name": "binarySearch"
+    },
+    {
+      "type": "function",
+      "name": "upperBound"
+    },
+    {
+      "type": "function",
+      "name": "lowerBound"
+    },
+    {
+      "type": "function",
+      "name": "memoizedState"
+    },
+    {
+      "type": "function",
+      "name": "memoizedBinarySearch"
+    }
+  ]
+}

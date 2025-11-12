@@ -1,0 +1,164 @@
+{
+  "name": "complex-module",
+  "filePath": "C:\\work\\doc-marker\\src\\complex-module.ts",
+  "description": "",
+  "interfaces": [
+    {
+      "name": "ComplexUser",
+      "properties": [
+        {
+          "name": "id",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "roles",
+          "type": "(\"admin\" | \"user\" | \"guest\")[]",
+          "optional": false
+        },
+        {
+          "name": "profile",
+          "type": "object",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "Repository",
+      "properties": [],
+      "typeParameters": [
+        "T"
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "ApiResponse",
+      "type": "object",
+      "typeParameters": [
+        "T"
+      ]
+    },
+    {
+      "name": "UserRole",
+      "type": "\"admin\" | \"user\" | \"guest\""
+    }
+  ],
+  "classes": [
+    {
+      "name": "UserService",
+      "methods": [
+        {
+          "name": "constructor",
+          "kind": "constructor",
+          "accessibility": "public"
+        },
+        {
+          "name": "createUser",
+          "kind": "method",
+          "accessibility": "public"
+        },
+        {
+          "name": "getUser",
+          "kind": "method",
+          "accessibility": "public"
+        },
+        {
+          "name": "getAllUsers",
+          "kind": "method",
+          "accessibility": "public"
+        },
+        {
+          "name": "updateUser",
+          "kind": "method",
+          "accessibility": "public"
+        },
+        {
+          "name": "deleteUser",
+          "kind": "method",
+          "accessibility": "public"
+        }
+      ],
+      "properties": [
+        {
+          "name": "users",
+          "type": "ComplexUser[]",
+          "accessibility": "private"
+        },
+        {
+          "name": "nextId",
+          "type": "number",
+          "accessibility": "private"
+        }
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "fetchData",
+      "params": [
+        {
+          "name": "url",
+          "type": "string",
+          "optional": false
+        }
+      ],
+      "returnType": "Promise<ApiResponse<T>>",
+      "body": "{\n  // 模拟API调用\n  const response = {\n    data: {} as T,\n    status: 200,\n    message: 'success',\n    timestamp: new Date()\n  };\n  return response;\n}"
+    },
+    {
+      "name": "processUser",
+      "params": [
+        {
+          "name": "object pattern",
+          "type": "object",
+          "properties": [
+            {
+              "name": "id",
+              "type": "any"
+            },
+            {
+              "name": "name",
+              "type": "any"
+            },
+            {
+              "name": "email",
+              "type": "any"
+            }
+          ]
+        }
+      ],
+      "returnType": "string",
+      "body": "{\n  return `User ${name} (${id}) with email ${email || 'N/A'} has role ${role}`;\n}"
+    },
+    {
+      "name": "sumPoints",
+      "params": [
+        {
+          "name": "array pattern",
+          "type": "array"
+        }
+      ],
+      "returnType": "number",
+      "body": "{\n  return x + y;\n}"
+    }
+  ],
+  "enums": [],
+  "imports": [],
+  "exports": [
+    {
+      "type": "default",
+      "declaration": "Identifier"
+    }
+  ]
+}

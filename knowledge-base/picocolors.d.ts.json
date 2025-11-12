@@ -1,0 +1,23 @@
+{
+  "name": "picocolors.d",
+  "filePath": "C:\\work\\doc-marker\\node_modules\\picocolors\\picocolors.d.ts",
+  "description": "",
+  "interfaces": [],
+  "types": [],
+  "classes": [],
+  "functions": [],
+  "enums": [],
+  "imports": [
+    {
+      "source": "./types",
+      "specifiers": [
+        {
+          "type": "named",
+          "imported": "Colors",
+          "local": "Colors"
+        }
+      ]
+    }
+  ],
+  "exports": []
+}

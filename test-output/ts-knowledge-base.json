@@ -1,0 +1,434 @@
+[
+  {
+    "name": "complex-functions",
+    "filePath": "C:\\work\\doc-marker\\src\\complex-functions.ts",
+    "description": "",
+    "interfaces": [
+      {
+        "name": "User",
+        "properties": [
+          {
+            "name": "id",
+            "type": "number",
+            "optional": false
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "email",
+            "type": "string",
+            "optional": false
+          }
+        ]
+      },
+      {
+        "name": "ApiResponse",
+        "properties": [
+          {
+            "name": "data",
+            "type": "T",
+            "optional": false
+          },
+          {
+            "name": "status",
+            "type": "number",
+            "optional": false
+          },
+          {
+            "name": "message",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "typeParameters": [
+          "T"
+        ]
+      }
+    ],
+    "types": [],
+    "classes": [],
+    "functions": [
+      {
+        "name": "processUser",
+        "params": [
+          {
+            "name": "user",
+            "type": "User",
+            "optional": false
+          }
+        ],
+        "returnType": "string",
+        "body": "{\n  const { id, name, email } = user;\n  \n  if (!name || !email) {\n    throw new Error('Name and email are required');\n  }\n  \n  return `User ${name} (${id}) has email ${email}`;\n}"
+      },
+      {
+        "name": "fetchUser",
+        "params": [
+          {
+            "name": "id",
+            "type": "number",
+            "optional": false
+          }
+        ],
+        "returnType": "Promise<User>",
+        "body": "{\n  try {\n    // 模拟API调用\n    const response = await fetch(`/api/users/${id}`);\n    if (!response.ok) {\n      throw new Error(`HTTP error! status: ${response.status}`);\n    }\n    \n    const userData: User = await response.json();\n    return userData;\n  } catch (error) {\n    console.error('Failed to fetch user:', error);\n    throw error;\n  }\n}"
+      },
+      {
+        "name": "validateEmail",
+        "params": [
+          {
+            "name": "email",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returnType": "boolean",
+        "type": "arrow-function",
+        "body": "{\n  const emailRegex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\n  return emailRegex.test(email);\n}"
+      },
+      {
+        "name": "calculateStatistics",
+        "params": [
+          {
+            "name": "numbers",
+            "type": "number[]",
+            "optional": false
+          }
+        ],
+        "returnType": "object",
+        "body": "{\n  if (numbers.length === 0) {\n    throw new Error('Cannot calculate statistics for empty array');\n  }\n  \n  // 计算平均值\n  const mean = numbers.reduce((sum, num) => sum + num, 0) / numbers.length;\n  \n  // 计算中位数\n  const sorted = [...numbers].sort((a, b) => a - b);\n  const middle = Math.floor(sorted.length / 2);\n  const median = sorted.length % 2 === 0 \n    ? (sorted[middle - 1] + sorted[middle]) / 2 \n    : sorted[middle];\n  \n  // 计算众数\n  const frequency: Record<number, number> = {};\n  let maxFreq = 0;\n  let mode: number | null = null;\n  \n  for (const num of numbers) {\n    frequency[num] = (frequency[num] || 0) + 1;\n    if (frequency[num] > maxFreq) {\n      maxFreq = frequency[num];\n      mode = num;\n    }\n  }\n  \n  // 如果所有数字频率相同，则没有众数\n  mode = maxFreq > 1 ? mode : null;\n  \n  return { mean, median, mode };\n}"
+      },
+      {
+        "name": "createEntity",
+        "params": [
+          {
+            "name": "data",
+            "type": "Omit<T, \"id\">",
+            "optional": false
+          },
+          {
+            "name": "id",
+            "type": "number",
+            "optional": false
+          }
+        ],
+        "returnType": "T & object",
+        "body": "{\n  return { ...data, id } as T & { id: number };\n}"
+      }
+    ],
+    "enums": [],
+    "imports": [],
+    "exports": []
+  },
+  {
+    "name": "complex-module",
+    "filePath": "C:\\work\\doc-marker\\src\\complex-module.ts",
+    "description": "",
+    "interfaces": [
+      {
+        "name": "ComplexUser",
+        "properties": [
+          {
+            "name": "id",
+            "type": "number",
+            "optional": false
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "email",
+            "type": "string",
+            "optional": true
+          },
+          {
+            "name": "roles",
+            "type": "(\"admin\" | \"user\" | \"guest\")[]",
+            "optional": false
+          },
+          {
+            "name": "profile",
+            "type": "object",
+            "optional": false
+          }
+        ]
+      },
+      {
+        "name": "Repository",
+        "properties": [],
+        "typeParameters": [
+          "T"
+        ]
+      }
+    ],
+    "types": [
+      {
+        "name": "ApiResponse",
+        "type": "object",
+        "typeParameters": [
+          "T"
+        ]
+      },
+      {
+        "name": "UserRole",
+        "type": "\"admin\" | \"user\" | \"guest\""
+      }
+    ],
+    "classes": [
+      {
+        "name": "UserService",
+        "methods": [
+          {
+            "name": "constructor",
+            "kind": "constructor",
+            "accessibility": "public"
+          },
+          {
+            "name": "createUser",
+            "kind": "method",
+            "accessibility": "public"
+          },
+          {
+            "name": "getUser",
+            "kind": "method",
+            "accessibility": "public"
+          },
+          {
+            "name": "getAllUsers",
+            "kind": "method",
+            "accessibility": "public"
+          },
+          {
+            "name": "updateUser",
+            "kind": "method",
+            "accessibility": "public"
+          },
+          {
+            "name": "deleteUser",
+            "kind": "method",
+            "accessibility": "public"
+          }
+        ],
+        "properties": [
+          {
+            "name": "users",
+            "type": "ComplexUser[]",
+            "accessibility": "private"
+          },
+          {
+            "name": "nextId",
+            "type": "number",
+            "accessibility": "private"
+          }
+        ]
+      }
+    ],
+    "functions": [
+      {
+        "name": "fetchData",
+        "params": [
+          {
+            "name": "url",
+            "type": "string",
+            "optional": false
+          }
+        ],
+        "returnType": "Promise<ApiResponse<T>>",
+        "body": "{\n  // 模拟API调用\n  const response = {\n    data: {} as T,\n    status: 200,\n    message: 'success',\n    timestamp: new Date()\n  };\n  return response;\n}"
+      },
+      {
+        "name": "processUser",
+        "params": [
+          {
+            "name": "object pattern",
+            "type": "object",
+            "properties": [
+              {
+                "name": "id",
+                "type": "any"
+              },
+              {
+                "name": "name",
+                "type": "any"
+              },
+              {
+                "name": "email",
+                "type": "any"
+              }
+            ]
+          }
+        ],
+        "returnType": "string",
+        "body": "{\n  return `User ${name} (${id}) with email ${email || 'N/A'} has role ${role}`;\n}"
+      },
+      {
+        "name": "sumPoints",
+        "params": [
+          {
+            "name": "array pattern",
+            "type": "array"
+          }
+        ],
+        "returnType": "number",
+        "body": "{\n  return x + y;\n}"
+      }
+    ],
+    "enums": [],
+    "imports": [],
+    "exports": [
+      {
+        "type": "default",
+        "declaration": "Identifier"
+      }
+    ]
+  },
+  {
+    "name": "test-module",
+    "filePath": "C:\\work\\doc-marker\\src\\test-module.ts",
+    "description": "",
+    "interfaces": [
+      {
+        "name": "User",
+        "properties": [
+          {
+            "name": "id",
+            "type": "number",
+            "optional": false
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "optional": false
+          },
+          {
+            "name": "email",
+            "type": "string",
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "types": [
+      {
+        "name": "Status",
+        "type": "\"pending\" | \"success\" | \"error\""
+      },
+      {
+        "name": "Callback",
+        "type": "function",
+        "typeParameters": [
+          "T"
+        ]
+      }
+    ],
+    "classes": [
+      {
+        "name": "ApiClient",
+        "methods": [
+          {
+            "name": "constructor",
+            "kind": "constructor",
+            "accessibility": "public"
+          },
+          {
+            "name": "get",
+            "kind": "method",
+            "accessibility": "public"
+          },
+          {
+            "name": "handleError",
+            "kind": "method",
+            "accessibility": "private"
+          }
+        ],
+        "properties": [
+          {
+            "name": "baseUrl",
+            "type": "string",
+            "accessibility": "private"
+          }
+        ]
+      }
+    ],
+    "functions": [
+      {
+        "name": "useUserData",
+        "params": [],
+        "returnType": "object",
+        "body": "{\n  const users = ref<User[]>([]);\n  const loading = ref<boolean>(false);\n  \n  const fetchUsers = async (): Promise<void> => {\n    try {\n      loading.value = true;\n      // 模拟API调用\n      users.value = await new ApiClient('/api').get<User[]>('/users');\n    } catch (error) {\n      console.error('Failed to fetch users:', error);\n    } finally {\n      loading.value = false;\n    }\n  };\n  \n  return {\n    users,\n    loading,\n    fetchUsers\n  };\n}"
+      },
+      {
+        "name": "fetchUsers",
+        "params": [],
+        "returnType": "Promise<void>",
+        "type": "arrow-function",
+        "body": "{\n    try {\n      loading.value = true;\n      // 模拟API调用\n      users.value = await new ApiClient('/api').get<User[]>('/users');\n    } catch (error) {\n      console.error('Failed to fetch users:', error);\n    } finally {\n      loading.value = false;\n    }\n  }"
+      }
+    ],
+    "enums": [
+      {
+        "name": "HttpStatus",
+        "members": [
+          {
+            "name": "OK",
+            "value": 200
+          },
+          {
+            "name": "NotFound",
+            "value": 404
+          },
+          {
+            "name": "Error",
+            "value": 500
+          }
+        ]
+      }
+    ],
+    "imports": [
+      {
+        "source": "vue",
+        "specifiers": [
+          {
+            "type": "named",
+            "imported": "ref",
+            "local": "ref"
+          },
+          {
+            "type": "named",
+            "imported": "computed",
+            "local": "computed"
+          }
+        ]
+      },
+      {
+        "source": "vue",
+        "specifiers": [
+          {
+            "type": "named",
+            "imported": "Ref",
+            "local": "Ref"
+          }
+        ]
+      },
+      {
+        "source": "axios",
+        "specifiers": [
+          {
+            "type": "default",
+            "local": "axios"
+          }
+        ]
+      }
+    ],
+    "exports": [
+      {
+        "type": "default",
+        "declaration": "Identifier"
+      }
+    ]
+  }
+]

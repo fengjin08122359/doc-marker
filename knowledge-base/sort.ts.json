@@ -1,0 +1,128 @@
+{
+  "name": "sort",
+  "filePath": "C:\\work\\doc-marker\\node_modules\\@jridgewell\\trace-mapping\\src\\sort.ts",
+  "description": "",
+  "interfaces": [],
+  "types": [],
+  "classes": [],
+  "functions": [
+    {
+      "name": "maybeSort",
+      "params": [
+        {
+          "name": "mappings",
+          "type": "SourceMapSegment[][]",
+          "optional": false
+        },
+        {
+          "name": "owned",
+          "type": "boolean",
+          "optional": false
+        }
+      ],
+      "returnType": "SourceMapSegment[][]",
+      "body": "{\n  const unsortedIndex = nextUnsortedSegmentLine(mappings, 0);\n  if (unsortedIndex === mappings.length) return mappings;\n\n  // If we own the array (meaning we parsed it from JSON), then we're free to directly mutate it. If\n  // not, we do not want to modify the consumer's input array.\n  if (!owned) mappings = mappings.slice();\n\n  for (let i = unsortedIndex; i < mappings.length; i = nextUnsortedSegmentLine(mappings, i + 1)) {\n    mappings[i] = sortSegments(mappings[i], owned);\n  }\n  return mappings;\n}"
+    },
+    {
+      "name": "nextUnsortedSegmentLine",
+      "params": [
+        {
+          "name": "mappings",
+          "type": "SourceMapSegment[][]",
+          "optional": false
+        },
+        {
+          "name": "start",
+          "type": "number",
+          "optional": false
+        }
+      ],
+      "returnType": "number",
+      "body": "{\n  for (let i = start; i < mappings.length; i++) {\n    if (!isSorted(mappings[i])) return i;\n  }\n  return mappings.length;\n}"
+    },
+    {
+      "name": "isSorted",
+      "params": [
+        {
+          "name": "line",
+          "type": "SourceMapSegment[]",
+          "optional": false
+        }
+      ],
+      "returnType": "boolean",
+      "body": "{\n  for (let j = 1; j < line.length; j++) {\n    if (line[j][COLUMN] < line[j - 1][COLUMN]) {\n      return false;\n    }\n  }\n  return true;\n}"
+    },
+    {
+      "name": "sortSegments",
+      "params": [
+        {
+          "name": "line",
+          "type": "SourceMapSegment[]",
+          "optional": false
+        },
+        {
+          "name": "owned",
+          "type": "boolean",
+          "optional": false
+        }
+      ],
+      "returnType": "SourceMapSegment[]",
+      "body": "{\n  if (!owned) line = line.slice();\n  return line.sort(sortComparator);\n}"
+    },
+    {
+      "name": "sortComparator",
+      "params": [
+        {
+          "name": "a",
+          "type": "T",
+          "optional": false
+        },
+        {
+          "name": "b",
+          "type": "T",
+          "optional": false
+        }
+      ],
+      "returnType": "number",
+      "body": "{\n  return a[COLUMN] - b[COLUMN];\n}"
+    }
+  ],
+  "enums": [],
+  "imports": [
+    {
+      "source": "./sourcemap-segment",
+      "specifiers": [
+        {
+          "type": "named",
+          "imported": "COLUMN",
+          "local": "COLUMN"
+        }
+      ]
+    },
+    {
+      "source": "./sourcemap-segment",
+      "specifiers": [
+        {
+          "type": "named",
+          "imported": "ReverseSegment",
+          "local": "ReverseSegment"
+        },
+        {
+          "type": "named",
+          "imported": "SourceMapSegment",
+          "local": "SourceMapSegment"
+        }
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "type": "default",
+      "declaration": "FunctionDeclaration"
+    },
+    {
+      "type": "function",
+      "name": "sortComparator"
+    }
+  ]
+}

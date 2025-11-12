@@ -1,0 +1,145 @@
+{
+  "name": "test-module",
+  "filePath": "C:\\work\\doc-marker\\src\\test-module.ts",
+  "description": "",
+  "interfaces": [
+    {
+      "name": "User",
+      "properties": [
+        {
+          "name": "id",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "Status",
+      "type": "\"pending\" | \"success\" | \"error\""
+    },
+    {
+      "name": "Callback",
+      "type": "function",
+      "typeParameters": [
+        "T"
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "name": "ApiClient",
+      "methods": [
+        {
+          "name": "constructor",
+          "kind": "constructor",
+          "accessibility": "public"
+        },
+        {
+          "name": "get",
+          "kind": "method",
+          "accessibility": "public"
+        },
+        {
+          "name": "handleError",
+          "kind": "method",
+          "accessibility": "private"
+        }
+      ],
+      "properties": [
+        {
+          "name": "baseUrl",
+          "type": "string",
+          "accessibility": "private"
+        }
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "useUserData",
+      "params": [],
+      "returnType": "object",
+      "body": "{\n  const users = ref<User[]>([]);\n  const loading = ref<boolean>(false);\n  \n  const fetchUsers = async (): Promise<void> => {\n    try {\n      loading.value = true;\n      // 模拟API调用\n      users.value = await new ApiClient('/api').get<User[]>('/users');\n    } catch (error) {\n      console.error('Failed to fetch users:', error);\n    } finally {\n      loading.value = false;\n    }\n  };\n  \n  return {\n    users,\n    loading,\n    fetchUsers\n  };\n}"
+    },
+    {
+      "name": "fetchUsers",
+      "params": [],
+      "returnType": "Promise<void>",
+      "type": "arrow-function",
+      "body": "{\n    try {\n      loading.value = true;\n      // 模拟API调用\n      users.value = await new ApiClient('/api').get<User[]>('/users');\n    } catch (error) {\n      console.error('Failed to fetch users:', error);\n    } finally {\n      loading.value = false;\n    }\n  }"
+    }
+  ],
+  "enums": [
+    {
+      "name": "HttpStatus",
+      "members": [
+        {
+          "name": "OK",
+          "value": 200
+        },
+        {
+          "name": "NotFound",
+          "value": 404
+        },
+        {
+          "name": "Error",
+          "value": 500
+        }
+      ]
+    }
+  ],
+  "imports": [
+    {
+      "source": "vue",
+      "specifiers": [
+        {
+          "type": "named",
+          "imported": "ref",
+          "local": "ref"
+        },
+        {
+          "type": "named",
+          "imported": "computed",
+          "local": "computed"
+        }
+      ]
+    },
+    {
+      "source": "vue",
+      "specifiers": [
+        {
+          "type": "named",
+          "imported": "Ref",
+          "local": "Ref"
+        }
+      ]
+    },
+    {
+      "source": "axios",
+      "specifiers": [
+        {
+          "type": "default",
+          "local": "axios"
+        }
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "type": "default",
+      "declaration": "Identifier"
+    }
+  ]
+}

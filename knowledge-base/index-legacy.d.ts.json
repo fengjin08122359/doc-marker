@@ -1,0 +1,7582 @@
+{
+  "name": "index-legacy.d",
+  "filePath": "C:\\work\\doc-marker\\node_modules\\@babel\\types\\lib\\index-legacy.d.ts",
+  "description": "",
+  "interfaces": [
+    {
+      "name": "BaseComment",
+      "properties": [
+        {
+          "name": "value",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "start",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "end",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "loc",
+          "type": "SourceLocation",
+          "optional": false
+        },
+        {
+          "name": "type",
+          "type": "\"CommentBlock\" | \"CommentLine\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "CommentBlock",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"CommentBlock\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "CommentLine",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"CommentLine\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "SourceLocation",
+      "properties": [
+        {
+          "name": "start",
+          "type": "object",
+          "optional": false
+        },
+        {
+          "name": "end",
+          "type": "object",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "BaseNode",
+      "properties": [
+        {
+          "name": "leadingComments",
+          "type": "ReadonlyArray<Comment> | null",
+          "optional": false
+        },
+        {
+          "name": "innerComments",
+          "type": "ReadonlyArray<Comment> | null",
+          "optional": false
+        },
+        {
+          "name": "trailingComments",
+          "type": "ReadonlyArray<Comment> | null",
+          "optional": false
+        },
+        {
+          "name": "start",
+          "type": "number | null",
+          "optional": false
+        },
+        {
+          "name": "end",
+          "type": "number | null",
+          "optional": false
+        },
+        {
+          "name": "loc",
+          "type": "SourceLocation | null",
+          "optional": false
+        },
+        {
+          "name": "type",
+          "type": "TSIndexedAccessType",
+          "optional": false
+        },
+        {
+          "name": "extra",
+          "type": "Record<string, unknown>",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "ArrayExpression",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ArrayExpression\"",
+          "optional": false
+        },
+        {
+          "name": "elements",
+          "type": "Array<null | Expression | SpreadElement>",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "AssignmentExpression",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"AssignmentExpression\"",
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "left",
+          "type": "LVal | OptionalMemberExpression",
+          "optional": false
+        },
+        {
+          "name": "right",
+          "type": "Expression",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "BinaryExpression",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"BinaryExpression\"",
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "type": "\"+\" | \"-\" | \"/\" | \"%\" | \"*\" | \"**\" | \"&\" | \"|\" | \">>\" | \">>>\" | \"<<\" | \"^\" | \"==\" | \"===\" | \"!=\" | \"!==\" | \"in\" | \"instanceof\" | \">\" | \"<\" | \">=\" | \"<=\" | \"|>\"",
+          "optional": false
+        },
+        {
+          "name": "left",
+          "type": "Expression | PrivateName",
+          "optional": false
+        },
+        {
+          "name": "right",
+          "type": "Expression",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "InterpreterDirective",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"InterpreterDirective\"",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "Directive",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"Directive\"",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "DirectiveLiteral",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "DirectiveLiteral",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"DirectiveLiteral\"",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "BlockStatement",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"BlockStatement\"",
+          "optional": false
+        },
+        {
+          "name": "body",
+          "type": "Array<Statement>",
+          "optional": false
+        },
+        {
+          "name": "directives",
+          "type": "Array<Directive>",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "BreakStatement",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"BreakStatement\"",
+          "optional": false
+        },
+        {
+          "name": "label",
+          "type": "Identifier | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "CallExpression",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"CallExpression\"",
+          "optional": false
+        },
+        {
+          "name": "callee",
+          "type": "Expression | Super | V8IntrinsicIdentifier",
+          "optional": false
+        },
+        {
+          "name": "arguments",
+          "type": "Array<Expression | SpreadElement | ArgumentPlaceholder>",
+          "optional": false
+        },
+        {
+          "name": "optional",
+          "type": "boolean | null",
+          "optional": false
+        },
+        {
+          "name": "typeArguments",
+          "type": "TypeParameterInstantiation | null",
+          "optional": false
+        },
+        {
+          "name": "typeParameters",
+          "type": "TSTypeParameterInstantiation | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "CatchClause",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"CatchClause\"",
+          "optional": false
+        },
+        {
+          "name": "param",
+          "type": "Identifier | ArrayPattern | ObjectPattern | null",
+          "optional": false
+        },
+        {
+          "name": "body",
+          "type": "BlockStatement",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ConditionalExpression",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ConditionalExpression\"",
+          "optional": false
+        },
+        {
+          "name": "test",
+          "type": "Expression",
+          "optional": false
+        },
+        {
+          "name": "consequent",
+          "type": "Expression",
+          "optional": false
+        },
+        {
+          "name": "alternate",
+          "type": "Expression",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ContinueStatement",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ContinueStatement\"",
+          "optional": false
+        },
+        {
+          "name": "label",
+          "type": "Identifier | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "DebuggerStatement",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"DebuggerStatement\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "DoWhileStatement",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"DoWhileStatement\"",
+          "optional": false
+        },
+        {
+          "name": "test",
+          "type": "Expression",
+          "optional": false
+        },
+        {
+          "name": "body",
+          "type": "Statement",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "EmptyStatement",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"EmptyStatement\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ExpressionStatement",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ExpressionStatement\"",
+          "optional": false
+        },
+        {
+          "name": "expression",
+          "type": "Expression",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "File",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"File\"",
+          "optional": false
+        },
+        {
+          "name": "program",
+          "type": "Program",
+          "optional": false
+        },
+        {
+          "name": "comments",
+          "type": "Array<CommentBlock | CommentLine> | null",
+          "optional": false
+        },
+        {
+          "name": "tokens",
+          "type": "Array<any> | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ForInStatement",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ForInStatement\"",
+          "optional": false
+        },
+        {
+          "name": "left",
+          "type": "VariableDeclaration | LVal",
+          "optional": false
+        },
+        {
+          "name": "right",
+          "type": "Expression",
+          "optional": false
+        },
+        {
+          "name": "body",
+          "type": "Statement",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ForStatement",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ForStatement\"",
+          "optional": false
+        },
+        {
+          "name": "init",
+          "type": "VariableDeclaration | Expression | null",
+          "optional": false
+        },
+        {
+          "name": "test",
+          "type": "Expression | null",
+          "optional": false
+        },
+        {
+          "name": "update",
+          "type": "Expression | null",
+          "optional": false
+        },
+        {
+          "name": "body",
+          "type": "Statement",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "FunctionDeclaration",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"FunctionDeclaration\"",
+          "optional": false
+        },
+        {
+          "name": "id",
+          "type": "Identifier | null",
+          "optional": false
+        },
+        {
+          "name": "params",
+          "type": "Array<FunctionParameter>",
+          "optional": false
+        },
+        {
+          "name": "body",
+          "type": "BlockStatement",
+          "optional": false
+        },
+        {
+          "name": "generator",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "async",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "declare",
+          "type": "boolean | null",
+          "optional": false
+        },
+        {
+          "name": "predicate",
+          "type": "DeclaredPredicate | InferredPredicate | null",
+          "optional": false
+        },
+        {
+          "name": "returnType",
+          "type": "TypeAnnotation | TSTypeAnnotation | Noop | null",
+          "optional": false
+        },
+        {
+          "name": "typeParameters",
+          "type": "TypeParameterDeclaration | TSTypeParameterDeclaration | Noop | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "FunctionExpression",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"FunctionExpression\"",
+          "optional": false
+        },
+        {
+          "name": "id",
+          "type": "Identifier | null",
+          "optional": false
+        },
+        {
+          "name": "params",
+          "type": "Array<FunctionParameter>",
+          "optional": false
+        },
+        {
+          "name": "body",
+          "type": "BlockStatement",
+          "optional": false
+        },
+        {
+          "name": "generator",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "async",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "predicate",
+          "type": "DeclaredPredicate | InferredPredicate | null",
+          "optional": false
+        },
+        {
+          "name": "returnType",
+          "type": "TypeAnnotation | TSTypeAnnotation | Noop | null",
+          "optional": false
+        },
+        {
+          "name": "typeParameters",
+          "type": "TypeParameterDeclaration | TSTypeParameterDeclaration | Noop | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "Identifier",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"Identifier\"",
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "decorators",
+          "type": "Array<Decorator> | null",
+          "optional": false
+        },
+        {
+          "name": "optional",
+          "type": "boolean | null",
+          "optional": false
+        },
+        {
+          "name": "typeAnnotation",
+          "type": "TypeAnnotation | TSTypeAnnotation | Noop | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "IfStatement",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"IfStatement\"",
+          "optional": false
+        },
+        {
+          "name": "test",
+          "type": "Expression",
+          "optional": false
+        },
+        {
+          "name": "consequent",
+          "type": "Statement",
+          "optional": false
+        },
+        {
+          "name": "alternate",
+          "type": "Statement | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "LabeledStatement",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"LabeledStatement\"",
+          "optional": false
+        },
+        {
+          "name": "label",
+          "type": "Identifier",
+          "optional": false
+        },
+        {
+          "name": "body",
+          "type": "Statement",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "StringLiteral",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"StringLiteral\"",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "NumericLiteral",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"NumericLiteral\"",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "NullLiteral",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"NullLiteral\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "BooleanLiteral",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"BooleanLiteral\"",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "boolean",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "RegExpLiteral",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"RegExpLiteral\"",
+          "optional": false
+        },
+        {
+          "name": "pattern",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "flags",
+          "type": "string",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "LogicalExpression",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"LogicalExpression\"",
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "type": "\"||\" | \"&&\" | \"??\"",
+          "optional": false
+        },
+        {
+          "name": "left",
+          "type": "Expression",
+          "optional": false
+        },
+        {
+          "name": "right",
+          "type": "Expression",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "MemberExpression",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"MemberExpression\"",
+          "optional": false
+        },
+        {
+          "name": "object",
+          "type": "Expression | Super",
+          "optional": false
+        },
+        {
+          "name": "property",
+          "type": "Expression | Identifier | PrivateName",
+          "optional": false
+        },
+        {
+          "name": "computed",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "optional",
+          "type": "boolean | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "NewExpression",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"NewExpression\"",
+          "optional": false
+        },
+        {
+          "name": "callee",
+          "type": "Expression | Super | V8IntrinsicIdentifier",
+          "optional": false
+        },
+        {
+          "name": "arguments",
+          "type": "Array<Expression | SpreadElement | ArgumentPlaceholder>",
+          "optional": false
+        },
+        {
+          "name": "optional",
+          "type": "boolean | null",
+          "optional": false
+        },
+        {
+          "name": "typeArguments",
+          "type": "TypeParameterInstantiation | null",
+          "optional": false
+        },
+        {
+          "name": "typeParameters",
+          "type": "TSTypeParameterInstantiation | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "Program",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"Program\"",
+          "optional": false
+        },
+        {
+          "name": "body",
+          "type": "Array<Statement>",
+          "optional": false
+        },
+        {
+          "name": "directives",
+          "type": "Array<Directive>",
+          "optional": false
+        },
+        {
+          "name": "sourceType",
+          "type": "\"script\" | \"module\"",
+          "optional": false
+        },
+        {
+          "name": "interpreter",
+          "type": "InterpreterDirective | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ObjectExpression",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ObjectExpression\"",
+          "optional": false
+        },
+        {
+          "name": "properties",
+          "type": "Array<ObjectMethod | ObjectProperty | SpreadElement>",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ObjectMethod",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ObjectMethod\"",
+          "optional": false
+        },
+        {
+          "name": "kind",
+          "type": "\"method\" | \"get\" | \"set\"",
+          "optional": false
+        },
+        {
+          "name": "key",
+          "type": "Expression | Identifier | StringLiteral | NumericLiteral | BigIntLiteral",
+          "optional": false
+        },
+        {
+          "name": "params",
+          "type": "Array<FunctionParameter>",
+          "optional": false
+        },
+        {
+          "name": "body",
+          "type": "BlockStatement",
+          "optional": false
+        },
+        {
+          "name": "computed",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "generator",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "async",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "decorators",
+          "type": "Array<Decorator> | null",
+          "optional": false
+        },
+        {
+          "name": "returnType",
+          "type": "TypeAnnotation | TSTypeAnnotation | Noop | null",
+          "optional": false
+        },
+        {
+          "name": "typeParameters",
+          "type": "TypeParameterDeclaration | TSTypeParameterDeclaration | Noop | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ObjectProperty",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ObjectProperty\"",
+          "optional": false
+        },
+        {
+          "name": "key",
+          "type": "Expression | Identifier | StringLiteral | NumericLiteral | BigIntLiteral | DecimalLiteral | PrivateName",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "Expression | PatternLike",
+          "optional": false
+        },
+        {
+          "name": "computed",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "shorthand",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "decorators",
+          "type": "Array<Decorator> | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "RestElement",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"RestElement\"",
+          "optional": false
+        },
+        {
+          "name": "argument",
+          "type": "Identifier | ArrayPattern | ObjectPattern | MemberExpression | TSAsExpression | TSSatisfiesExpression | TSTypeAssertion | TSNonNullExpression | RestElement | AssignmentPattern",
+          "optional": false
+        },
+        {
+          "name": "decorators",
+          "type": "Array<Decorator> | null",
+          "optional": false
+        },
+        {
+          "name": "optional",
+          "type": "boolean | null",
+          "optional": false
+        },
+        {
+          "name": "typeAnnotation",
+          "type": "TypeAnnotation | TSTypeAnnotation | Noop | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ReturnStatement",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ReturnStatement\"",
+          "optional": false
+        },
+        {
+          "name": "argument",
+          "type": "Expression | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "SequenceExpression",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"SequenceExpression\"",
+          "optional": false
+        },
+        {
+          "name": "expressions",
+          "type": "Array<Expression>",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ParenthesizedExpression",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ParenthesizedExpression\"",
+          "optional": false
+        },
+        {
+          "name": "expression",
+          "type": "Expression",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "SwitchCase",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"SwitchCase\"",
+          "optional": false
+        },
+        {
+          "name": "test",
+          "type": "Expression | null",
+          "optional": false
+        },
+        {
+          "name": "consequent",
+          "type": "Array<Statement>",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "SwitchStatement",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"SwitchStatement\"",
+          "optional": false
+        },
+        {
+          "name": "discriminant",
+          "type": "Expression",
+          "optional": false
+        },
+        {
+          "name": "cases",
+          "type": "Array<SwitchCase>",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ThisExpression",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ThisExpression\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ThrowStatement",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ThrowStatement\"",
+          "optional": false
+        },
+        {
+          "name": "argument",
+          "type": "Expression",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TryStatement",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TryStatement\"",
+          "optional": false
+        },
+        {
+          "name": "block",
+          "type": "BlockStatement",
+          "optional": false
+        },
+        {
+          "name": "handler",
+          "type": "CatchClause | null",
+          "optional": false
+        },
+        {
+          "name": "finalizer",
+          "type": "BlockStatement | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "UnaryExpression",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"UnaryExpression\"",
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "type": "\"void\" | \"throw\" | \"delete\" | \"!\" | \"+\" | \"-\" | \"~\" | \"typeof\"",
+          "optional": false
+        },
+        {
+          "name": "argument",
+          "type": "Expression",
+          "optional": false
+        },
+        {
+          "name": "prefix",
+          "type": "boolean",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "UpdateExpression",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"UpdateExpression\"",
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "type": "\"++\" | \"--\"",
+          "optional": false
+        },
+        {
+          "name": "argument",
+          "type": "Expression",
+          "optional": false
+        },
+        {
+          "name": "prefix",
+          "type": "boolean",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "VariableDeclaration",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"VariableDeclaration\"",
+          "optional": false
+        },
+        {
+          "name": "kind",
+          "type": "\"var\" | \"let\" | \"const\" | \"using\" | \"await using\"",
+          "optional": false
+        },
+        {
+          "name": "declarations",
+          "type": "Array<VariableDeclarator>",
+          "optional": false
+        },
+        {
+          "name": "declare",
+          "type": "boolean | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "VariableDeclarator",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"VariableDeclarator\"",
+          "optional": false
+        },
+        {
+          "name": "id",
+          "type": "LVal | VoidPattern",
+          "optional": false
+        },
+        {
+          "name": "init",
+          "type": "Expression | null",
+          "optional": false
+        },
+        {
+          "name": "definite",
+          "type": "boolean | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "WhileStatement",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"WhileStatement\"",
+          "optional": false
+        },
+        {
+          "name": "test",
+          "type": "Expression",
+          "optional": false
+        },
+        {
+          "name": "body",
+          "type": "Statement",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "WithStatement",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"WithStatement\"",
+          "optional": false
+        },
+        {
+          "name": "object",
+          "type": "Expression",
+          "optional": false
+        },
+        {
+          "name": "body",
+          "type": "Statement",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "AssignmentPattern",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"AssignmentPattern\"",
+          "optional": false
+        },
+        {
+          "name": "left",
+          "type": "Identifier | ObjectPattern | ArrayPattern | MemberExpression | TSAsExpression | TSSatisfiesExpression | TSTypeAssertion | TSNonNullExpression",
+          "optional": false
+        },
+        {
+          "name": "right",
+          "type": "Expression",
+          "optional": false
+        },
+        {
+          "name": "decorators",
+          "type": "Array<Decorator> | null",
+          "optional": false
+        },
+        {
+          "name": "optional",
+          "type": "boolean | null",
+          "optional": false
+        },
+        {
+          "name": "typeAnnotation",
+          "type": "TypeAnnotation | TSTypeAnnotation | Noop | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ArrayPattern",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ArrayPattern\"",
+          "optional": false
+        },
+        {
+          "name": "elements",
+          "type": "Array<null | PatternLike>",
+          "optional": false
+        },
+        {
+          "name": "decorators",
+          "type": "Array<Decorator> | null",
+          "optional": false
+        },
+        {
+          "name": "optional",
+          "type": "boolean | null",
+          "optional": false
+        },
+        {
+          "name": "typeAnnotation",
+          "type": "TypeAnnotation | TSTypeAnnotation | Noop | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ArrowFunctionExpression",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ArrowFunctionExpression\"",
+          "optional": false
+        },
+        {
+          "name": "params",
+          "type": "Array<FunctionParameter>",
+          "optional": false
+        },
+        {
+          "name": "body",
+          "type": "BlockStatement | Expression",
+          "optional": false
+        },
+        {
+          "name": "async",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "expression",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "generator",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "predicate",
+          "type": "DeclaredPredicate | InferredPredicate | null",
+          "optional": false
+        },
+        {
+          "name": "returnType",
+          "type": "TypeAnnotation | TSTypeAnnotation | Noop | null",
+          "optional": false
+        },
+        {
+          "name": "typeParameters",
+          "type": "TypeParameterDeclaration | TSTypeParameterDeclaration | Noop | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ClassBody",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ClassBody\"",
+          "optional": false
+        },
+        {
+          "name": "body",
+          "type": "Array<ClassMethod | ClassPrivateMethod | ClassProperty | ClassPrivateProperty | ClassAccessorProperty | TSDeclareMethod | TSIndexSignature | StaticBlock>",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ClassExpression",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ClassExpression\"",
+          "optional": false
+        },
+        {
+          "name": "id",
+          "type": "Identifier | null",
+          "optional": false
+        },
+        {
+          "name": "superClass",
+          "type": "Expression | null",
+          "optional": false
+        },
+        {
+          "name": "body",
+          "type": "ClassBody",
+          "optional": false
+        },
+        {
+          "name": "decorators",
+          "type": "Array<Decorator> | null",
+          "optional": false
+        },
+        {
+          "name": "implements",
+          "type": "Array<TSExpressionWithTypeArguments | ClassImplements> | null",
+          "optional": false
+        },
+        {
+          "name": "mixins",
+          "type": "InterfaceExtends | null",
+          "optional": false
+        },
+        {
+          "name": "superTypeParameters",
+          "type": "TypeParameterInstantiation | TSTypeParameterInstantiation | null",
+          "optional": false
+        },
+        {
+          "name": "typeParameters",
+          "type": "TypeParameterDeclaration | TSTypeParameterDeclaration | Noop | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ClassDeclaration",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ClassDeclaration\"",
+          "optional": false
+        },
+        {
+          "name": "id",
+          "type": "Identifier | null",
+          "optional": false
+        },
+        {
+          "name": "superClass",
+          "type": "Expression | null",
+          "optional": false
+        },
+        {
+          "name": "body",
+          "type": "ClassBody",
+          "optional": false
+        },
+        {
+          "name": "decorators",
+          "type": "Array<Decorator> | null",
+          "optional": false
+        },
+        {
+          "name": "abstract",
+          "type": "boolean | null",
+          "optional": false
+        },
+        {
+          "name": "declare",
+          "type": "boolean | null",
+          "optional": false
+        },
+        {
+          "name": "implements",
+          "type": "Array<TSExpressionWithTypeArguments | ClassImplements> | null",
+          "optional": false
+        },
+        {
+          "name": "mixins",
+          "type": "InterfaceExtends | null",
+          "optional": false
+        },
+        {
+          "name": "superTypeParameters",
+          "type": "TypeParameterInstantiation | TSTypeParameterInstantiation | null",
+          "optional": false
+        },
+        {
+          "name": "typeParameters",
+          "type": "TypeParameterDeclaration | TSTypeParameterDeclaration | Noop | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ExportAllDeclaration",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ExportAllDeclaration\"",
+          "optional": false
+        },
+        {
+          "name": "source",
+          "type": "StringLiteral",
+          "optional": false
+        },
+        {
+          "name": "assertions",
+          "type": "Array<ImportAttribute> | null",
+          "optional": false
+        },
+        {
+          "name": "attributes",
+          "type": "Array<ImportAttribute> | null",
+          "optional": false
+        },
+        {
+          "name": "exportKind",
+          "type": "\"type\" | \"value\" | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ExportDefaultDeclaration",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ExportDefaultDeclaration\"",
+          "optional": false
+        },
+        {
+          "name": "declaration",
+          "type": "TSDeclareFunction | FunctionDeclaration | ClassDeclaration | Expression",
+          "optional": false
+        },
+        {
+          "name": "exportKind",
+          "type": "\"value\" | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ExportNamedDeclaration",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ExportNamedDeclaration\"",
+          "optional": false
+        },
+        {
+          "name": "declaration",
+          "type": "Declaration | null",
+          "optional": false
+        },
+        {
+          "name": "specifiers",
+          "type": "Array<ExportSpecifier | ExportDefaultSpecifier | ExportNamespaceSpecifier>",
+          "optional": false
+        },
+        {
+          "name": "source",
+          "type": "StringLiteral | null",
+          "optional": false
+        },
+        {
+          "name": "assertions",
+          "type": "Array<ImportAttribute> | null",
+          "optional": false
+        },
+        {
+          "name": "attributes",
+          "type": "Array<ImportAttribute> | null",
+          "optional": false
+        },
+        {
+          "name": "exportKind",
+          "type": "\"type\" | \"value\" | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ExportSpecifier",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ExportSpecifier\"",
+          "optional": false
+        },
+        {
+          "name": "local",
+          "type": "Identifier",
+          "optional": false
+        },
+        {
+          "name": "exported",
+          "type": "Identifier | StringLiteral",
+          "optional": false
+        },
+        {
+          "name": "exportKind",
+          "type": "\"type\" | \"value\" | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ForOfStatement",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ForOfStatement\"",
+          "optional": false
+        },
+        {
+          "name": "left",
+          "type": "VariableDeclaration | LVal",
+          "optional": false
+        },
+        {
+          "name": "right",
+          "type": "Expression",
+          "optional": false
+        },
+        {
+          "name": "body",
+          "type": "Statement",
+          "optional": false
+        },
+        {
+          "name": "await",
+          "type": "boolean",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ImportDeclaration",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ImportDeclaration\"",
+          "optional": false
+        },
+        {
+          "name": "specifiers",
+          "type": "Array<ImportSpecifier | ImportDefaultSpecifier | ImportNamespaceSpecifier>",
+          "optional": false
+        },
+        {
+          "name": "source",
+          "type": "StringLiteral",
+          "optional": false
+        },
+        {
+          "name": "assertions",
+          "type": "Array<ImportAttribute> | null",
+          "optional": false
+        },
+        {
+          "name": "attributes",
+          "type": "Array<ImportAttribute> | null",
+          "optional": false
+        },
+        {
+          "name": "importKind",
+          "type": "\"type\" | \"typeof\" | \"value\" | null",
+          "optional": false
+        },
+        {
+          "name": "module",
+          "type": "boolean | null",
+          "optional": false
+        },
+        {
+          "name": "phase",
+          "type": "\"source\" | \"defer\" | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ImportDefaultSpecifier",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ImportDefaultSpecifier\"",
+          "optional": false
+        },
+        {
+          "name": "local",
+          "type": "Identifier",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ImportNamespaceSpecifier",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ImportNamespaceSpecifier\"",
+          "optional": false
+        },
+        {
+          "name": "local",
+          "type": "Identifier",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ImportSpecifier",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ImportSpecifier\"",
+          "optional": false
+        },
+        {
+          "name": "local",
+          "type": "Identifier",
+          "optional": false
+        },
+        {
+          "name": "imported",
+          "type": "Identifier | StringLiteral",
+          "optional": false
+        },
+        {
+          "name": "importKind",
+          "type": "\"type\" | \"typeof\" | \"value\" | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ImportExpression",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ImportExpression\"",
+          "optional": false
+        },
+        {
+          "name": "source",
+          "type": "Expression",
+          "optional": false
+        },
+        {
+          "name": "options",
+          "type": "Expression | null",
+          "optional": false
+        },
+        {
+          "name": "phase",
+          "type": "\"source\" | \"defer\" | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "MetaProperty",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"MetaProperty\"",
+          "optional": false
+        },
+        {
+          "name": "meta",
+          "type": "Identifier",
+          "optional": false
+        },
+        {
+          "name": "property",
+          "type": "Identifier",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ClassMethod",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ClassMethod\"",
+          "optional": false
+        },
+        {
+          "name": "kind",
+          "type": "\"get\" | \"set\" | \"method\" | \"constructor\"",
+          "optional": false
+        },
+        {
+          "name": "key",
+          "type": "Identifier | StringLiteral | NumericLiteral | BigIntLiteral | Expression",
+          "optional": false
+        },
+        {
+          "name": "params",
+          "type": "Array<FunctionParameter | TSParameterProperty>",
+          "optional": false
+        },
+        {
+          "name": "body",
+          "type": "BlockStatement",
+          "optional": false
+        },
+        {
+          "name": "computed",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "static",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "generator",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "async",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "abstract",
+          "type": "boolean | null",
+          "optional": false
+        },
+        {
+          "name": "access",
+          "type": "\"public\" | \"private\" | \"protected\" | null",
+          "optional": false
+        },
+        {
+          "name": "accessibility",
+          "type": "\"public\" | \"private\" | \"protected\" | null",
+          "optional": false
+        },
+        {
+          "name": "decorators",
+          "type": "Array<Decorator> | null",
+          "optional": false
+        },
+        {
+          "name": "optional",
+          "type": "boolean | null",
+          "optional": false
+        },
+        {
+          "name": "override",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "returnType",
+          "type": "TypeAnnotation | TSTypeAnnotation | Noop | null",
+          "optional": false
+        },
+        {
+          "name": "typeParameters",
+          "type": "TypeParameterDeclaration | TSTypeParameterDeclaration | Noop | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ObjectPattern",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ObjectPattern\"",
+          "optional": false
+        },
+        {
+          "name": "properties",
+          "type": "Array<RestElement | ObjectProperty>",
+          "optional": false
+        },
+        {
+          "name": "decorators",
+          "type": "Array<Decorator> | null",
+          "optional": false
+        },
+        {
+          "name": "optional",
+          "type": "boolean | null",
+          "optional": false
+        },
+        {
+          "name": "typeAnnotation",
+          "type": "TypeAnnotation | TSTypeAnnotation | Noop | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "SpreadElement",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"SpreadElement\"",
+          "optional": false
+        },
+        {
+          "name": "argument",
+          "type": "Expression",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "Super",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"Super\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TaggedTemplateExpression",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TaggedTemplateExpression\"",
+          "optional": false
+        },
+        {
+          "name": "tag",
+          "type": "Expression",
+          "optional": false
+        },
+        {
+          "name": "quasi",
+          "type": "TemplateLiteral",
+          "optional": false
+        },
+        {
+          "name": "typeParameters",
+          "type": "TypeParameterInstantiation | TSTypeParameterInstantiation | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TemplateElement",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TemplateElement\"",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "object",
+          "optional": false
+        },
+        {
+          "name": "tail",
+          "type": "boolean",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TemplateLiteral",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TemplateLiteral\"",
+          "optional": false
+        },
+        {
+          "name": "quasis",
+          "type": "Array<TemplateElement>",
+          "optional": false
+        },
+        {
+          "name": "expressions",
+          "type": "Array<Expression | TSType>",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "YieldExpression",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"YieldExpression\"",
+          "optional": false
+        },
+        {
+          "name": "argument",
+          "type": "Expression | null",
+          "optional": false
+        },
+        {
+          "name": "delegate",
+          "type": "boolean",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "AwaitExpression",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"AwaitExpression\"",
+          "optional": false
+        },
+        {
+          "name": "argument",
+          "type": "Expression",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "Import",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"Import\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "BigIntLiteral",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"BigIntLiteral\"",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ExportNamespaceSpecifier",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ExportNamespaceSpecifier\"",
+          "optional": false
+        },
+        {
+          "name": "exported",
+          "type": "Identifier",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "OptionalMemberExpression",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"OptionalMemberExpression\"",
+          "optional": false
+        },
+        {
+          "name": "object",
+          "type": "Expression",
+          "optional": false
+        },
+        {
+          "name": "property",
+          "type": "Expression | Identifier",
+          "optional": false
+        },
+        {
+          "name": "computed",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "optional",
+          "type": "boolean",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "OptionalCallExpression",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"OptionalCallExpression\"",
+          "optional": false
+        },
+        {
+          "name": "callee",
+          "type": "Expression",
+          "optional": false
+        },
+        {
+          "name": "arguments",
+          "type": "Array<Expression | SpreadElement | ArgumentPlaceholder>",
+          "optional": false
+        },
+        {
+          "name": "optional",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "typeArguments",
+          "type": "TypeParameterInstantiation | null",
+          "optional": false
+        },
+        {
+          "name": "typeParameters",
+          "type": "TSTypeParameterInstantiation | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ClassProperty",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ClassProperty\"",
+          "optional": false
+        },
+        {
+          "name": "key",
+          "type": "Identifier | StringLiteral | NumericLiteral | BigIntLiteral | Expression",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "Expression | null",
+          "optional": false
+        },
+        {
+          "name": "typeAnnotation",
+          "type": "TypeAnnotation | TSTypeAnnotation | Noop | null",
+          "optional": false
+        },
+        {
+          "name": "decorators",
+          "type": "Array<Decorator> | null",
+          "optional": false
+        },
+        {
+          "name": "computed",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "static",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "abstract",
+          "type": "boolean | null",
+          "optional": false
+        },
+        {
+          "name": "accessibility",
+          "type": "\"public\" | \"private\" | \"protected\" | null",
+          "optional": false
+        },
+        {
+          "name": "declare",
+          "type": "boolean | null",
+          "optional": false
+        },
+        {
+          "name": "definite",
+          "type": "boolean | null",
+          "optional": false
+        },
+        {
+          "name": "optional",
+          "type": "boolean | null",
+          "optional": false
+        },
+        {
+          "name": "override",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "readonly",
+          "type": "boolean | null",
+          "optional": false
+        },
+        {
+          "name": "variance",
+          "type": "Variance | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ClassAccessorProperty",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ClassAccessorProperty\"",
+          "optional": false
+        },
+        {
+          "name": "key",
+          "type": "Identifier | StringLiteral | NumericLiteral | BigIntLiteral | Expression | PrivateName",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "Expression | null",
+          "optional": false
+        },
+        {
+          "name": "typeAnnotation",
+          "type": "TypeAnnotation | TSTypeAnnotation | Noop | null",
+          "optional": false
+        },
+        {
+          "name": "decorators",
+          "type": "Array<Decorator> | null",
+          "optional": false
+        },
+        {
+          "name": "computed",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "static",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "abstract",
+          "type": "boolean | null",
+          "optional": false
+        },
+        {
+          "name": "accessibility",
+          "type": "\"public\" | \"private\" | \"protected\" | null",
+          "optional": false
+        },
+        {
+          "name": "declare",
+          "type": "boolean | null",
+          "optional": false
+        },
+        {
+          "name": "definite",
+          "type": "boolean | null",
+          "optional": false
+        },
+        {
+          "name": "optional",
+          "type": "boolean | null",
+          "optional": false
+        },
+        {
+          "name": "override",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "readonly",
+          "type": "boolean | null",
+          "optional": false
+        },
+        {
+          "name": "variance",
+          "type": "Variance | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ClassPrivateProperty",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ClassPrivateProperty\"",
+          "optional": false
+        },
+        {
+          "name": "key",
+          "type": "PrivateName",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "Expression | null",
+          "optional": false
+        },
+        {
+          "name": "decorators",
+          "type": "Array<Decorator> | null",
+          "optional": false
+        },
+        {
+          "name": "static",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "definite",
+          "type": "boolean | null",
+          "optional": false
+        },
+        {
+          "name": "optional",
+          "type": "boolean | null",
+          "optional": false
+        },
+        {
+          "name": "readonly",
+          "type": "boolean | null",
+          "optional": false
+        },
+        {
+          "name": "typeAnnotation",
+          "type": "TypeAnnotation | TSTypeAnnotation | Noop | null",
+          "optional": false
+        },
+        {
+          "name": "variance",
+          "type": "Variance | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ClassPrivateMethod",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ClassPrivateMethod\"",
+          "optional": false
+        },
+        {
+          "name": "kind",
+          "type": "\"get\" | \"set\" | \"method\"",
+          "optional": false
+        },
+        {
+          "name": "key",
+          "type": "PrivateName",
+          "optional": false
+        },
+        {
+          "name": "params",
+          "type": "Array<FunctionParameter | TSParameterProperty>",
+          "optional": false
+        },
+        {
+          "name": "body",
+          "type": "BlockStatement",
+          "optional": false
+        },
+        {
+          "name": "static",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "abstract",
+          "type": "boolean | null",
+          "optional": false
+        },
+        {
+          "name": "access",
+          "type": "\"public\" | \"private\" | \"protected\" | null",
+          "optional": false
+        },
+        {
+          "name": "accessibility",
+          "type": "\"public\" | \"private\" | \"protected\" | null",
+          "optional": false
+        },
+        {
+          "name": "async",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "computed",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "decorators",
+          "type": "Array<Decorator> | null",
+          "optional": false
+        },
+        {
+          "name": "generator",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "optional",
+          "type": "boolean | null",
+          "optional": false
+        },
+        {
+          "name": "override",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "returnType",
+          "type": "TypeAnnotation | TSTypeAnnotation | Noop | null",
+          "optional": false
+        },
+        {
+          "name": "typeParameters",
+          "type": "TypeParameterDeclaration | TSTypeParameterDeclaration | Noop | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "PrivateName",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"PrivateName\"",
+          "optional": false
+        },
+        {
+          "name": "id",
+          "type": "Identifier",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "StaticBlock",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"StaticBlock\"",
+          "optional": false
+        },
+        {
+          "name": "body",
+          "type": "Array<Statement>",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ImportAttribute",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ImportAttribute\"",
+          "optional": false
+        },
+        {
+          "name": "key",
+          "type": "Identifier | StringLiteral",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "StringLiteral",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "AnyTypeAnnotation",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"AnyTypeAnnotation\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ArrayTypeAnnotation",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ArrayTypeAnnotation\"",
+          "optional": false
+        },
+        {
+          "name": "elementType",
+          "type": "FlowType",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "BooleanTypeAnnotation",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"BooleanTypeAnnotation\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "BooleanLiteralTypeAnnotation",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"BooleanLiteralTypeAnnotation\"",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "boolean",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "NullLiteralTypeAnnotation",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"NullLiteralTypeAnnotation\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ClassImplements",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ClassImplements\"",
+          "optional": false
+        },
+        {
+          "name": "id",
+          "type": "Identifier",
+          "optional": false
+        },
+        {
+          "name": "typeParameters",
+          "type": "TypeParameterInstantiation | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "DeclareClass",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"DeclareClass\"",
+          "optional": false
+        },
+        {
+          "name": "id",
+          "type": "Identifier",
+          "optional": false
+        },
+        {
+          "name": "typeParameters",
+          "type": "TypeParameterDeclaration | null",
+          "optional": false
+        },
+        {
+          "name": "extends",
+          "type": "Array<InterfaceExtends> | null",
+          "optional": false
+        },
+        {
+          "name": "body",
+          "type": "ObjectTypeAnnotation",
+          "optional": false
+        },
+        {
+          "name": "implements",
+          "type": "Array<ClassImplements> | null",
+          "optional": false
+        },
+        {
+          "name": "mixins",
+          "type": "Array<InterfaceExtends> | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "DeclareFunction",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"DeclareFunction\"",
+          "optional": false
+        },
+        {
+          "name": "id",
+          "type": "Identifier",
+          "optional": false
+        },
+        {
+          "name": "predicate",
+          "type": "DeclaredPredicate | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "DeclareInterface",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"DeclareInterface\"",
+          "optional": false
+        },
+        {
+          "name": "id",
+          "type": "Identifier",
+          "optional": false
+        },
+        {
+          "name": "typeParameters",
+          "type": "TypeParameterDeclaration | null",
+          "optional": false
+        },
+        {
+          "name": "extends",
+          "type": "Array<InterfaceExtends> | null",
+          "optional": false
+        },
+        {
+          "name": "body",
+          "type": "ObjectTypeAnnotation",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "DeclareModule",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"DeclareModule\"",
+          "optional": false
+        },
+        {
+          "name": "id",
+          "type": "Identifier | StringLiteral",
+          "optional": false
+        },
+        {
+          "name": "body",
+          "type": "BlockStatement",
+          "optional": false
+        },
+        {
+          "name": "kind",
+          "type": "\"CommonJS\" | \"ES\" | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "DeclareModuleExports",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"DeclareModuleExports\"",
+          "optional": false
+        },
+        {
+          "name": "typeAnnotation",
+          "type": "TypeAnnotation",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "DeclareTypeAlias",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"DeclareTypeAlias\"",
+          "optional": false
+        },
+        {
+          "name": "id",
+          "type": "Identifier",
+          "optional": false
+        },
+        {
+          "name": "typeParameters",
+          "type": "TypeParameterDeclaration | null",
+          "optional": false
+        },
+        {
+          "name": "right",
+          "type": "FlowType",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "DeclareOpaqueType",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"DeclareOpaqueType\"",
+          "optional": false
+        },
+        {
+          "name": "id",
+          "type": "Identifier",
+          "optional": false
+        },
+        {
+          "name": "typeParameters",
+          "type": "TypeParameterDeclaration | null",
+          "optional": false
+        },
+        {
+          "name": "supertype",
+          "type": "FlowType | null",
+          "optional": false
+        },
+        {
+          "name": "impltype",
+          "type": "FlowType | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "DeclareVariable",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"DeclareVariable\"",
+          "optional": false
+        },
+        {
+          "name": "id",
+          "type": "Identifier",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "DeclareExportDeclaration",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"DeclareExportDeclaration\"",
+          "optional": false
+        },
+        {
+          "name": "declaration",
+          "type": "Flow | null",
+          "optional": false
+        },
+        {
+          "name": "specifiers",
+          "type": "Array<ExportSpecifier | ExportNamespaceSpecifier> | null",
+          "optional": false
+        },
+        {
+          "name": "source",
+          "type": "StringLiteral | null",
+          "optional": false
+        },
+        {
+          "name": "attributes",
+          "type": "Array<ImportAttribute> | null",
+          "optional": false
+        },
+        {
+          "name": "assertions",
+          "type": "Array<ImportAttribute> | null",
+          "optional": false
+        },
+        {
+          "name": "default",
+          "type": "boolean | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "DeclareExportAllDeclaration",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"DeclareExportAllDeclaration\"",
+          "optional": false
+        },
+        {
+          "name": "source",
+          "type": "StringLiteral",
+          "optional": false
+        },
+        {
+          "name": "attributes",
+          "type": "Array<ImportAttribute> | null",
+          "optional": false
+        },
+        {
+          "name": "assertions",
+          "type": "Array<ImportAttribute> | null",
+          "optional": false
+        },
+        {
+          "name": "exportKind",
+          "type": "\"type\" | \"value\" | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "DeclaredPredicate",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"DeclaredPredicate\"",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "Flow",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ExistsTypeAnnotation",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ExistsTypeAnnotation\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "FunctionTypeAnnotation",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"FunctionTypeAnnotation\"",
+          "optional": false
+        },
+        {
+          "name": "typeParameters",
+          "type": "TypeParameterDeclaration | null",
+          "optional": false
+        },
+        {
+          "name": "params",
+          "type": "Array<FunctionTypeParam>",
+          "optional": false
+        },
+        {
+          "name": "rest",
+          "type": "FunctionTypeParam | null",
+          "optional": false
+        },
+        {
+          "name": "returnType",
+          "type": "FlowType",
+          "optional": false
+        },
+        {
+          "name": "this",
+          "type": "FunctionTypeParam | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "FunctionTypeParam",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"FunctionTypeParam\"",
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "Identifier | null",
+          "optional": false
+        },
+        {
+          "name": "typeAnnotation",
+          "type": "FlowType",
+          "optional": false
+        },
+        {
+          "name": "optional",
+          "type": "boolean | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "GenericTypeAnnotation",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"GenericTypeAnnotation\"",
+          "optional": false
+        },
+        {
+          "name": "id",
+          "type": "Identifier | QualifiedTypeIdentifier",
+          "optional": false
+        },
+        {
+          "name": "typeParameters",
+          "type": "TypeParameterInstantiation | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "InferredPredicate",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"InferredPredicate\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "InterfaceExtends",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"InterfaceExtends\"",
+          "optional": false
+        },
+        {
+          "name": "id",
+          "type": "Identifier | QualifiedTypeIdentifier",
+          "optional": false
+        },
+        {
+          "name": "typeParameters",
+          "type": "TypeParameterInstantiation | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "InterfaceDeclaration",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"InterfaceDeclaration\"",
+          "optional": false
+        },
+        {
+          "name": "id",
+          "type": "Identifier",
+          "optional": false
+        },
+        {
+          "name": "typeParameters",
+          "type": "TypeParameterDeclaration | null",
+          "optional": false
+        },
+        {
+          "name": "extends",
+          "type": "Array<InterfaceExtends> | null",
+          "optional": false
+        },
+        {
+          "name": "body",
+          "type": "ObjectTypeAnnotation",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "InterfaceTypeAnnotation",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"InterfaceTypeAnnotation\"",
+          "optional": false
+        },
+        {
+          "name": "extends",
+          "type": "Array<InterfaceExtends> | null",
+          "optional": false
+        },
+        {
+          "name": "body",
+          "type": "ObjectTypeAnnotation",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "IntersectionTypeAnnotation",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"IntersectionTypeAnnotation\"",
+          "optional": false
+        },
+        {
+          "name": "types",
+          "type": "Array<FlowType>",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "MixedTypeAnnotation",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"MixedTypeAnnotation\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "EmptyTypeAnnotation",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"EmptyTypeAnnotation\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "NullableTypeAnnotation",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"NullableTypeAnnotation\"",
+          "optional": false
+        },
+        {
+          "name": "typeAnnotation",
+          "type": "FlowType",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "NumberLiteralTypeAnnotation",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"NumberLiteralTypeAnnotation\"",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "NumberTypeAnnotation",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"NumberTypeAnnotation\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ObjectTypeAnnotation",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ObjectTypeAnnotation\"",
+          "optional": false
+        },
+        {
+          "name": "properties",
+          "type": "Array<ObjectTypeProperty | ObjectTypeSpreadProperty>",
+          "optional": false
+        },
+        {
+          "name": "indexers",
+          "type": "Array<ObjectTypeIndexer>",
+          "optional": false
+        },
+        {
+          "name": "callProperties",
+          "type": "Array<ObjectTypeCallProperty>",
+          "optional": false
+        },
+        {
+          "name": "internalSlots",
+          "type": "Array<ObjectTypeInternalSlot>",
+          "optional": false
+        },
+        {
+          "name": "exact",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "inexact",
+          "type": "boolean | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ObjectTypeInternalSlot",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ObjectTypeInternalSlot\"",
+          "optional": false
+        },
+        {
+          "name": "id",
+          "type": "Identifier",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "FlowType",
+          "optional": false
+        },
+        {
+          "name": "optional",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "static",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "method",
+          "type": "boolean",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ObjectTypeCallProperty",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ObjectTypeCallProperty\"",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "FlowType",
+          "optional": false
+        },
+        {
+          "name": "static",
+          "type": "boolean",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ObjectTypeIndexer",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ObjectTypeIndexer\"",
+          "optional": false
+        },
+        {
+          "name": "id",
+          "type": "Identifier | null",
+          "optional": false
+        },
+        {
+          "name": "key",
+          "type": "FlowType",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "FlowType",
+          "optional": false
+        },
+        {
+          "name": "variance",
+          "type": "Variance | null",
+          "optional": false
+        },
+        {
+          "name": "static",
+          "type": "boolean",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ObjectTypeProperty",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ObjectTypeProperty\"",
+          "optional": false
+        },
+        {
+          "name": "key",
+          "type": "Identifier | StringLiteral",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "FlowType",
+          "optional": false
+        },
+        {
+          "name": "variance",
+          "type": "Variance | null",
+          "optional": false
+        },
+        {
+          "name": "kind",
+          "type": "\"init\" | \"get\" | \"set\"",
+          "optional": false
+        },
+        {
+          "name": "method",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "optional",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "proto",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "static",
+          "type": "boolean",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ObjectTypeSpreadProperty",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ObjectTypeSpreadProperty\"",
+          "optional": false
+        },
+        {
+          "name": "argument",
+          "type": "FlowType",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "OpaqueType",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"OpaqueType\"",
+          "optional": false
+        },
+        {
+          "name": "id",
+          "type": "Identifier",
+          "optional": false
+        },
+        {
+          "name": "typeParameters",
+          "type": "TypeParameterDeclaration | null",
+          "optional": false
+        },
+        {
+          "name": "supertype",
+          "type": "FlowType | null",
+          "optional": false
+        },
+        {
+          "name": "impltype",
+          "type": "FlowType",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "QualifiedTypeIdentifier",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"QualifiedTypeIdentifier\"",
+          "optional": false
+        },
+        {
+          "name": "id",
+          "type": "Identifier",
+          "optional": false
+        },
+        {
+          "name": "qualification",
+          "type": "Identifier | QualifiedTypeIdentifier",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "StringLiteralTypeAnnotation",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"StringLiteralTypeAnnotation\"",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "StringTypeAnnotation",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"StringTypeAnnotation\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "SymbolTypeAnnotation",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"SymbolTypeAnnotation\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ThisTypeAnnotation",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ThisTypeAnnotation\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TupleTypeAnnotation",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TupleTypeAnnotation\"",
+          "optional": false
+        },
+        {
+          "name": "types",
+          "type": "Array<FlowType>",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TypeofTypeAnnotation",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TypeofTypeAnnotation\"",
+          "optional": false
+        },
+        {
+          "name": "argument",
+          "type": "FlowType",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TypeAlias",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TypeAlias\"",
+          "optional": false
+        },
+        {
+          "name": "id",
+          "type": "Identifier",
+          "optional": false
+        },
+        {
+          "name": "typeParameters",
+          "type": "TypeParameterDeclaration | null",
+          "optional": false
+        },
+        {
+          "name": "right",
+          "type": "FlowType",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TypeAnnotation",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TypeAnnotation\"",
+          "optional": false
+        },
+        {
+          "name": "typeAnnotation",
+          "type": "FlowType",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TypeCastExpression",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TypeCastExpression\"",
+          "optional": false
+        },
+        {
+          "name": "expression",
+          "type": "Expression",
+          "optional": false
+        },
+        {
+          "name": "typeAnnotation",
+          "type": "TypeAnnotation",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TypeParameter",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TypeParameter\"",
+          "optional": false
+        },
+        {
+          "name": "bound",
+          "type": "TypeAnnotation | null",
+          "optional": false
+        },
+        {
+          "name": "default",
+          "type": "FlowType | null",
+          "optional": false
+        },
+        {
+          "name": "variance",
+          "type": "Variance | null",
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TypeParameterDeclaration",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TypeParameterDeclaration\"",
+          "optional": false
+        },
+        {
+          "name": "params",
+          "type": "Array<TypeParameter>",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TypeParameterInstantiation",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TypeParameterInstantiation\"",
+          "optional": false
+        },
+        {
+          "name": "params",
+          "type": "Array<FlowType>",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "UnionTypeAnnotation",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"UnionTypeAnnotation\"",
+          "optional": false
+        },
+        {
+          "name": "types",
+          "type": "Array<FlowType>",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "Variance",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"Variance\"",
+          "optional": false
+        },
+        {
+          "name": "kind",
+          "type": "\"minus\" | \"plus\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "VoidTypeAnnotation",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"VoidTypeAnnotation\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "EnumDeclaration",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"EnumDeclaration\"",
+          "optional": false
+        },
+        {
+          "name": "id",
+          "type": "Identifier",
+          "optional": false
+        },
+        {
+          "name": "body",
+          "type": "EnumBooleanBody | EnumNumberBody | EnumStringBody | EnumSymbolBody",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "EnumBooleanBody",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"EnumBooleanBody\"",
+          "optional": false
+        },
+        {
+          "name": "members",
+          "type": "Array<EnumBooleanMember>",
+          "optional": false
+        },
+        {
+          "name": "explicitType",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "hasUnknownMembers",
+          "type": "boolean",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "EnumNumberBody",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"EnumNumberBody\"",
+          "optional": false
+        },
+        {
+          "name": "members",
+          "type": "Array<EnumNumberMember>",
+          "optional": false
+        },
+        {
+          "name": "explicitType",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "hasUnknownMembers",
+          "type": "boolean",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "EnumStringBody",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"EnumStringBody\"",
+          "optional": false
+        },
+        {
+          "name": "members",
+          "type": "Array<EnumStringMember | EnumDefaultedMember>",
+          "optional": false
+        },
+        {
+          "name": "explicitType",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "hasUnknownMembers",
+          "type": "boolean",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "EnumSymbolBody",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"EnumSymbolBody\"",
+          "optional": false
+        },
+        {
+          "name": "members",
+          "type": "Array<EnumDefaultedMember>",
+          "optional": false
+        },
+        {
+          "name": "hasUnknownMembers",
+          "type": "boolean",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "EnumBooleanMember",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"EnumBooleanMember\"",
+          "optional": false
+        },
+        {
+          "name": "id",
+          "type": "Identifier",
+          "optional": false
+        },
+        {
+          "name": "init",
+          "type": "BooleanLiteral",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "EnumNumberMember",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"EnumNumberMember\"",
+          "optional": false
+        },
+        {
+          "name": "id",
+          "type": "Identifier",
+          "optional": false
+        },
+        {
+          "name": "init",
+          "type": "NumericLiteral",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "EnumStringMember",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"EnumStringMember\"",
+          "optional": false
+        },
+        {
+          "name": "id",
+          "type": "Identifier",
+          "optional": false
+        },
+        {
+          "name": "init",
+          "type": "StringLiteral",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "EnumDefaultedMember",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"EnumDefaultedMember\"",
+          "optional": false
+        },
+        {
+          "name": "id",
+          "type": "Identifier",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "IndexedAccessType",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"IndexedAccessType\"",
+          "optional": false
+        },
+        {
+          "name": "objectType",
+          "type": "FlowType",
+          "optional": false
+        },
+        {
+          "name": "indexType",
+          "type": "FlowType",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "OptionalIndexedAccessType",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"OptionalIndexedAccessType\"",
+          "optional": false
+        },
+        {
+          "name": "objectType",
+          "type": "FlowType",
+          "optional": false
+        },
+        {
+          "name": "indexType",
+          "type": "FlowType",
+          "optional": false
+        },
+        {
+          "name": "optional",
+          "type": "boolean",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "JSXAttribute",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"JSXAttribute\"",
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "JSXIdentifier | JSXNamespacedName",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "JSXElement | JSXFragment | StringLiteral | JSXExpressionContainer | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "JSXClosingElement",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"JSXClosingElement\"",
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "JSXIdentifier | JSXMemberExpression | JSXNamespacedName",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "JSXElement",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"JSXElement\"",
+          "optional": false
+        },
+        {
+          "name": "openingElement",
+          "type": "JSXOpeningElement",
+          "optional": false
+        },
+        {
+          "name": "closingElement",
+          "type": "JSXClosingElement | null",
+          "optional": false
+        },
+        {
+          "name": "children",
+          "type": "Array<JSXText | JSXExpressionContainer | JSXSpreadChild | JSXElement | JSXFragment>",
+          "optional": false
+        },
+        {
+          "name": "selfClosing",
+          "type": "boolean | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "JSXEmptyExpression",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"JSXEmptyExpression\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "JSXExpressionContainer",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"JSXExpressionContainer\"",
+          "optional": false
+        },
+        {
+          "name": "expression",
+          "type": "Expression | JSXEmptyExpression",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "JSXSpreadChild",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"JSXSpreadChild\"",
+          "optional": false
+        },
+        {
+          "name": "expression",
+          "type": "Expression",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "JSXIdentifier",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"JSXIdentifier\"",
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "JSXMemberExpression",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"JSXMemberExpression\"",
+          "optional": false
+        },
+        {
+          "name": "object",
+          "type": "JSXMemberExpression | JSXIdentifier",
+          "optional": false
+        },
+        {
+          "name": "property",
+          "type": "JSXIdentifier",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "JSXNamespacedName",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"JSXNamespacedName\"",
+          "optional": false
+        },
+        {
+          "name": "namespace",
+          "type": "JSXIdentifier",
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "JSXIdentifier",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "JSXOpeningElement",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"JSXOpeningElement\"",
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "JSXIdentifier | JSXMemberExpression | JSXNamespacedName",
+          "optional": false
+        },
+        {
+          "name": "attributes",
+          "type": "Array<JSXAttribute | JSXSpreadAttribute>",
+          "optional": false
+        },
+        {
+          "name": "selfClosing",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "typeArguments",
+          "type": "TypeParameterInstantiation | null",
+          "optional": false
+        },
+        {
+          "name": "typeParameters",
+          "type": "TSTypeParameterInstantiation | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "JSXSpreadAttribute",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"JSXSpreadAttribute\"",
+          "optional": false
+        },
+        {
+          "name": "argument",
+          "type": "Expression",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "JSXText",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"JSXText\"",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "JSXFragment",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"JSXFragment\"",
+          "optional": false
+        },
+        {
+          "name": "openingFragment",
+          "type": "JSXOpeningFragment",
+          "optional": false
+        },
+        {
+          "name": "closingFragment",
+          "type": "JSXClosingFragment",
+          "optional": false
+        },
+        {
+          "name": "children",
+          "type": "Array<JSXText | JSXExpressionContainer | JSXSpreadChild | JSXElement | JSXFragment>",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "JSXOpeningFragment",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"JSXOpeningFragment\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "JSXClosingFragment",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"JSXClosingFragment\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "Noop",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"Noop\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "Placeholder",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"Placeholder\"",
+          "optional": false
+        },
+        {
+          "name": "expectedNode",
+          "type": "\"Identifier\" | \"StringLiteral\" | \"Expression\" | \"Statement\" | \"Declaration\" | \"BlockStatement\" | \"ClassBody\" | \"Pattern\"",
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "Identifier",
+          "optional": false
+        },
+        {
+          "name": "decorators",
+          "type": "Array<Decorator> | null",
+          "optional": false
+        },
+        {
+          "name": "optional",
+          "type": "boolean | null",
+          "optional": false
+        },
+        {
+          "name": "typeAnnotation",
+          "type": "TypeAnnotation | TSTypeAnnotation | Noop | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "V8IntrinsicIdentifier",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"V8IntrinsicIdentifier\"",
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ArgumentPlaceholder",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ArgumentPlaceholder\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "BindExpression",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"BindExpression\"",
+          "optional": false
+        },
+        {
+          "name": "object",
+          "type": "Expression",
+          "optional": false
+        },
+        {
+          "name": "callee",
+          "type": "Expression",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "Decorator",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"Decorator\"",
+          "optional": false
+        },
+        {
+          "name": "expression",
+          "type": "Expression",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "DoExpression",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"DoExpression\"",
+          "optional": false
+        },
+        {
+          "name": "body",
+          "type": "BlockStatement",
+          "optional": false
+        },
+        {
+          "name": "async",
+          "type": "boolean",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ExportDefaultSpecifier",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ExportDefaultSpecifier\"",
+          "optional": false
+        },
+        {
+          "name": "exported",
+          "type": "Identifier",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "RecordExpression",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"RecordExpression\"",
+          "optional": false
+        },
+        {
+          "name": "properties",
+          "type": "Array<ObjectProperty | SpreadElement>",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TupleExpression",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TupleExpression\"",
+          "optional": false
+        },
+        {
+          "name": "elements",
+          "type": "Array<Expression | SpreadElement>",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "DecimalLiteral",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"DecimalLiteral\"",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ModuleExpression",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"ModuleExpression\"",
+          "optional": false
+        },
+        {
+          "name": "body",
+          "type": "Program",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TopicReference",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TopicReference\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "PipelineTopicExpression",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"PipelineTopicExpression\"",
+          "optional": false
+        },
+        {
+          "name": "expression",
+          "type": "Expression",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "PipelineBareFunction",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"PipelineBareFunction\"",
+          "optional": false
+        },
+        {
+          "name": "callee",
+          "type": "Expression",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "PipelinePrimaryTopicReference",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"PipelinePrimaryTopicReference\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "VoidPattern",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"VoidPattern\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSParameterProperty",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSParameterProperty\"",
+          "optional": false
+        },
+        {
+          "name": "parameter",
+          "type": "Identifier | AssignmentPattern",
+          "optional": false
+        },
+        {
+          "name": "accessibility",
+          "type": "\"public\" | \"private\" | \"protected\" | null",
+          "optional": false
+        },
+        {
+          "name": "decorators",
+          "type": "Array<Decorator> | null",
+          "optional": false
+        },
+        {
+          "name": "override",
+          "type": "boolean | null",
+          "optional": false
+        },
+        {
+          "name": "readonly",
+          "type": "boolean | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSDeclareFunction",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSDeclareFunction\"",
+          "optional": false
+        },
+        {
+          "name": "id",
+          "type": "Identifier | null",
+          "optional": false
+        },
+        {
+          "name": "typeParameters",
+          "type": "TSTypeParameterDeclaration | Noop | null",
+          "optional": false
+        },
+        {
+          "name": "params",
+          "type": "Array<FunctionParameter>",
+          "optional": false
+        },
+        {
+          "name": "returnType",
+          "type": "TSTypeAnnotation | Noop | null",
+          "optional": false
+        },
+        {
+          "name": "async",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "declare",
+          "type": "boolean | null",
+          "optional": false
+        },
+        {
+          "name": "generator",
+          "type": "boolean",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSDeclareMethod",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSDeclareMethod\"",
+          "optional": false
+        },
+        {
+          "name": "decorators",
+          "type": "Array<Decorator> | null",
+          "optional": false
+        },
+        {
+          "name": "key",
+          "type": "Identifier | StringLiteral | NumericLiteral | BigIntLiteral | Expression",
+          "optional": false
+        },
+        {
+          "name": "typeParameters",
+          "type": "TSTypeParameterDeclaration | Noop | null",
+          "optional": false
+        },
+        {
+          "name": "params",
+          "type": "Array<FunctionParameter | TSParameterProperty>",
+          "optional": false
+        },
+        {
+          "name": "returnType",
+          "type": "TSTypeAnnotation | Noop | null",
+          "optional": false
+        },
+        {
+          "name": "abstract",
+          "type": "boolean | null",
+          "optional": false
+        },
+        {
+          "name": "access",
+          "type": "\"public\" | \"private\" | \"protected\" | null",
+          "optional": false
+        },
+        {
+          "name": "accessibility",
+          "type": "\"public\" | \"private\" | \"protected\" | null",
+          "optional": false
+        },
+        {
+          "name": "async",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "computed",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "generator",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "kind",
+          "type": "\"get\" | \"set\" | \"method\" | \"constructor\"",
+          "optional": false
+        },
+        {
+          "name": "optional",
+          "type": "boolean | null",
+          "optional": false
+        },
+        {
+          "name": "override",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "static",
+          "type": "boolean",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSQualifiedName",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSQualifiedName\"",
+          "optional": false
+        },
+        {
+          "name": "left",
+          "type": "TSEntityName",
+          "optional": false
+        },
+        {
+          "name": "right",
+          "type": "Identifier",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSCallSignatureDeclaration",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSCallSignatureDeclaration\"",
+          "optional": false
+        },
+        {
+          "name": "typeParameters",
+          "type": "TSTypeParameterDeclaration | null",
+          "optional": false
+        },
+        {
+          "name": "parameters",
+          "type": "Array<ArrayPattern | Identifier | ObjectPattern | RestElement>",
+          "optional": false
+        },
+        {
+          "name": "typeAnnotation",
+          "type": "TSTypeAnnotation | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSConstructSignatureDeclaration",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSConstructSignatureDeclaration\"",
+          "optional": false
+        },
+        {
+          "name": "typeParameters",
+          "type": "TSTypeParameterDeclaration | null",
+          "optional": false
+        },
+        {
+          "name": "parameters",
+          "type": "Array<ArrayPattern | Identifier | ObjectPattern | RestElement>",
+          "optional": false
+        },
+        {
+          "name": "typeAnnotation",
+          "type": "TSTypeAnnotation | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSPropertySignature",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSPropertySignature\"",
+          "optional": false
+        },
+        {
+          "name": "key",
+          "type": "Expression",
+          "optional": false
+        },
+        {
+          "name": "typeAnnotation",
+          "type": "TSTypeAnnotation | null",
+          "optional": false
+        },
+        {
+          "name": "computed",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "kind",
+          "type": "\"get\" | \"set\" | null",
+          "optional": false
+        },
+        {
+          "name": "optional",
+          "type": "boolean | null",
+          "optional": false
+        },
+        {
+          "name": "readonly",
+          "type": "boolean | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSMethodSignature",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSMethodSignature\"",
+          "optional": false
+        },
+        {
+          "name": "key",
+          "type": "Expression",
+          "optional": false
+        },
+        {
+          "name": "typeParameters",
+          "type": "TSTypeParameterDeclaration | null",
+          "optional": false
+        },
+        {
+          "name": "parameters",
+          "type": "Array<ArrayPattern | Identifier | ObjectPattern | RestElement>",
+          "optional": false
+        },
+        {
+          "name": "typeAnnotation",
+          "type": "TSTypeAnnotation | null",
+          "optional": false
+        },
+        {
+          "name": "computed",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "kind",
+          "type": "\"method\" | \"get\" | \"set\"",
+          "optional": false
+        },
+        {
+          "name": "optional",
+          "type": "boolean | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSIndexSignature",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSIndexSignature\"",
+          "optional": false
+        },
+        {
+          "name": "parameters",
+          "type": "Array<Identifier>",
+          "optional": false
+        },
+        {
+          "name": "typeAnnotation",
+          "type": "TSTypeAnnotation | null",
+          "optional": false
+        },
+        {
+          "name": "readonly",
+          "type": "boolean | null",
+          "optional": false
+        },
+        {
+          "name": "static",
+          "type": "boolean | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSAnyKeyword",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSAnyKeyword\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSBooleanKeyword",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSBooleanKeyword\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSBigIntKeyword",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSBigIntKeyword\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSIntrinsicKeyword",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSIntrinsicKeyword\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSNeverKeyword",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSNeverKeyword\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSNullKeyword",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSNullKeyword\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSNumberKeyword",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSNumberKeyword\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSObjectKeyword",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSObjectKeyword\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSStringKeyword",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSStringKeyword\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSSymbolKeyword",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSSymbolKeyword\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSUndefinedKeyword",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSUndefinedKeyword\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSUnknownKeyword",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSUnknownKeyword\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSVoidKeyword",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSVoidKeyword\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSThisType",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSThisType\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSFunctionType",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSFunctionType\"",
+          "optional": false
+        },
+        {
+          "name": "typeParameters",
+          "type": "TSTypeParameterDeclaration | null",
+          "optional": false
+        },
+        {
+          "name": "parameters",
+          "type": "Array<ArrayPattern | Identifier | ObjectPattern | RestElement>",
+          "optional": false
+        },
+        {
+          "name": "typeAnnotation",
+          "type": "TSTypeAnnotation | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSConstructorType",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSConstructorType\"",
+          "optional": false
+        },
+        {
+          "name": "typeParameters",
+          "type": "TSTypeParameterDeclaration | null",
+          "optional": false
+        },
+        {
+          "name": "parameters",
+          "type": "Array<ArrayPattern | Identifier | ObjectPattern | RestElement>",
+          "optional": false
+        },
+        {
+          "name": "typeAnnotation",
+          "type": "TSTypeAnnotation | null",
+          "optional": false
+        },
+        {
+          "name": "abstract",
+          "type": "boolean | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSTypeReference",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSTypeReference\"",
+          "optional": false
+        },
+        {
+          "name": "typeName",
+          "type": "TSEntityName",
+          "optional": false
+        },
+        {
+          "name": "typeParameters",
+          "type": "TSTypeParameterInstantiation | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSTypePredicate",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSTypePredicate\"",
+          "optional": false
+        },
+        {
+          "name": "parameterName",
+          "type": "Identifier | TSThisType",
+          "optional": false
+        },
+        {
+          "name": "typeAnnotation",
+          "type": "TSTypeAnnotation | null",
+          "optional": false
+        },
+        {
+          "name": "asserts",
+          "type": "boolean | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSTypeQuery",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSTypeQuery\"",
+          "optional": false
+        },
+        {
+          "name": "exprName",
+          "type": "TSEntityName | TSImportType",
+          "optional": false
+        },
+        {
+          "name": "typeParameters",
+          "type": "TSTypeParameterInstantiation | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSTypeLiteral",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSTypeLiteral\"",
+          "optional": false
+        },
+        {
+          "name": "members",
+          "type": "Array<TSTypeElement>",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSArrayType",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSArrayType\"",
+          "optional": false
+        },
+        {
+          "name": "elementType",
+          "type": "TSType",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSTupleType",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSTupleType\"",
+          "optional": false
+        },
+        {
+          "name": "elementTypes",
+          "type": "Array<TSType | TSNamedTupleMember>",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSOptionalType",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSOptionalType\"",
+          "optional": false
+        },
+        {
+          "name": "typeAnnotation",
+          "type": "TSType",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSRestType",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSRestType\"",
+          "optional": false
+        },
+        {
+          "name": "typeAnnotation",
+          "type": "TSType",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSNamedTupleMember",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSNamedTupleMember\"",
+          "optional": false
+        },
+        {
+          "name": "label",
+          "type": "Identifier",
+          "optional": false
+        },
+        {
+          "name": "elementType",
+          "type": "TSType",
+          "optional": false
+        },
+        {
+          "name": "optional",
+          "type": "boolean",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSUnionType",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSUnionType\"",
+          "optional": false
+        },
+        {
+          "name": "types",
+          "type": "Array<TSType>",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSIntersectionType",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSIntersectionType\"",
+          "optional": false
+        },
+        {
+          "name": "types",
+          "type": "Array<TSType>",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSConditionalType",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSConditionalType\"",
+          "optional": false
+        },
+        {
+          "name": "checkType",
+          "type": "TSType",
+          "optional": false
+        },
+        {
+          "name": "extendsType",
+          "type": "TSType",
+          "optional": false
+        },
+        {
+          "name": "trueType",
+          "type": "TSType",
+          "optional": false
+        },
+        {
+          "name": "falseType",
+          "type": "TSType",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSInferType",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSInferType\"",
+          "optional": false
+        },
+        {
+          "name": "typeParameter",
+          "type": "TSTypeParameter",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSParenthesizedType",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSParenthesizedType\"",
+          "optional": false
+        },
+        {
+          "name": "typeAnnotation",
+          "type": "TSType",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSTypeOperator",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSTypeOperator\"",
+          "optional": false
+        },
+        {
+          "name": "typeAnnotation",
+          "type": "TSType",
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "type": "string",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSIndexedAccessType",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSIndexedAccessType\"",
+          "optional": false
+        },
+        {
+          "name": "objectType",
+          "type": "TSType",
+          "optional": false
+        },
+        {
+          "name": "indexType",
+          "type": "TSType",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSMappedType",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSMappedType\"",
+          "optional": false
+        },
+        {
+          "name": "typeParameter",
+          "type": "TSTypeParameter",
+          "optional": false
+        },
+        {
+          "name": "typeAnnotation",
+          "type": "TSType | null",
+          "optional": false
+        },
+        {
+          "name": "nameType",
+          "type": "TSType | null",
+          "optional": false
+        },
+        {
+          "name": "optional",
+          "type": "true | false | \"+\" | \"-\" | null",
+          "optional": false
+        },
+        {
+          "name": "readonly",
+          "type": "true | false | \"+\" | \"-\" | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSTemplateLiteralType",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSTemplateLiteralType\"",
+          "optional": false
+        },
+        {
+          "name": "quasis",
+          "type": "Array<TemplateElement>",
+          "optional": false
+        },
+        {
+          "name": "types",
+          "type": "Array<TSType>",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSLiteralType",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSLiteralType\"",
+          "optional": false
+        },
+        {
+          "name": "literal",
+          "type": "NumericLiteral | StringLiteral | BooleanLiteral | BigIntLiteral | TemplateLiteral | UnaryExpression",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSExpressionWithTypeArguments",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSExpressionWithTypeArguments\"",
+          "optional": false
+        },
+        {
+          "name": "expression",
+          "type": "TSEntityName",
+          "optional": false
+        },
+        {
+          "name": "typeParameters",
+          "type": "TSTypeParameterInstantiation | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSInterfaceDeclaration",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSInterfaceDeclaration\"",
+          "optional": false
+        },
+        {
+          "name": "id",
+          "type": "Identifier",
+          "optional": false
+        },
+        {
+          "name": "typeParameters",
+          "type": "TSTypeParameterDeclaration | null",
+          "optional": false
+        },
+        {
+          "name": "extends",
+          "type": "Array<TSExpressionWithTypeArguments> | null",
+          "optional": false
+        },
+        {
+          "name": "body",
+          "type": "TSInterfaceBody",
+          "optional": false
+        },
+        {
+          "name": "declare",
+          "type": "boolean | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSInterfaceBody",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSInterfaceBody\"",
+          "optional": false
+        },
+        {
+          "name": "body",
+          "type": "Array<TSTypeElement>",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSTypeAliasDeclaration",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSTypeAliasDeclaration\"",
+          "optional": false
+        },
+        {
+          "name": "id",
+          "type": "Identifier",
+          "optional": false
+        },
+        {
+          "name": "typeParameters",
+          "type": "TSTypeParameterDeclaration | null",
+          "optional": false
+        },
+        {
+          "name": "typeAnnotation",
+          "type": "TSType",
+          "optional": false
+        },
+        {
+          "name": "declare",
+          "type": "boolean | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSInstantiationExpression",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSInstantiationExpression\"",
+          "optional": false
+        },
+        {
+          "name": "expression",
+          "type": "Expression",
+          "optional": false
+        },
+        {
+          "name": "typeParameters",
+          "type": "TSTypeParameterInstantiation | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSAsExpression",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSAsExpression\"",
+          "optional": false
+        },
+        {
+          "name": "expression",
+          "type": "Expression",
+          "optional": false
+        },
+        {
+          "name": "typeAnnotation",
+          "type": "TSType",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSSatisfiesExpression",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSSatisfiesExpression\"",
+          "optional": false
+        },
+        {
+          "name": "expression",
+          "type": "Expression",
+          "optional": false
+        },
+        {
+          "name": "typeAnnotation",
+          "type": "TSType",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSTypeAssertion",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSTypeAssertion\"",
+          "optional": false
+        },
+        {
+          "name": "typeAnnotation",
+          "type": "TSType",
+          "optional": false
+        },
+        {
+          "name": "expression",
+          "type": "Expression",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSEnumBody",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSEnumBody\"",
+          "optional": false
+        },
+        {
+          "name": "members",
+          "type": "Array<TSEnumMember>",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSEnumDeclaration",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSEnumDeclaration\"",
+          "optional": false
+        },
+        {
+          "name": "id",
+          "type": "Identifier",
+          "optional": false
+        },
+        {
+          "name": "members",
+          "type": "Array<TSEnumMember>",
+          "optional": false
+        },
+        {
+          "name": "body",
+          "type": "TSEnumBody | null",
+          "optional": false
+        },
+        {
+          "name": "const",
+          "type": "boolean | null",
+          "optional": false
+        },
+        {
+          "name": "declare",
+          "type": "boolean | null",
+          "optional": false
+        },
+        {
+          "name": "initializer",
+          "type": "Expression | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSEnumMember",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSEnumMember\"",
+          "optional": false
+        },
+        {
+          "name": "id",
+          "type": "Identifier | StringLiteral",
+          "optional": false
+        },
+        {
+          "name": "initializer",
+          "type": "Expression | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSModuleDeclaration",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSModuleDeclaration\"",
+          "optional": false
+        },
+        {
+          "name": "id",
+          "type": "Identifier | StringLiteral",
+          "optional": false
+        },
+        {
+          "name": "body",
+          "type": "TSModuleBlock | TSModuleDeclaration",
+          "optional": false
+        },
+        {
+          "name": "declare",
+          "type": "boolean | null",
+          "optional": false
+        },
+        {
+          "name": "global",
+          "type": "boolean | null",
+          "optional": false
+        },
+        {
+          "name": "kind",
+          "type": "\"global\" | \"module\" | \"namespace\"",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSModuleBlock",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSModuleBlock\"",
+          "optional": false
+        },
+        {
+          "name": "body",
+          "type": "Array<Statement>",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSImportType",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSImportType\"",
+          "optional": false
+        },
+        {
+          "name": "argument",
+          "type": "StringLiteral",
+          "optional": false
+        },
+        {
+          "name": "qualifier",
+          "type": "TSEntityName | null",
+          "optional": false
+        },
+        {
+          "name": "typeParameters",
+          "type": "TSTypeParameterInstantiation | null",
+          "optional": false
+        },
+        {
+          "name": "options",
+          "type": "ObjectExpression | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSImportEqualsDeclaration",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSImportEqualsDeclaration\"",
+          "optional": false
+        },
+        {
+          "name": "id",
+          "type": "Identifier",
+          "optional": false
+        },
+        {
+          "name": "moduleReference",
+          "type": "TSEntityName | TSExternalModuleReference",
+          "optional": false
+        },
+        {
+          "name": "importKind",
+          "type": "\"type\" | \"value\" | null",
+          "optional": false
+        },
+        {
+          "name": "isExport",
+          "type": "boolean",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSExternalModuleReference",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSExternalModuleReference\"",
+          "optional": false
+        },
+        {
+          "name": "expression",
+          "type": "StringLiteral",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSNonNullExpression",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSNonNullExpression\"",
+          "optional": false
+        },
+        {
+          "name": "expression",
+          "type": "Expression",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSExportAssignment",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSExportAssignment\"",
+          "optional": false
+        },
+        {
+          "name": "expression",
+          "type": "Expression",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSNamespaceExportDeclaration",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSNamespaceExportDeclaration\"",
+          "optional": false
+        },
+        {
+          "name": "id",
+          "type": "Identifier",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSTypeAnnotation",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSTypeAnnotation\"",
+          "optional": false
+        },
+        {
+          "name": "typeAnnotation",
+          "type": "TSType",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSTypeParameterInstantiation",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSTypeParameterInstantiation\"",
+          "optional": false
+        },
+        {
+          "name": "params",
+          "type": "Array<TSType>",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSTypeParameterDeclaration",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSTypeParameterDeclaration\"",
+          "optional": false
+        },
+        {
+          "name": "params",
+          "type": "Array<TSTypeParameter>",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "TSTypeParameter",
+      "properties": [
+        {
+          "name": "type",
+          "type": "\"TSTypeParameter\"",
+          "optional": false
+        },
+        {
+          "name": "constraint",
+          "type": "TSType | null",
+          "optional": false
+        },
+        {
+          "name": "default",
+          "type": "TSType | null",
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "const",
+          "type": "boolean | null",
+          "optional": false
+        },
+        {
+          "name": "in",
+          "type": "boolean | null",
+          "optional": false
+        },
+        {
+          "name": "out",
+          "type": "boolean | null",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "Aliases",
+      "properties": [
+        {
+          "name": "Standardized",
+          "type": "Standardized",
+          "optional": false
+        },
+        {
+          "name": "Expression",
+          "type": "Expression",
+          "optional": false
+        },
+        {
+          "name": "Binary",
+          "type": "Binary",
+          "optional": false
+        },
+        {
+          "name": "Scopable",
+          "type": "Scopable",
+          "optional": false
+        },
+        {
+          "name": "BlockParent",
+          "type": "BlockParent",
+          "optional": false
+        },
+        {
+          "name": "Block",
+          "type": "Block",
+          "optional": false
+        },
+        {
+          "name": "Statement",
+          "type": "Statement",
+          "optional": false
+        },
+        {
+          "name": "Terminatorless",
+          "type": "Terminatorless",
+          "optional": false
+        },
+        {
+          "name": "CompletionStatement",
+          "type": "CompletionStatement",
+          "optional": false
+        },
+        {
+          "name": "Conditional",
+          "type": "Conditional",
+          "optional": false
+        },
+        {
+          "name": "Loop",
+          "type": "Loop",
+          "optional": false
+        },
+        {
+          "name": "While",
+          "type": "While",
+          "optional": false
+        },
+        {
+          "name": "ExpressionWrapper",
+          "type": "ExpressionWrapper",
+          "optional": false
+        },
+        {
+          "name": "For",
+          "type": "For",
+          "optional": false
+        },
+        {
+          "name": "ForXStatement",
+          "type": "ForXStatement",
+          "optional": false
+        },
+        {
+          "name": "Function",
+          "type": "Function",
+          "optional": false
+        },
+        {
+          "name": "FunctionParent",
+          "type": "FunctionParent",
+          "optional": false
+        },
+        {
+          "name": "Pureish",
+          "type": "Pureish",
+          "optional": false
+        },
+        {
+          "name": "Declaration",
+          "type": "Declaration",
+          "optional": false
+        },
+        {
+          "name": "FunctionParameter",
+          "type": "FunctionParameter",
+          "optional": false
+        },
+        {
+          "name": "PatternLike",
+          "type": "PatternLike",
+          "optional": false
+        },
+        {
+          "name": "LVal",
+          "type": "LVal",
+          "optional": false
+        },
+        {
+          "name": "TSEntityName",
+          "type": "TSEntityName",
+          "optional": false
+        },
+        {
+          "name": "Literal",
+          "type": "Literal",
+          "optional": false
+        },
+        {
+          "name": "Immutable",
+          "type": "Immutable",
+          "optional": false
+        },
+        {
+          "name": "UserWhitespacable",
+          "type": "UserWhitespacable",
+          "optional": false
+        },
+        {
+          "name": "Method",
+          "type": "Method",
+          "optional": false
+        },
+        {
+          "name": "ObjectMember",
+          "type": "ObjectMember",
+          "optional": false
+        },
+        {
+          "name": "Property",
+          "type": "Property",
+          "optional": false
+        },
+        {
+          "name": "UnaryLike",
+          "type": "UnaryLike",
+          "optional": false
+        },
+        {
+          "name": "Pattern",
+          "type": "Pattern",
+          "optional": false
+        },
+        {
+          "name": "Class",
+          "type": "Class",
+          "optional": false
+        },
+        {
+          "name": "ImportOrExportDeclaration",
+          "type": "ImportOrExportDeclaration",
+          "optional": false
+        },
+        {
+          "name": "ExportDeclaration",
+          "type": "ExportDeclaration",
+          "optional": false
+        },
+        {
+          "name": "ModuleSpecifier",
+          "type": "ModuleSpecifier",
+          "optional": false
+        },
+        {
+          "name": "Accessor",
+          "type": "Accessor",
+          "optional": false
+        },
+        {
+          "name": "Private",
+          "type": "Private",
+          "optional": false
+        },
+        {
+          "name": "Flow",
+          "type": "Flow",
+          "optional": false
+        },
+        {
+          "name": "FlowType",
+          "type": "FlowType",
+          "optional": false
+        },
+        {
+          "name": "FlowBaseAnnotation",
+          "type": "FlowBaseAnnotation",
+          "optional": false
+        },
+        {
+          "name": "FlowDeclaration",
+          "type": "FlowDeclaration",
+          "optional": false
+        },
+        {
+          "name": "FlowPredicate",
+          "type": "FlowPredicate",
+          "optional": false
+        },
+        {
+          "name": "EnumBody",
+          "type": "EnumBody",
+          "optional": false
+        },
+        {
+          "name": "EnumMember",
+          "type": "EnumMember",
+          "optional": false
+        },
+        {
+          "name": "JSX",
+          "type": "JSX",
+          "optional": false
+        },
+        {
+          "name": "Miscellaneous",
+          "type": "Miscellaneous",
+          "optional": false
+        },
+        {
+          "name": "TypeScript",
+          "type": "TypeScript",
+          "optional": false
+        },
+        {
+          "name": "TSTypeElement",
+          "type": "TSTypeElement",
+          "optional": false
+        },
+        {
+          "name": "TSType",
+          "type": "TSType",
+          "optional": false
+        },
+        {
+          "name": "TSBaseType",
+          "type": "TSBaseType",
+          "optional": false
+        },
+        {
+          "name": "ModuleDeclaration",
+          "type": "ModuleDeclaration",
+          "optional": false
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "Comment",
+      "type": "CommentBlock | CommentLine"
+    },
+    {
+      "name": "Node",
+      "type": "Accessor | AnyTypeAnnotation | ArgumentPlaceholder | ArrayExpression | ArrayPattern | ArrayTypeAnnotation | ArrowFunctionExpression | AssignmentExpression | AssignmentPattern | AwaitExpression | BigIntLiteral | Binary | BinaryExpression | BindExpression | Block | BlockParent | BlockStatement | BooleanLiteral | BooleanLiteralTypeAnnotation | BooleanTypeAnnotation | BreakStatement | CallExpression | CatchClause | Class | ClassAccessorProperty | ClassBody | ClassDeclaration | ClassExpression | ClassImplements | ClassMethod | ClassPrivateMethod | ClassPrivateProperty | ClassProperty | CompletionStatement | Conditional | ConditionalExpression | ContinueStatement | DebuggerStatement | DecimalLiteral | Declaration | DeclareClass | DeclareExportAllDeclaration | DeclareExportDeclaration | DeclareFunction | DeclareInterface | DeclareModule | DeclareModuleExports | DeclareOpaqueType | DeclareTypeAlias | DeclareVariable | DeclaredPredicate | Decorator | Directive | DirectiveLiteral | DoExpression | DoWhileStatement | EmptyStatement | EmptyTypeAnnotation | EnumBody | EnumBooleanBody | EnumBooleanMember | EnumDeclaration | EnumDefaultedMember | EnumMember | EnumNumberBody | EnumNumberMember | EnumStringBody | EnumStringMember | EnumSymbolBody | ExistsTypeAnnotation | ExportAllDeclaration | ExportDeclaration | ExportDefaultDeclaration | ExportDefaultSpecifier | ExportNamedDeclaration | ExportNamespaceSpecifier | ExportSpecifier | Expression | ExpressionStatement | ExpressionWrapper | File | Flow | FlowBaseAnnotation | FlowDeclaration | FlowPredicate | FlowType | For | ForInStatement | ForOfStatement | ForStatement | ForXStatement | Function | FunctionDeclaration | FunctionExpression | FunctionParameter | FunctionParent | FunctionTypeAnnotation | FunctionTypeParam | GenericTypeAnnotation | Identifier | IfStatement | Immutable | Import | ImportAttribute | ImportDeclaration | ImportDefaultSpecifier | ImportExpression | ImportNamespaceSpecifier | ImportOrExportDeclaration | ImportSpecifier | IndexedAccessType | InferredPredicate | InterfaceDeclaration | InterfaceExtends | InterfaceTypeAnnotation | InterpreterDirective | IntersectionTypeAnnotation | JSX | JSXAttribute | JSXClosingElement | JSXClosingFragment | JSXElement | JSXEmptyExpression | JSXExpressionContainer | JSXFragment | JSXIdentifier | JSXMemberExpression | JSXNamespacedName | JSXOpeningElement | JSXOpeningFragment | JSXSpreadAttribute | JSXSpreadChild | JSXText | LVal | LabeledStatement | Literal | LogicalExpression | Loop | MemberExpression | MetaProperty | Method | Miscellaneous | MixedTypeAnnotation | ModuleDeclaration | ModuleExpression | ModuleSpecifier | NewExpression | Noop | NullLiteral | NullLiteralTypeAnnotation | NullableTypeAnnotation | NumberLiteral | NumberLiteralTypeAnnotation | NumberTypeAnnotation | NumericLiteral | ObjectExpression | ObjectMember | ObjectMethod | ObjectPattern | ObjectProperty | ObjectTypeAnnotation | ObjectTypeCallProperty | ObjectTypeIndexer | ObjectTypeInternalSlot | ObjectTypeProperty | ObjectTypeSpreadProperty | OpaqueType | OptionalCallExpression | OptionalIndexedAccessType | OptionalMemberExpression | ParenthesizedExpression | Pattern | PatternLike | PipelineBareFunction | PipelinePrimaryTopicReference | PipelineTopicExpression | Placeholder | Private | PrivateName | Program | Property | Pureish | QualifiedTypeIdentifier | RecordExpression | RegExpLiteral | RegexLiteral | RestElement | RestProperty | ReturnStatement | Scopable | SequenceExpression | SpreadElement | SpreadProperty | Standardized | Statement | StaticBlock | StringLiteral | StringLiteralTypeAnnotation | StringTypeAnnotation | Super | SwitchCase | SwitchStatement | SymbolTypeAnnotation | TSAnyKeyword | TSArrayType | TSAsExpression | TSBaseType | TSBigIntKeyword | TSBooleanKeyword | TSCallSignatureDeclaration | TSConditionalType | TSConstructSignatureDeclaration | TSConstructorType | TSDeclareFunction | TSDeclareMethod | TSEntityName | TSEnumBody | TSEnumDeclaration | TSEnumMember | TSExportAssignment | TSExpressionWithTypeArguments | TSExternalModuleReference | TSFunctionType | TSImportEqualsDeclaration | TSImportType | TSIndexSignature | TSIndexedAccessType | TSInferType | TSInstantiationExpression | TSInterfaceBody | TSInterfaceDeclaration | TSIntersectionType | TSIntrinsicKeyword | TSLiteralType | TSMappedType | TSMethodSignature | TSModuleBlock | TSModuleDeclaration | TSNamedTupleMember | TSNamespaceExportDeclaration | TSNeverKeyword | TSNonNullExpression | TSNullKeyword | TSNumberKeyword | TSObjectKeyword | TSOptionalType | TSParameterProperty | TSParenthesizedType | TSPropertySignature | TSQualifiedName | TSRestType | TSSatisfiesExpression | TSStringKeyword | TSSymbolKeyword | TSTemplateLiteralType | TSThisType | TSTupleType | TSType | TSTypeAliasDeclaration | TSTypeAnnotation | TSTypeAssertion | TSTypeElement | TSTypeLiteral | TSTypeOperator | TSTypeParameter | TSTypeParameterDeclaration | TSTypeParameterInstantiation | TSTypePredicate | TSTypeQuery | TSTypeReference | TSUndefinedKeyword | TSUnionType | TSUnknownKeyword | TSVoidKeyword | TaggedTemplateExpression | TemplateElement | TemplateLiteral | Terminatorless | ThisExpression | ThisTypeAnnotation | ThrowStatement | TopicReference | TryStatement | TupleExpression | TupleTypeAnnotation | TypeAlias | TypeAnnotation | TypeCastExpression | TypeParameter | TypeParameterDeclaration | TypeParameterInstantiation | TypeScript | TypeofTypeAnnotation | UnaryExpression | UnaryLike | UnionTypeAnnotation | UpdateExpression | UserWhitespacable | V8IntrinsicIdentifier | VariableDeclaration | VariableDeclarator | Variance | VoidPattern | VoidTypeAnnotation | While | WhileStatement | WithStatement | YieldExpression"
+    },
+    {
+      "name": "NumberLiteral",
+      "type": "NumericLiteral"
+    },
+    {
+      "name": "RegexLiteral",
+      "type": "RegExpLiteral"
+    },
+    {
+      "name": "RestProperty",
+      "type": "RestElement"
+    },
+    {
+      "name": "SpreadProperty",
+      "type": "SpreadElement"
+    },
+    {
+      "name": "Standardized",
+      "type": "ArrayExpression | AssignmentExpression | BinaryExpression | InterpreterDirective | Directive | DirectiveLiteral | BlockStatement | BreakStatement | CallExpression | CatchClause | ConditionalExpression | ContinueStatement | DebuggerStatement | DoWhileStatement | EmptyStatement | ExpressionStatement | File | ForInStatement | ForStatement | FunctionDeclaration | FunctionExpression | Identifier | IfStatement | LabeledStatement | StringLiteral | NumericLiteral | NullLiteral | BooleanLiteral | RegExpLiteral | LogicalExpression | MemberExpression | NewExpression | Program | ObjectExpression | ObjectMethod | ObjectProperty | RestElement | ReturnStatement | SequenceExpression | ParenthesizedExpression | SwitchCase | SwitchStatement | ThisExpression | ThrowStatement | TryStatement | UnaryExpression | UpdateExpression | VariableDeclaration | VariableDeclarator | WhileStatement | WithStatement | AssignmentPattern | ArrayPattern | ArrowFunctionExpression | ClassBody | ClassExpression | ClassDeclaration | ExportAllDeclaration | ExportDefaultDeclaration | ExportNamedDeclaration | ExportSpecifier | ForOfStatement | ImportDeclaration | ImportDefaultSpecifier | ImportNamespaceSpecifier | ImportSpecifier | ImportExpression | MetaProperty | ClassMethod | ObjectPattern | SpreadElement | Super | TaggedTemplateExpression | TemplateElement | TemplateLiteral | YieldExpression | AwaitExpression | Import | BigIntLiteral | ExportNamespaceSpecifier | OptionalMemberExpression | OptionalCallExpression | ClassProperty | ClassAccessorProperty | ClassPrivateProperty | ClassPrivateMethod | PrivateName | StaticBlock | ImportAttribute"
+    },
+    {
+      "name": "Expression",
+      "type": "ArrayExpression | AssignmentExpression | BinaryExpression | CallExpression | ConditionalExpression | FunctionExpression | Identifier | StringLiteral | NumericLiteral | NullLiteral | BooleanLiteral | RegExpLiteral | LogicalExpression | MemberExpression | NewExpression | ObjectExpression | SequenceExpression | ParenthesizedExpression | ThisExpression | UnaryExpression | UpdateExpression | ArrowFunctionExpression | ClassExpression | ImportExpression | MetaProperty | Super | TaggedTemplateExpression | TemplateLiteral | YieldExpression | AwaitExpression | Import | BigIntLiteral | OptionalMemberExpression | OptionalCallExpression | TypeCastExpression | JSXElement | JSXFragment | BindExpression | DoExpression | RecordExpression | TupleExpression | DecimalLiteral | ModuleExpression | TopicReference | PipelineTopicExpression | PipelineBareFunction | PipelinePrimaryTopicReference | TSInstantiationExpression | TSAsExpression | TSSatisfiesExpression | TSTypeAssertion | TSNonNullExpression"
+    },
+    {
+      "name": "Binary",
+      "type": "BinaryExpression | LogicalExpression"
+    },
+    {
+      "name": "Scopable",
+      "type": "BlockStatement | CatchClause | DoWhileStatement | ForInStatement | ForStatement | FunctionDeclaration | FunctionExpression | Program | ObjectMethod | SwitchStatement | WhileStatement | ArrowFunctionExpression | ClassExpression | ClassDeclaration | ForOfStatement | ClassMethod | ClassPrivateMethod | StaticBlock | TSModuleBlock"
+    },
+    {
+      "name": "BlockParent",
+      "type": "BlockStatement | CatchClause | DoWhileStatement | ForInStatement | ForStatement | FunctionDeclaration | FunctionExpression | Program | ObjectMethod | SwitchStatement | WhileStatement | ArrowFunctionExpression | ForOfStatement | ClassMethod | ClassPrivateMethod | StaticBlock | TSModuleBlock"
+    },
+    {
+      "name": "Block",
+      "type": "BlockStatement | Program | TSModuleBlock"
+    },
+    {
+      "name": "Statement",
+      "type": "BlockStatement | BreakStatement | ContinueStatement | DebuggerStatement | DoWhileStatement | EmptyStatement | ExpressionStatement | ForInStatement | ForStatement | FunctionDeclaration | IfStatement | LabeledStatement | ReturnStatement | SwitchStatement | ThrowStatement | TryStatement | VariableDeclaration | WhileStatement | WithStatement | ClassDeclaration | ExportAllDeclaration | ExportDefaultDeclaration | ExportNamedDeclaration | ForOfStatement | ImportDeclaration | DeclareClass | DeclareFunction | DeclareInterface | DeclareModule | DeclareModuleExports | DeclareTypeAlias | DeclareOpaqueType | DeclareVariable | DeclareExportDeclaration | DeclareExportAllDeclaration | InterfaceDeclaration | OpaqueType | TypeAlias | EnumDeclaration | TSDeclareFunction | TSInterfaceDeclaration | TSTypeAliasDeclaration | TSEnumDeclaration | TSModuleDeclaration | TSImportEqualsDeclaration | TSExportAssignment | TSNamespaceExportDeclaration"
+    },
+    {
+      "name": "Terminatorless",
+      "type": "BreakStatement | ContinueStatement | ReturnStatement | ThrowStatement | YieldExpression | AwaitExpression"
+    },
+    {
+      "name": "CompletionStatement",
+      "type": "BreakStatement | ContinueStatement | ReturnStatement | ThrowStatement"
+    },
+    {
+      "name": "Conditional",
+      "type": "ConditionalExpression | IfStatement"
+    },
+    {
+      "name": "Loop",
+      "type": "DoWhileStatement | ForInStatement | ForStatement | WhileStatement | ForOfStatement"
+    },
+    {
+      "name": "While",
+      "type": "DoWhileStatement | WhileStatement"
+    },
+    {
+      "name": "ExpressionWrapper",
+      "type": "ExpressionStatement | ParenthesizedExpression | TypeCastExpression"
+    },
+    {
+      "name": "For",
+      "type": "ForInStatement | ForStatement | ForOfStatement"
+    },
+    {
+      "name": "ForXStatement",
+      "type": "ForInStatement | ForOfStatement"
+    },
+    {
+      "name": "Function",
+      "type": "FunctionDeclaration | FunctionExpression | ObjectMethod | ArrowFunctionExpression | ClassMethod | ClassPrivateMethod"
+    },
+    {
+      "name": "FunctionParent",
+      "type": "FunctionDeclaration | FunctionExpression | ObjectMethod | ArrowFunctionExpression | ClassMethod | ClassPrivateMethod | StaticBlock | TSModuleBlock"
+    },
+    {
+      "name": "Pureish",
+      "type": "FunctionDeclaration | FunctionExpression | StringLiteral | NumericLiteral | NullLiteral | BooleanLiteral | RegExpLiteral | ArrowFunctionExpression | BigIntLiteral | DecimalLiteral"
+    },
+    {
+      "name": "Declaration",
+      "type": "FunctionDeclaration | VariableDeclaration | ClassDeclaration | ExportAllDeclaration | ExportDefaultDeclaration | ExportNamedDeclaration | ImportDeclaration | DeclareClass | DeclareFunction | DeclareInterface | DeclareModule | DeclareModuleExports | DeclareTypeAlias | DeclareOpaqueType | DeclareVariable | DeclareExportDeclaration | DeclareExportAllDeclaration | InterfaceDeclaration | OpaqueType | TypeAlias | EnumDeclaration | TSDeclareFunction | TSInterfaceDeclaration | TSTypeAliasDeclaration | TSEnumDeclaration | TSModuleDeclaration | TSImportEqualsDeclaration"
+    },
+    {
+      "name": "FunctionParameter",
+      "type": "Identifier | RestElement | AssignmentPattern | ArrayPattern | ObjectPattern | VoidPattern"
+    },
+    {
+      "name": "PatternLike",
+      "type": "Identifier | MemberExpression | RestElement | AssignmentPattern | ArrayPattern | ObjectPattern | VoidPattern | TSAsExpression | TSSatisfiesExpression | TSTypeAssertion | TSNonNullExpression"
+    },
+    {
+      "name": "LVal",
+      "type": "Identifier | MemberExpression | RestElement | AssignmentPattern | ArrayPattern | ObjectPattern | TSParameterProperty | TSAsExpression | TSSatisfiesExpression | TSTypeAssertion | TSNonNullExpression"
+    },
+    {
+      "name": "TSEntityName",
+      "type": "Identifier | TSQualifiedName"
+    },
+    {
+      "name": "Literal",
+      "type": "StringLiteral | NumericLiteral | NullLiteral | BooleanLiteral | RegExpLiteral | TemplateLiteral | BigIntLiteral | DecimalLiteral"
+    },
+    {
+      "name": "Immutable",
+      "type": "StringLiteral | NumericLiteral | NullLiteral | BooleanLiteral | BigIntLiteral | JSXAttribute | JSXClosingElement | JSXElement | JSXExpressionContainer | JSXSpreadChild | JSXOpeningElement | JSXText | JSXFragment | JSXOpeningFragment | JSXClosingFragment | DecimalLiteral"
+    },
+    {
+      "name": "UserWhitespacable",
+      "type": "ObjectMethod | ObjectProperty | ObjectTypeInternalSlot | ObjectTypeCallProperty | ObjectTypeIndexer | ObjectTypeProperty | ObjectTypeSpreadProperty"
+    },
+    {
+      "name": "Method",
+      "type": "ObjectMethod | ClassMethod | ClassPrivateMethod"
+    },
+    {
+      "name": "ObjectMember",
+      "type": "ObjectMethod | ObjectProperty"
+    },
+    {
+      "name": "Property",
+      "type": "ObjectProperty | ClassProperty | ClassAccessorProperty | ClassPrivateProperty"
+    },
+    {
+      "name": "UnaryLike",
+      "type": "UnaryExpression | SpreadElement"
+    },
+    {
+      "name": "Pattern",
+      "type": "AssignmentPattern | ArrayPattern | ObjectPattern | VoidPattern"
+    },
+    {
+      "name": "Class",
+      "type": "ClassExpression | ClassDeclaration"
+    },
+    {
+      "name": "ImportOrExportDeclaration",
+      "type": "ExportAllDeclaration | ExportDefaultDeclaration | ExportNamedDeclaration | ImportDeclaration"
+    },
+    {
+      "name": "ExportDeclaration",
+      "type": "ExportAllDeclaration | ExportDefaultDeclaration | ExportNamedDeclaration"
+    },
+    {
+      "name": "ModuleSpecifier",
+      "type": "ExportSpecifier | ImportDefaultSpecifier | ImportNamespaceSpecifier | ImportSpecifier | ExportNamespaceSpecifier | ExportDefaultSpecifier"
+    },
+    {
+      "name": "Accessor",
+      "type": "ClassAccessorProperty"
+    },
+    {
+      "name": "Private",
+      "type": "ClassPrivateProperty | ClassPrivateMethod | PrivateName"
+    },
+    {
+      "name": "Flow",
+      "type": "AnyTypeAnnotation | ArrayTypeAnnotation | BooleanTypeAnnotation | BooleanLiteralTypeAnnotation | NullLiteralTypeAnnotation | ClassImplements | DeclareClass | DeclareFunction | DeclareInterface | DeclareModule | DeclareModuleExports | DeclareTypeAlias | DeclareOpaqueType | DeclareVariable | DeclareExportDeclaration | DeclareExportAllDeclaration | DeclaredPredicate | ExistsTypeAnnotation | FunctionTypeAnnotation | FunctionTypeParam | GenericTypeAnnotation | InferredPredicate | InterfaceExtends | InterfaceDeclaration | InterfaceTypeAnnotation | IntersectionTypeAnnotation | MixedTypeAnnotation | EmptyTypeAnnotation | NullableTypeAnnotation | NumberLiteralTypeAnnotation | NumberTypeAnnotation | ObjectTypeAnnotation | ObjectTypeInternalSlot | ObjectTypeCallProperty | ObjectTypeIndexer | ObjectTypeProperty | ObjectTypeSpreadProperty | OpaqueType | QualifiedTypeIdentifier | StringLiteralTypeAnnotation | StringTypeAnnotation | SymbolTypeAnnotation | ThisTypeAnnotation | TupleTypeAnnotation | TypeofTypeAnnotation | TypeAlias | TypeAnnotation | TypeCastExpression | TypeParameter | TypeParameterDeclaration | TypeParameterInstantiation | UnionTypeAnnotation | Variance | VoidTypeAnnotation | EnumDeclaration | EnumBooleanBody | EnumNumberBody | EnumStringBody | EnumSymbolBody | EnumBooleanMember | EnumNumberMember | EnumStringMember | EnumDefaultedMember | IndexedAccessType | OptionalIndexedAccessType"
+    },
+    {
+      "name": "FlowType",
+      "type": "AnyTypeAnnotation | ArrayTypeAnnotation | BooleanTypeAnnotation | BooleanLiteralTypeAnnotation | NullLiteralTypeAnnotation | ExistsTypeAnnotation | FunctionTypeAnnotation | GenericTypeAnnotation | InterfaceTypeAnnotation | IntersectionTypeAnnotation | MixedTypeAnnotation | EmptyTypeAnnotation | NullableTypeAnnotation | NumberLiteralTypeAnnotation | NumberTypeAnnotation | ObjectTypeAnnotation | StringLiteralTypeAnnotation | StringTypeAnnotation | SymbolTypeAnnotation | ThisTypeAnnotation | TupleTypeAnnotation | TypeofTypeAnnotation | UnionTypeAnnotation | VoidTypeAnnotation | IndexedAccessType | OptionalIndexedAccessType"
+    },
+    {
+      "name": "FlowBaseAnnotation",
+      "type": "AnyTypeAnnotation | BooleanTypeAnnotation | NullLiteralTypeAnnotation | MixedTypeAnnotation | EmptyTypeAnnotation | NumberTypeAnnotation | StringTypeAnnotation | SymbolTypeAnnotation | ThisTypeAnnotation | VoidTypeAnnotation"
+    },
+    {
+      "name": "FlowDeclaration",
+      "type": "DeclareClass | DeclareFunction | DeclareInterface | DeclareModule | DeclareModuleExports | DeclareTypeAlias | DeclareOpaqueType | DeclareVariable | DeclareExportDeclaration | DeclareExportAllDeclaration | InterfaceDeclaration | OpaqueType | TypeAlias"
+    },
+    {
+      "name": "FlowPredicate",
+      "type": "DeclaredPredicate | InferredPredicate"
+    },
+    {
+      "name": "EnumBody",
+      "type": "EnumBooleanBody | EnumNumberBody | EnumStringBody | EnumSymbolBody"
+    },
+    {
+      "name": "EnumMember",
+      "type": "EnumBooleanMember | EnumNumberMember | EnumStringMember | EnumDefaultedMember"
+    },
+    {
+      "name": "JSX",
+      "type": "JSXAttribute | JSXClosingElement | JSXElement | JSXEmptyExpression | JSXExpressionContainer | JSXSpreadChild | JSXIdentifier | JSXMemberExpression | JSXNamespacedName | JSXOpeningElement | JSXSpreadAttribute | JSXText | JSXFragment | JSXOpeningFragment | JSXClosingFragment"
+    },
+    {
+      "name": "Miscellaneous",
+      "type": "Noop | Placeholder | V8IntrinsicIdentifier"
+    },
+    {
+      "name": "TypeScript",
+      "type": "TSParameterProperty | TSDeclareFunction | TSDeclareMethod | TSQualifiedName | TSCallSignatureDeclaration | TSConstructSignatureDeclaration | TSPropertySignature | TSMethodSignature | TSIndexSignature | TSAnyKeyword | TSBooleanKeyword | TSBigIntKeyword | TSIntrinsicKeyword | TSNeverKeyword | TSNullKeyword | TSNumberKeyword | TSObjectKeyword | TSStringKeyword | TSSymbolKeyword | TSUndefinedKeyword | TSUnknownKeyword | TSVoidKeyword | TSThisType | TSFunctionType | TSConstructorType | TSTypeReference | TSTypePredicate | TSTypeQuery | TSTypeLiteral | TSArrayType | TSTupleType | TSOptionalType | TSRestType | TSNamedTupleMember | TSUnionType | TSIntersectionType | TSConditionalType | TSInferType | TSParenthesizedType | TSTypeOperator | TSIndexedAccessType | TSMappedType | TSTemplateLiteralType | TSLiteralType | TSExpressionWithTypeArguments | TSInterfaceDeclaration | TSInterfaceBody | TSTypeAliasDeclaration | TSInstantiationExpression | TSAsExpression | TSSatisfiesExpression | TSTypeAssertion | TSEnumBody | TSEnumDeclaration | TSEnumMember | TSModuleDeclaration | TSModuleBlock | TSImportType | TSImportEqualsDeclaration | TSExternalModuleReference | TSNonNullExpression | TSExportAssignment | TSNamespaceExportDeclaration | TSTypeAnnotation | TSTypeParameterInstantiation | TSTypeParameterDeclaration | TSTypeParameter"
+    },
+    {
+      "name": "TSTypeElement",
+      "type": "TSCallSignatureDeclaration | TSConstructSignatureDeclaration | TSPropertySignature | TSMethodSignature | TSIndexSignature"
+    },
+    {
+      "name": "TSType",
+      "type": "TSAnyKeyword | TSBooleanKeyword | TSBigIntKeyword | TSIntrinsicKeyword | TSNeverKeyword | TSNullKeyword | TSNumberKeyword | TSObjectKeyword | TSStringKeyword | TSSymbolKeyword | TSUndefinedKeyword | TSUnknownKeyword | TSVoidKeyword | TSThisType | TSFunctionType | TSConstructorType | TSTypeReference | TSTypePredicate | TSTypeQuery | TSTypeLiteral | TSArrayType | TSTupleType | TSOptionalType | TSRestType | TSUnionType | TSIntersectionType | TSConditionalType | TSInferType | TSParenthesizedType | TSTypeOperator | TSIndexedAccessType | TSMappedType | TSTemplateLiteralType | TSLiteralType | TSExpressionWithTypeArguments | TSImportType"
+    },
+    {
+      "name": "TSBaseType",
+      "type": "TSAnyKeyword | TSBooleanKeyword | TSBigIntKeyword | TSIntrinsicKeyword | TSNeverKeyword | TSNullKeyword | TSNumberKeyword | TSObjectKeyword | TSStringKeyword | TSSymbolKeyword | TSUndefinedKeyword | TSUnknownKeyword | TSVoidKeyword | TSThisType | TSTemplateLiteralType | TSLiteralType"
+    },
+    {
+      "name": "ModuleDeclaration",
+      "type": "ExportAllDeclaration | ExportDefaultDeclaration | ExportNamedDeclaration | ImportDeclaration"
+    },
+    {
+      "name": "CommentTypeShorthand",
+      "type": "\"leading\" | \"inner\" | \"trailing\""
+    },
+    {
+      "name": "TraversalAncestors",
+      "type": "ReadonlyArray<object>"
+    },
+    {
+      "name": "TraversalHandler",
+      "type": "function",
+      "typeParameters": [
+        "T"
+      ]
+    },
+    {
+      "name": "TraversalHandlers",
+      "type": "object",
+      "typeParameters": [
+        "T"
+      ]
+    }
+  ],
+  "classes": [],
+  "functions": [],
+  "enums": [],
+  "imports": [],
+  "exports": [
+    {
+      "type": "interface",
+      "name": "CommentBlock"
+    },
+    {
+      "type": "interface",
+      "name": "CommentLine"
+    },
+    {
+      "type": "type",
+      "name": "Comment"
+    },
+    {
+      "type": "interface",
+      "name": "SourceLocation"
+    },
+    {
+      "type": "type",
+      "name": "Node"
+    },
+    {
+      "type": "interface",
+      "name": "ArrayExpression"
+    },
+    {
+      "type": "interface",
+      "name": "AssignmentExpression"
+    },
+    {
+      "type": "interface",
+      "name": "BinaryExpression"
+    },
+    {
+      "type": "interface",
+      "name": "InterpreterDirective"
+    },
+    {
+      "type": "interface",
+      "name": "Directive"
+    },
+    {
+      "type": "interface",
+      "name": "DirectiveLiteral"
+    },
+    {
+      "type": "interface",
+      "name": "BlockStatement"
+    },
+    {
+      "type": "interface",
+      "name": "BreakStatement"
+    },
+    {
+      "type": "interface",
+      "name": "CallExpression"
+    },
+    {
+      "type": "interface",
+      "name": "CatchClause"
+    },
+    {
+      "type": "interface",
+      "name": "ConditionalExpression"
+    },
+    {
+      "type": "interface",
+      "name": "ContinueStatement"
+    },
+    {
+      "type": "interface",
+      "name": "DebuggerStatement"
+    },
+    {
+      "type": "interface",
+      "name": "DoWhileStatement"
+    },
+    {
+      "type": "interface",
+      "name": "EmptyStatement"
+    },
+    {
+      "type": "interface",
+      "name": "ExpressionStatement"
+    },
+    {
+      "type": "interface",
+      "name": "File"
+    },
+    {
+      "type": "interface",
+      "name": "ForInStatement"
+    },
+    {
+      "type": "interface",
+      "name": "ForStatement"
+    },
+    {
+      "type": "interface",
+      "name": "FunctionDeclaration"
+    },
+    {
+      "type": "interface",
+      "name": "FunctionExpression"
+    },
+    {
+      "type": "interface",
+      "name": "Identifier"
+    },
+    {
+      "type": "interface",
+      "name": "IfStatement"
+    },
+    {
+      "type": "interface",
+      "name": "LabeledStatement"
+    },
+    {
+      "type": "interface",
+      "name": "StringLiteral"
+    },
+    {
+      "type": "interface",
+      "name": "NumericLiteral"
+    },
+    {
+      "type": "interface",
+      "name": "NullLiteral"
+    },
+    {
+      "type": "interface",
+      "name": "BooleanLiteral"
+    },
+    {
+      "type": "interface",
+      "name": "RegExpLiteral"
+    },
+    {
+      "type": "interface",
+      "name": "LogicalExpression"
+    },
+    {
+      "type": "interface",
+      "name": "MemberExpression"
+    },
+    {
+      "type": "interface",
+      "name": "NewExpression"
+    },
+    {
+      "type": "interface",
+      "name": "Program"
+    },
+    {
+      "type": "interface",
+      "name": "ObjectExpression"
+    },
+    {
+      "type": "interface",
+      "name": "ObjectMethod"
+    },
+    {
+      "type": "interface",
+      "name": "ObjectProperty"
+    },
+    {
+      "type": "interface",
+      "name": "RestElement"
+    },
+    {
+      "type": "interface",
+      "name": "ReturnStatement"
+    },
+    {
+      "type": "interface",
+      "name": "SequenceExpression"
+    },
+    {
+      "type": "interface",
+      "name": "ParenthesizedExpression"
+    },
+    {
+      "type": "interface",
+      "name": "SwitchCase"
+    },
+    {
+      "type": "interface",
+      "name": "SwitchStatement"
+    },
+    {
+      "type": "interface",
+      "name": "ThisExpression"
+    },
+    {
+      "type": "interface",
+      "name": "ThrowStatement"
+    },
+    {
+      "type": "interface",
+      "name": "TryStatement"
+    },
+    {
+      "type": "interface",
+      "name": "UnaryExpression"
+    },
+    {
+      "type": "interface",
+      "name": "UpdateExpression"
+    },
+    {
+      "type": "interface",
+      "name": "VariableDeclaration"
+    },
+    {
+      "type": "interface",
+      "name": "VariableDeclarator"
+    },
+    {
+      "type": "interface",
+      "name": "WhileStatement"
+    },
+    {
+      "type": "interface",
+      "name": "WithStatement"
+    },
+    {
+      "type": "interface",
+      "name": "AssignmentPattern"
+    },
+    {
+      "type": "interface",
+      "name": "ArrayPattern"
+    },
+    {
+      "type": "interface",
+      "name": "ArrowFunctionExpression"
+    },
+    {
+      "type": "interface",
+      "name": "ClassBody"
+    },
+    {
+      "type": "interface",
+      "name": "ClassExpression"
+    },
+    {
+      "type": "interface",
+      "name": "ClassDeclaration"
+    },
+    {
+      "type": "interface",
+      "name": "ExportAllDeclaration"
+    },
+    {
+      "type": "interface",
+      "name": "ExportDefaultDeclaration"
+    },
+    {
+      "type": "interface",
+      "name": "ExportNamedDeclaration"
+    },
+    {
+      "type": "interface",
+      "name": "ExportSpecifier"
+    },
+    {
+      "type": "interface",
+      "name": "ForOfStatement"
+    },
+    {
+      "type": "interface",
+      "name": "ImportDeclaration"
+    },
+    {
+      "type": "interface",
+      "name": "ImportDefaultSpecifier"
+    },
+    {
+      "type": "interface",
+      "name": "ImportNamespaceSpecifier"
+    },
+    {
+      "type": "interface",
+      "name": "ImportSpecifier"
+    },
+    {
+      "type": "interface",
+      "name": "ImportExpression"
+    },
+    {
+      "type": "interface",
+      "name": "MetaProperty"
+    },
+    {
+      "type": "interface",
+      "name": "ClassMethod"
+    },
+    {
+      "type": "interface",
+      "name": "ObjectPattern"
+    },
+    {
+      "type": "interface",
+      "name": "SpreadElement"
+    },
+    {
+      "type": "interface",
+      "name": "Super"
+    },
+    {
+      "type": "interface",
+      "name": "TaggedTemplateExpression"
+    },
+    {
+      "type": "interface",
+      "name": "TemplateElement"
+    },
+    {
+      "type": "interface",
+      "name": "TemplateLiteral"
+    },
+    {
+      "type": "interface",
+      "name": "YieldExpression"
+    },
+    {
+      "type": "interface",
+      "name": "AwaitExpression"
+    },
+    {
+      "type": "interface",
+      "name": "Import"
+    },
+    {
+      "type": "interface",
+      "name": "BigIntLiteral"
+    },
+    {
+      "type": "interface",
+      "name": "ExportNamespaceSpecifier"
+    },
+    {
+      "type": "interface",
+      "name": "OptionalMemberExpression"
+    },
+    {
+      "type": "interface",
+      "name": "OptionalCallExpression"
+    },
+    {
+      "type": "interface",
+      "name": "ClassProperty"
+    },
+    {
+      "type": "interface",
+      "name": "ClassAccessorProperty"
+    },
+    {
+      "type": "interface",
+      "name": "ClassPrivateProperty"
+    },
+    {
+      "type": "interface",
+      "name": "ClassPrivateMethod"
+    },
+    {
+      "type": "interface",
+      "name": "PrivateName"
+    },
+    {
+      "type": "interface",
+      "name": "StaticBlock"
+    },
+    {
+      "type": "interface",
+      "name": "ImportAttribute"
+    },
+    {
+      "type": "interface",
+      "name": "AnyTypeAnnotation"
+    },
+    {
+      "type": "interface",
+      "name": "ArrayTypeAnnotation"
+    },
+    {
+      "type": "interface",
+      "name": "BooleanTypeAnnotation"
+    },
+    {
+      "type": "interface",
+      "name": "BooleanLiteralTypeAnnotation"
+    },
+    {
+      "type": "interface",
+      "name": "NullLiteralTypeAnnotation"
+    },
+    {
+      "type": "interface",
+      "name": "ClassImplements"
+    },
+    {
+      "type": "interface",
+      "name": "DeclareClass"
+    },
+    {
+      "type": "interface",
+      "name": "DeclareFunction"
+    },
+    {
+      "type": "interface",
+      "name": "DeclareInterface"
+    },
+    {
+      "type": "interface",
+      "name": "DeclareModule"
+    },
+    {
+      "type": "interface",
+      "name": "DeclareModuleExports"
+    },
+    {
+      "type": "interface",
+      "name": "DeclareTypeAlias"
+    },
+    {
+      "type": "interface",
+      "name": "DeclareOpaqueType"
+    },
+    {
+      "type": "interface",
+      "name": "DeclareVariable"
+    },
+    {
+      "type": "interface",
+      "name": "DeclareExportDeclaration"
+    },
+    {
+      "type": "interface",
+      "name": "DeclareExportAllDeclaration"
+    },
+    {
+      "type": "interface",
+      "name": "DeclaredPredicate"
+    },
+    {
+      "type": "interface",
+      "name": "ExistsTypeAnnotation"
+    },
+    {
+      "type": "interface",
+      "name": "FunctionTypeAnnotation"
+    },
+    {
+      "type": "interface",
+      "name": "FunctionTypeParam"
+    },
+    {
+      "type": "interface",
+      "name": "GenericTypeAnnotation"
+    },
+    {
+      "type": "interface",
+      "name": "InferredPredicate"
+    },
+    {
+      "type": "interface",
+      "name": "InterfaceExtends"
+    },
+    {
+      "type": "interface",
+      "name": "InterfaceDeclaration"
+    },
+    {
+      "type": "interface",
+      "name": "InterfaceTypeAnnotation"
+    },
+    {
+      "type": "interface",
+      "name": "IntersectionTypeAnnotation"
+    },
+    {
+      "type": "interface",
+      "name": "MixedTypeAnnotation"
+    },
+    {
+      "type": "interface",
+      "name": "EmptyTypeAnnotation"
+    },
+    {
+      "type": "interface",
+      "name": "NullableTypeAnnotation"
+    },
+    {
+      "type": "interface",
+      "name": "NumberLiteralTypeAnnotation"
+    },
+    {
+      "type": "interface",
+      "name": "NumberTypeAnnotation"
+    },
+    {
+      "type": "interface",
+      "name": "ObjectTypeAnnotation"
+    },
+    {
+      "type": "interface",
+      "name": "ObjectTypeInternalSlot"
+    },
+    {
+      "type": "interface",
+      "name": "ObjectTypeCallProperty"
+    },
+    {
+      "type": "interface",
+      "name": "ObjectTypeIndexer"
+    },
+    {
+      "type": "interface",
+      "name": "ObjectTypeProperty"
+    },
+    {
+      "type": "interface",
+      "name": "ObjectTypeSpreadProperty"
+    },
+    {
+      "type": "interface",
+      "name": "OpaqueType"
+    },
+    {
+      "type": "interface",
+      "name": "QualifiedTypeIdentifier"
+    },
+    {
+      "type": "interface",
+      "name": "StringLiteralTypeAnnotation"
+    },
+    {
+      "type": "interface",
+      "name": "StringTypeAnnotation"
+    },
+    {
+      "type": "interface",
+      "name": "SymbolTypeAnnotation"
+    },
+    {
+      "type": "interface",
+      "name": "ThisTypeAnnotation"
+    },
+    {
+      "type": "interface",
+      "name": "TupleTypeAnnotation"
+    },
+    {
+      "type": "interface",
+      "name": "TypeofTypeAnnotation"
+    },
+    {
+      "type": "interface",
+      "name": "TypeAlias"
+    },
+    {
+      "type": "interface",
+      "name": "TypeAnnotation"
+    },
+    {
+      "type": "interface",
+      "name": "TypeCastExpression"
+    },
+    {
+      "type": "interface",
+      "name": "TypeParameter"
+    },
+    {
+      "type": "interface",
+      "name": "TypeParameterDeclaration"
+    },
+    {
+      "type": "interface",
+      "name": "TypeParameterInstantiation"
+    },
+    {
+      "type": "interface",
+      "name": "UnionTypeAnnotation"
+    },
+    {
+      "type": "interface",
+      "name": "Variance"
+    },
+    {
+      "type": "interface",
+      "name": "VoidTypeAnnotation"
+    },
+    {
+      "type": "interface",
+      "name": "EnumDeclaration"
+    },
+    {
+      "type": "interface",
+      "name": "EnumBooleanBody"
+    },
+    {
+      "type": "interface",
+      "name": "EnumNumberBody"
+    },
+    {
+      "type": "interface",
+      "name": "EnumStringBody"
+    },
+    {
+      "type": "interface",
+      "name": "EnumSymbolBody"
+    },
+    {
+      "type": "interface",
+      "name": "EnumBooleanMember"
+    },
+    {
+      "type": "interface",
+      "name": "EnumNumberMember"
+    },
+    {
+      "type": "interface",
+      "name": "EnumStringMember"
+    },
+    {
+      "type": "interface",
+      "name": "EnumDefaultedMember"
+    },
+    {
+      "type": "interface",
+      "name": "IndexedAccessType"
+    },
+    {
+      "type": "interface",
+      "name": "OptionalIndexedAccessType"
+    },
+    {
+      "type": "interface",
+      "name": "JSXAttribute"
+    },
+    {
+      "type": "interface",
+      "name": "JSXClosingElement"
+    },
+    {
+      "type": "interface",
+      "name": "JSXElement"
+    },
+    {
+      "type": "interface",
+      "name": "JSXEmptyExpression"
+    },
+    {
+      "type": "interface",
+      "name": "JSXExpressionContainer"
+    },
+    {
+      "type": "interface",
+      "name": "JSXSpreadChild"
+    },
+    {
+      "type": "interface",
+      "name": "JSXIdentifier"
+    },
+    {
+      "type": "interface",
+      "name": "JSXMemberExpression"
+    },
+    {
+      "type": "interface",
+      "name": "JSXNamespacedName"
+    },
+    {
+      "type": "interface",
+      "name": "JSXOpeningElement"
+    },
+    {
+      "type": "interface",
+      "name": "JSXSpreadAttribute"
+    },
+    {
+      "type": "interface",
+      "name": "JSXText"
+    },
+    {
+      "type": "interface",
+      "name": "JSXFragment"
+    },
+    {
+      "type": "interface",
+      "name": "JSXOpeningFragment"
+    },
+    {
+      "type": "interface",
+      "name": "JSXClosingFragment"
+    },
+    {
+      "type": "interface",
+      "name": "Noop"
+    },
+    {
+      "type": "interface",
+      "name": "Placeholder"
+    },
+    {
+      "type": "interface",
+      "name": "V8IntrinsicIdentifier"
+    },
+    {
+      "type": "interface",
+      "name": "ArgumentPlaceholder"
+    },
+    {
+      "type": "interface",
+      "name": "BindExpression"
+    },
+    {
+      "type": "interface",
+      "name": "Decorator"
+    },
+    {
+      "type": "interface",
+      "name": "DoExpression"
+    },
+    {
+      "type": "interface",
+      "name": "ExportDefaultSpecifier"
+    },
+    {
+      "type": "interface",
+      "name": "RecordExpression"
+    },
+    {
+      "type": "interface",
+      "name": "TupleExpression"
+    },
+    {
+      "type": "interface",
+      "name": "DecimalLiteral"
+    },
+    {
+      "type": "interface",
+      "name": "ModuleExpression"
+    },
+    {
+      "type": "interface",
+      "name": "TopicReference"
+    },
+    {
+      "type": "interface",
+      "name": "PipelineTopicExpression"
+    },
+    {
+      "type": "interface",
+      "name": "PipelineBareFunction"
+    },
+    {
+      "type": "interface",
+      "name": "PipelinePrimaryTopicReference"
+    },
+    {
+      "type": "interface",
+      "name": "VoidPattern"
+    },
+    {
+      "type": "interface",
+      "name": "TSParameterProperty"
+    },
+    {
+      "type": "interface",
+      "name": "TSDeclareFunction"
+    },
+    {
+      "type": "interface",
+      "name": "TSDeclareMethod"
+    },
+    {
+      "type": "interface",
+      "name": "TSQualifiedName"
+    },
+    {
+      "type": "interface",
+      "name": "TSCallSignatureDeclaration"
+    },
+    {
+      "type": "interface",
+      "name": "TSConstructSignatureDeclaration"
+    },
+    {
+      "type": "interface",
+      "name": "TSPropertySignature"
+    },
+    {
+      "type": "interface",
+      "name": "TSMethodSignature"
+    },
+    {
+      "type": "interface",
+      "name": "TSIndexSignature"
+    },
+    {
+      "type": "interface",
+      "name": "TSAnyKeyword"
+    },
+    {
+      "type": "interface",
+      "name": "TSBooleanKeyword"
+    },
+    {
+      "type": "interface",
+      "name": "TSBigIntKeyword"
+    },
+    {
+      "type": "interface",
+      "name": "TSIntrinsicKeyword"
+    },
+    {
+      "type": "interface",
+      "name": "TSNeverKeyword"
+    },
+    {
+      "type": "interface",
+      "name": "TSNullKeyword"
+    },
+    {
+      "type": "interface",
+      "name": "TSNumberKeyword"
+    },
+    {
+      "type": "interface",
+      "name": "TSObjectKeyword"
+    },
+    {
+      "type": "interface",
+      "name": "TSStringKeyword"
+    },
+    {
+      "type": "interface",
+      "name": "TSSymbolKeyword"
+    },
+    {
+      "type": "interface",
+      "name": "TSUndefinedKeyword"
+    },
+    {
+      "type": "interface",
+      "name": "TSUnknownKeyword"
+    },
+    {
+      "type": "interface",
+      "name": "TSVoidKeyword"
+    },
+    {
+      "type": "interface",
+      "name": "TSThisType"
+    },
+    {
+      "type": "interface",
+      "name": "TSFunctionType"
+    },
+    {
+      "type": "interface",
+      "name": "TSConstructorType"
+    },
+    {
+      "type": "interface",
+      "name": "TSTypeReference"
+    },
+    {
+      "type": "interface",
+      "name": "TSTypePredicate"
+    },
+    {
+      "type": "interface",
+      "name": "TSTypeQuery"
+    },
+    {
+      "type": "interface",
+      "name": "TSTypeLiteral"
+    },
+    {
+      "type": "interface",
+      "name": "TSArrayType"
+    },
+    {
+      "type": "interface",
+      "name": "TSTupleType"
+    },
+    {
+      "type": "interface",
+      "name": "TSOptionalType"
+    },
+    {
+      "type": "interface",
+      "name": "TSRestType"
+    },
+    {
+      "type": "interface",
+      "name": "TSNamedTupleMember"
+    },
+    {
+      "type": "interface",
+      "name": "TSUnionType"
+    },
+    {
+      "type": "interface",
+      "name": "TSIntersectionType"
+    },
+    {
+      "type": "interface",
+      "name": "TSConditionalType"
+    },
+    {
+      "type": "interface",
+      "name": "TSInferType"
+    },
+    {
+      "type": "interface",
+      "name": "TSParenthesizedType"
+    },
+    {
+      "type": "interface",
+      "name": "TSTypeOperator"
+    },
+    {
+      "type": "interface",
+      "name": "TSIndexedAccessType"
+    },
+    {
+      "type": "interface",
+      "name": "TSMappedType"
+    },
+    {
+      "type": "interface",
+      "name": "TSTemplateLiteralType"
+    },
+    {
+      "type": "interface",
+      "name": "TSLiteralType"
+    },
+    {
+      "type": "interface",
+      "name": "TSExpressionWithTypeArguments"
+    },
+    {
+      "type": "interface",
+      "name": "TSInterfaceDeclaration"
+    },
+    {
+      "type": "interface",
+      "name": "TSInterfaceBody"
+    },
+    {
+      "type": "interface",
+      "name": "TSTypeAliasDeclaration"
+    },
+    {
+      "type": "interface",
+      "name": "TSInstantiationExpression"
+    },
+    {
+      "type": "interface",
+      "name": "TSAsExpression"
+    },
+    {
+      "type": "interface",
+      "name": "TSSatisfiesExpression"
+    },
+    {
+      "type": "interface",
+      "name": "TSTypeAssertion"
+    },
+    {
+      "type": "interface",
+      "name": "TSEnumBody"
+    },
+    {
+      "type": "interface",
+      "name": "TSEnumDeclaration"
+    },
+    {
+      "type": "interface",
+      "name": "TSEnumMember"
+    },
+    {
+      "type": "interface",
+      "name": "TSModuleDeclaration"
+    },
+    {
+      "type": "interface",
+      "name": "TSModuleBlock"
+    },
+    {
+      "type": "interface",
+      "name": "TSImportType"
+    },
+    {
+      "type": "interface",
+      "name": "TSImportEqualsDeclaration"
+    },
+    {
+      "type": "interface",
+      "name": "TSExternalModuleReference"
+    },
+    {
+      "type": "interface",
+      "name": "TSNonNullExpression"
+    },
+    {
+      "type": "interface",
+      "name": "TSExportAssignment"
+    },
+    {
+      "type": "interface",
+      "name": "TSNamespaceExportDeclaration"
+    },
+    {
+      "type": "interface",
+      "name": "TSTypeAnnotation"
+    },
+    {
+      "type": "interface",
+      "name": "TSTypeParameterInstantiation"
+    },
+    {
+      "type": "interface",
+      "name": "TSTypeParameterDeclaration"
+    },
+    {
+      "type": "interface",
+      "name": "TSTypeParameter"
+    },
+    {
+      "type": "type",
+      "name": "NumberLiteral"
+    },
+    {
+      "type": "type",
+      "name": "RegexLiteral"
+    },
+    {
+      "type": "type",
+      "name": "RestProperty"
+    },
+    {
+      "type": "type",
+      "name": "SpreadProperty"
+    },
+    {
+      "type": "type",
+      "name": "Standardized"
+    },
+    {
+      "type": "type",
+      "name": "Expression"
+    },
+    {
+      "type": "type",
+      "name": "Binary"
+    },
+    {
+      "type": "type",
+      "name": "Scopable"
+    },
+    {
+      "type": "type",
+      "name": "BlockParent"
+    },
+    {
+      "type": "type",
+      "name": "Block"
+    },
+    {
+      "type": "type",
+      "name": "Statement"
+    },
+    {
+      "type": "type",
+      "name": "Terminatorless"
+    },
+    {
+      "type": "type",
+      "name": "CompletionStatement"
+    },
+    {
+      "type": "type",
+      "name": "Conditional"
+    },
+    {
+      "type": "type",
+      "name": "Loop"
+    },
+    {
+      "type": "type",
+      "name": "While"
+    },
+    {
+      "type": "type",
+      "name": "ExpressionWrapper"
+    },
+    {
+      "type": "type",
+      "name": "For"
+    },
+    {
+      "type": "type",
+      "name": "ForXStatement"
+    },
+    {
+      "type": "type",
+      "name": "Function"
+    },
+    {
+      "type": "type",
+      "name": "FunctionParent"
+    },
+    {
+      "type": "type",
+      "name": "Pureish"
+    },
+    {
+      "type": "type",
+      "name": "Declaration"
+    },
+    {
+      "type": "type",
+      "name": "FunctionParameter"
+    },
+    {
+      "type": "type",
+      "name": "PatternLike"
+    },
+    {
+      "type": "type",
+      "name": "LVal"
+    },
+    {
+      "type": "type",
+      "name": "TSEntityName"
+    },
+    {
+      "type": "type",
+      "name": "Literal"
+    },
+    {
+      "type": "type",
+      "name": "Immutable"
+    },
+    {
+      "type": "type",
+      "name": "UserWhitespacable"
+    },
+    {
+      "type": "type",
+      "name": "Method"
+    },
+    {
+      "type": "type",
+      "name": "ObjectMember"
+    },
+    {
+      "type": "type",
+      "name": "Property"
+    },
+    {
+      "type": "type",
+      "name": "UnaryLike"
+    },
+    {
+      "type": "type",
+      "name": "Pattern"
+    },
+    {
+      "type": "type",
+      "name": "Class"
+    },
+    {
+      "type": "type",
+      "name": "ImportOrExportDeclaration"
+    },
+    {
+      "type": "type",
+      "name": "ExportDeclaration"
+    },
+    {
+      "type": "type",
+      "name": "ModuleSpecifier"
+    },
+    {
+      "type": "type",
+      "name": "Accessor"
+    },
+    {
+      "type": "type",
+      "name": "Private"
+    },
+    {
+      "type": "type",
+      "name": "Flow"
+    },
+    {
+      "type": "type",
+      "name": "FlowType"
+    },
+    {
+      "type": "type",
+      "name": "FlowBaseAnnotation"
+    },
+    {
+      "type": "type",
+      "name": "FlowDeclaration"
+    },
+    {
+      "type": "type",
+      "name": "FlowPredicate"
+    },
+    {
+      "type": "type",
+      "name": "EnumBody"
+    },
+    {
+      "type": "type",
+      "name": "EnumMember"
+    },
+    {
+      "type": "type",
+      "name": "JSX"
+    },
+    {
+      "type": "type",
+      "name": "Miscellaneous"
+    },
+    {
+      "type": "type",
+      "name": "TypeScript"
+    },
+    {
+      "type": "type",
+      "name": "TSTypeElement"
+    },
+    {
+      "type": "type",
+      "name": "TSType"
+    },
+    {
+      "type": "type",
+      "name": "TSBaseType"
+    },
+    {
+      "type": "type",
+      "name": "ModuleDeclaration"
+    },
+    {
+      "type": "interface",
+      "name": "Aliases"
+    },
+    {
+      "type": "type",
+      "name": "CommentTypeShorthand"
+    },
+    {
+      "type": "type",
+      "name": "TraversalAncestors"
+    },
+    {
+      "type": "type",
+      "name": "TraversalHandler"
+    },
+    {
+      "type": "type",
+      "name": "TraversalHandlers"
+    }
+  ]
+}

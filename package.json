@@ -1,0 +1,27 @@
+{
+  "name": "doc-marker",
+  "version": "1.0.0",
+  "description": "解析Vue文件并提取信息用于AI知识库",
+  "main": "vue-parser.js",
+  "scripts": {
+    "parse": "node vue-parser.js",
+    "decompile": "node decompiler.js",
+    "md": "node json-to-md.js",
+    "help": "node help.js"
+  },
+  "keywords": [
+    "vue",
+    "parser",
+    "ai",
+    "knowledge-base"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@babel/parser": "^7.24.7",
+    "@babel/traverse": "^7.24.7",
+    "chalk": "^4.1.2",
+    "json2md": "^2.0.0",
+    "vue-template-compiler": "^2.7.16"
+  }
+}

@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+
+# Output directories
+knowledge-base/
+decompiled/
+markdown/
+custom-output/
+js-output/
+test-output/
+test-decompiled/
+test-markdown/
+js-decompiled/
+
+# Logs
+*.log
+
+# OS generated files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Icon?
+._/
+.Spotlight-V100/
+.TemporaryItems
+.apdisk
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment files
+.env
+.env.local
+.env.development
+.env.production
+
+# Package manager
+package-lock.json
+yarn.lock

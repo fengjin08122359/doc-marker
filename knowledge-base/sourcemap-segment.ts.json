@@ -1,0 +1,89 @@
+{
+  "name": "sourcemap-segment",
+  "filePath": "C:\\work\\doc-marker\\node_modules\\@jridgewell\\trace-mapping\\src\\sourcemap-segment.ts",
+  "description": "",
+  "interfaces": [],
+  "types": [
+    {
+      "name": "GeneratedColumn",
+      "type": "number"
+    },
+    {
+      "name": "SourcesIndex",
+      "type": "number"
+    },
+    {
+      "name": "SourceLine",
+      "type": "number"
+    },
+    {
+      "name": "SourceColumn",
+      "type": "number"
+    },
+    {
+      "name": "NamesIndex",
+      "type": "number"
+    },
+    {
+      "name": "GeneratedLine",
+      "type": "number"
+    },
+    {
+      "name": "SourceMapSegment",
+      "type": "TSTupleType | TSTupleType | TSTupleType"
+    },
+    {
+      "name": "ReverseSegment",
+      "type": "TSTupleType"
+    }
+  ],
+  "classes": [],
+  "functions": [],
+  "enums": [],
+  "imports": [],
+  "exports": [
+    {
+      "type": "type",
+      "name": "SourceMapSegment"
+    },
+    {
+      "type": "type",
+      "name": "ReverseSegment"
+    },
+    {
+      "type": "variable",
+      "name": "COLUMN",
+      "kind": "const"
+    },
+    {
+      "type": "variable",
+      "name": "SOURCES_INDEX",
+      "kind": "const"
+    },
+    {
+      "type": "variable",
+      "name": "SOURCE_LINE",
+      "kind": "const"
+    },
+    {
+      "type": "variable",
+      "name": "SOURCE_COLUMN",
+      "kind": "const"
+    },
+    {
+      "type": "variable",
+      "name": "NAMES_INDEX",
+      "kind": "const"
+    },
+    {
+      "type": "variable",
+      "name": "REV_GENERATED_LINE",
+      "kind": "const"
+    },
+    {
+      "type": "variable",
+      "name": "REV_GENERATED_COLUMN",
+      "kind": "const"
+    }
+  ]
+}

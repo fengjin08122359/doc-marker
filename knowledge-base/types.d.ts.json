@@ -1,0 +1,242 @@
+{
+  "name": "types.d",
+  "filePath": "C:\\work\\doc-marker\\node_modules\\picocolors\\types.d.ts",
+  "description": "",
+  "interfaces": [
+    {
+      "name": "Colors",
+      "properties": [
+        {
+          "name": "isColorSupported",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "reset",
+          "type": "Formatter",
+          "optional": false
+        },
+        {
+          "name": "bold",
+          "type": "Formatter",
+          "optional": false
+        },
+        {
+          "name": "dim",
+          "type": "Formatter",
+          "optional": false
+        },
+        {
+          "name": "italic",
+          "type": "Formatter",
+          "optional": false
+        },
+        {
+          "name": "underline",
+          "type": "Formatter",
+          "optional": false
+        },
+        {
+          "name": "inverse",
+          "type": "Formatter",
+          "optional": false
+        },
+        {
+          "name": "hidden",
+          "type": "Formatter",
+          "optional": false
+        },
+        {
+          "name": "strikethrough",
+          "type": "Formatter",
+          "optional": false
+        },
+        {
+          "name": "black",
+          "type": "Formatter",
+          "optional": false
+        },
+        {
+          "name": "red",
+          "type": "Formatter",
+          "optional": false
+        },
+        {
+          "name": "green",
+          "type": "Formatter",
+          "optional": false
+        },
+        {
+          "name": "yellow",
+          "type": "Formatter",
+          "optional": false
+        },
+        {
+          "name": "blue",
+          "type": "Formatter",
+          "optional": false
+        },
+        {
+          "name": "magenta",
+          "type": "Formatter",
+          "optional": false
+        },
+        {
+          "name": "cyan",
+          "type": "Formatter",
+          "optional": false
+        },
+        {
+          "name": "white",
+          "type": "Formatter",
+          "optional": false
+        },
+        {
+          "name": "gray",
+          "type": "Formatter",
+          "optional": false
+        },
+        {
+          "name": "bgBlack",
+          "type": "Formatter",
+          "optional": false
+        },
+        {
+          "name": "bgRed",
+          "type": "Formatter",
+          "optional": false
+        },
+        {
+          "name": "bgGreen",
+          "type": "Formatter",
+          "optional": false
+        },
+        {
+          "name": "bgYellow",
+          "type": "Formatter",
+          "optional": false
+        },
+        {
+          "name": "bgBlue",
+          "type": "Formatter",
+          "optional": false
+        },
+        {
+          "name": "bgMagenta",
+          "type": "Formatter",
+          "optional": false
+        },
+        {
+          "name": "bgCyan",
+          "type": "Formatter",
+          "optional": false
+        },
+        {
+          "name": "bgWhite",
+          "type": "Formatter",
+          "optional": false
+        },
+        {
+          "name": "blackBright",
+          "type": "Formatter",
+          "optional": false
+        },
+        {
+          "name": "redBright",
+          "type": "Formatter",
+          "optional": false
+        },
+        {
+          "name": "greenBright",
+          "type": "Formatter",
+          "optional": false
+        },
+        {
+          "name": "yellowBright",
+          "type": "Formatter",
+          "optional": false
+        },
+        {
+          "name": "blueBright",
+          "type": "Formatter",
+          "optional": false
+        },
+        {
+          "name": "magentaBright",
+          "type": "Formatter",
+          "optional": false
+        },
+        {
+          "name": "cyanBright",
+          "type": "Formatter",
+          "optional": false
+        },
+        {
+          "name": "whiteBright",
+          "type": "Formatter",
+          "optional": false
+        },
+        {
+          "name": "bgBlackBright",
+          "type": "Formatter",
+          "optional": false
+        },
+        {
+          "name": "bgRedBright",
+          "type": "Formatter",
+          "optional": false
+        },
+        {
+          "name": "bgGreenBright",
+          "type": "Formatter",
+          "optional": false
+        },
+        {
+          "name": "bgYellowBright",
+          "type": "Formatter",
+          "optional": false
+        },
+        {
+          "name": "bgBlueBright",
+          "type": "Formatter",
+          "optional": false
+        },
+        {
+          "name": "bgMagentaBright",
+          "type": "Formatter",
+          "optional": false
+        },
+        {
+          "name": "bgCyanBright",
+          "type": "Formatter",
+          "optional": false
+        },
+        {
+          "name": "bgWhiteBright",
+          "type": "Formatter",
+          "optional": false
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "Formatter",
+      "type": "function"
+    }
+  ],
+  "classes": [],
+  "functions": [],
+  "enums": [],
+  "imports": [],
+  "exports": [
+    {
+      "type": "type",
+      "name": "Formatter"
+    },
+    {
+      "type": "interface",
+      "name": "Colors"
+    }
+  ]
+}

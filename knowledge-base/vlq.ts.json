@@ -1,0 +1,108 @@
+{
+  "name": "vlq",
+  "filePath": "C:\\work\\doc-marker\\node_modules\\@jridgewell\\sourcemap-codec\\src\\vlq.ts",
+  "description": "",
+  "interfaces": [],
+  "types": [],
+  "classes": [],
+  "functions": [
+    {
+      "name": "decodeInteger",
+      "params": [
+        {
+          "name": "reader",
+          "type": "StringReader",
+          "optional": false
+        },
+        {
+          "name": "relative",
+          "type": "number",
+          "optional": false
+        }
+      ],
+      "returnType": "number",
+      "body": "{\n  let value = 0;\n  let shift = 0;\n  let integer = 0;\n\n  do {\n    const c = reader.next();\n    integer = charToInt[c];\n    value |= (integer & 31) << shift;\n    shift += 5;\n  } while (integer & 32);\n\n  const shouldNegate = value & 1;\n  value >>>= 1;\n\n  if (shouldNegate) {\n    value = -0x80000000 | -value;\n  }\n\n  return relative + value;\n}"
+    },
+    {
+      "name": "encodeInteger",
+      "params": [
+        {
+          "name": "builder",
+          "type": "StringWriter",
+          "optional": false
+        },
+        {
+          "name": "num",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "relative",
+          "type": "number",
+          "optional": false
+        }
+      ],
+      "returnType": "number",
+      "body": "{\n  let delta = num - relative;\n\n  delta = delta < 0 ? (-delta << 1) | 1 : delta << 1;\n  do {\n    let clamped = delta & 0b011111;\n    delta >>>= 5;\n    if (delta > 0) clamped |= 0b100000;\n    builder.write(intToChar[clamped]);\n  } while (delta > 0);\n\n  return num;\n}"
+    },
+    {
+      "name": "hasMoreVlq",
+      "params": [
+        {
+          "name": "reader",
+          "type": "StringReader",
+          "optional": false
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "optional": false
+        }
+      ],
+      "returnType": "any",
+      "body": "{\n  if (reader.pos >= max) return false;\n  return reader.peek() !== comma;\n}"
+    }
+  ],
+  "enums": [],
+  "imports": [
+    {
+      "source": "./strings",
+      "specifiers": [
+        {
+          "type": "named",
+          "imported": "StringReader",
+          "local": "StringReader"
+        },
+        {
+          "type": "named",
+          "imported": "StringWriter",
+          "local": "StringWriter"
+        }
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "type": "variable",
+      "name": "comma",
+      "kind": "const"
+    },
+    {
+      "type": "variable",
+      "name": "semicolon",
+      "kind": "const"
+    },
+    {
+      "type": "function",
+      "name": "decodeInteger"
+    },
+    {
+      "type": "function",
+      "name": "encodeInteger"
+    },
+    {
+      "type": "function",
+      "name": "hasMoreVlq"
+    }
+  ]
+}

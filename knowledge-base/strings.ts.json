@@ -1,0 +1,91 @@
+{
+  "name": "strings",
+  "filePath": "C:\\work\\doc-marker\\node_modules\\@jridgewell\\sourcemap-codec\\src\\strings.ts",
+  "description": "",
+  "interfaces": [],
+  "types": [],
+  "classes": [
+    {
+      "name": "StringWriter",
+      "methods": [
+        {
+          "name": "write",
+          "kind": "method",
+          "accessibility": "public"
+        },
+        {
+          "name": "flush",
+          "kind": "method",
+          "accessibility": "public"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pos",
+          "type": "any",
+          "accessibility": "public"
+        },
+        {
+          "name": "out",
+          "type": "any",
+          "accessibility": "private"
+        },
+        {
+          "name": "buffer",
+          "type": "any",
+          "accessibility": "private"
+        }
+      ]
+    },
+    {
+      "name": "StringReader",
+      "methods": [
+        {
+          "name": "constructor",
+          "kind": "constructor",
+          "accessibility": "public"
+        },
+        {
+          "name": "next",
+          "kind": "method",
+          "accessibility": "public"
+        },
+        {
+          "name": "peek",
+          "kind": "method",
+          "accessibility": "public"
+        },
+        {
+          "name": "indexOf",
+          "kind": "method",
+          "accessibility": "public"
+        }
+      ],
+      "properties": [
+        {
+          "name": "pos",
+          "type": "any",
+          "accessibility": "public"
+        },
+        {
+          "name": "buffer",
+          "type": "string",
+          "accessibility": "private"
+        }
+      ]
+    }
+  ],
+  "functions": [],
+  "enums": [],
+  "imports": [],
+  "exports": [
+    {
+      "type": "class",
+      "name": "StringWriter"
+    },
+    {
+      "type": "class",
+      "name": "StringReader"
+    }
+  ]
+}
